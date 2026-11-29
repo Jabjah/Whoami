@@ -17,8 +17,9 @@ One clear point per press. The warm cover background is the world; everything el
 
 - **The hero stays.** `src/components/Hero.tsx` is mounted once and never unmounts. On the cover the hero stands on the right; on "Press start" the same hero, sun and name slide into a left column (about 420px wide) with a level badge, and the content area opens beside it.
 - **One panel at a time.** The content area (`src/components/Content.tsx`) shows one large panel per beat. Next replaces it with a 300ms slide (none under `prefers-reduced-motion`). A thin breadcrumb names the chapter, with one dot per beat.
+- **Openable cards.** A beat can carry `cards`: a small chip in the panel's bottom-right corner (or, with `cardTiles`, large tiles). Keys 1 and 2 or a click open the shared overlay (the side-quest card pattern); Esc, → or ← closes it. The HUD hint shows the keys.
 - **A warm start.** Press start opens "Who I am" first: one beat, a comic grid of small drawings (family, the dog, the cats, travel, video games, reading, weightlifting).
-- **Stats appear once**, on "PM skills". Nowhere else.
+- **Stats appear once**, on "PM skills". Nowhere else. They are a relative scale: bar lengths only (from `value` in `stats`), never printed numbers. Each row ends in small footnote chips (`sources`: `{ label, screen, beat }`) that jump to the beat where the skill was earned; a "↩ PM skills · B" chip then sits in the HUD, and B (or a click) returns to the beat you left. The return clears once used or on the title.
 - **Levelling up is the hero changing**: at a level-up beat the avatar changes stage, the level badge counts up and a small LEVEL UP burst appears.
 - White INK panels carry the story; navy SYSTEM panels carry data and the signature visuals.
 
@@ -26,16 +27,18 @@ One clear point per press. The warm cover background is the world; everything el
 | --- | --- |
 | `title` | 1 — cover, hero on the right, press start |
 | `about` | 1 — "Who I am": "Off the clock", seven illustrated tiles (family, dog, cats, then four hobbies) |
-| `character` | 2 — "PM skills": six stats at full strength, then Evals drains to "Evals at Scale" 60, levelling up |
-| `quests` | 2 — "What I've unlocked": three tiles, then all six |
-| `rewind` | 1 — "Let's start from the beginning." Hero back to level 1 |
-| `chapter-1` | 6 — NPD Group: retail data, Best Buy Canada, by hand, Insight Finder, Director (level 12, beat 5), marketplaces |
-| `chapter-2` | 8 — Cluster: APIs, ID mismatch, match-confidence API, filters, purples, schema mapping, Mirakl talks (level 24, beat 7), commodity |
-| `chapter-3` | 6 — Vantage: Home Depot, the loop, one login, replacing the incumbent, the result (level 36, beat 5), AI native to the platform |
-| `final` | 6 — "What's next": the Agent at the Gate, my bet, product data, the catalog's voice, the problem (catalog tier V), "On to the next level." (LV 37 loading) |
+| `character` | 2 — "PM skills": six skills on a relative scale (bars, no numbers) with footnote chips, then Evals drains to "Evals at Scale" |
+| `quests` | 1 — "What I've unlocked": four big picture tiles (0 → $XXM+, 100K+ campaigns, catalog enrichment → acquisition talks, agentic products) and two small notes |
+| `rewind` | 1 — "Let's rewind a few levels." Badge rolls 36 → 13 |
+| `chapter-1` | 3 — NPD Group: how retail decides; Director (LV 21, beat 2) with the retailer hub, three "what I learned" lines and the Insight Finder card (key 1); marketplaces |
+| `chapter-2` | 9 — Cluster: data by API, ID mismatch, match-confidence API, structured data, purples, blue vs teal, Mirakl talks (LV 29, beat 7), what I learned, commodity |
+| `chapter-3` | 5 — Vantage: Home Depot, the loop (+ "Under the hood" card, key 1), the joint launch, the result (LV 36, beat 4), building now (Strategist and Activate tiles, keys 1 and 2) |
+| `final` | 8 — "What's next": the Agent at the Gate, my bet, product data, steering decisions, the catalog's voice, the size of it, the problem (catalog tier V), "On to the next level." (LV 37 loading) |
 | `side-quests` | 1 — four playful tiles, plus two openable chips (Strategist, Activate) |
 
-34 beats in all.
+32 beats in all: 31 on the main path (30 presses from the cover to the closing beat) plus side quests.
+
+Level ladder: LV 36 now (cover to "What I've unlocked"), rewind to LV 13, then LV 21 (NPD Director), LV 29 (Cluster result), LV 36 (Vantage result), LV 37 loading at the end.
 
 ## Edit a beat
 
@@ -48,12 +51,13 @@ Each screen in `screens` is a list of beats; one beat is one press. A beat has:
 - `sub` — optional, at most about ten words
 - `visual` — optional signature visual, by component name (`slideBuilder` → `SlideBuilder` in `src/art/visuals/index.ts`; a missing one renders nothing)
 - `picture` — optional villain illustration (the picture of a threat)
-- `figure`, `motif` (catalog beside the headline), `lines` (large list lines), `chips`, `chipsLabel`, `caption` — optional extras
+- `figure`, `motif` (catalog beside the headline), `lines` (large list lines), `iconLines` (large lines with icons), `chips`, `chipsLabel`, `caption` — optional extras
+- `cards` — openable cards (corner chip, keys 1 · 2); `cardTiles` shows them as large tiles
 - `ending: { level }` — the closing beat: headline as a comic caption, the next level loading, press start
 - `levelUp: { stage, level }` — the hero levels up at this beat and stays there
 - `notes` — 2–4 short presenter cues, shown only in the E panel
 
-Add or remove a beat by adding or removing an object; the step count, dots and deep links follow. Stats are in `stats`, trophies in `achievements`, side quests in `featuredSideQuests` (the two openable chips) and `sideQuests` (the four tiles), the "Who I am" tiles in `aboutTiles`, text inside the visuals in `visualText`. Money is placeholders only: `$XXM+` and `$XXXM`.
+Add or remove a beat by adding or removing an object; the step count, dots and deep links follow. Stats are in `stats`, trophies in `achievements` (with `achievementNotes`, the two small notes; the tile graphics are drawn in `src/screens/TrophyArt.tsx`), side quests in `featuredSideQuests` (the two openable chips) and `sideQuests` (the four tiles), the "Who I am" tiles in `aboutTiles`, text inside the visuals in `visualText`. Money is placeholders only: `$XXM+` and `$XXXM`.
 
 ## Re-skin it
 
@@ -66,9 +70,10 @@ Theme values live in `src/styles/tokens.css`; shared INK and SYSTEM building blo
 | → · Space · PageDown · Enter (or click) | Next beat, then next screen (closes an open panel first) |
 | ← · PageUp | Previous beat |
 | E · ↓ | Presenter notes for the current beat |
-| Esc · ↑ | Close notes or a side-quest card |
-| 1 · 2 | Side quests: open Strategist or Activate (or click the chip) |
+| Esc · ↑ | Close notes or an open card |
+| 1 · 2 | Open a card where a beat has one (Insight Finder, Under the hood, Strategist, Activate; or click it) |
 | S | Side quests from "PM skills", Chapter 3 or "What's next"; press again to return |
+| B | Back to "PM skills" after jumping from one of its footnotes |
 | Home | Back to the title |
 | H | Toggle the key-hint overlay |
 

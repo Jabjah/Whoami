@@ -10,6 +10,8 @@ export interface Nav {
   notesOpen: boolean;
   openCard: number | null;
   hintsVisible: boolean;
+  /** A "PM skills" footnote jump is pending its return (B). */
+  canReturnToSkills: boolean;
   next: () => void;
   prev: () => void;
   goTo: (id: ScreenId, step?: number) => void;
@@ -18,6 +20,9 @@ export interface Nav {
   close: () => void;
   toggleSide: () => void;
   toggleHints: () => void;
+  /** Jump from a "PM skills" footnote, remembering the beat so B can return. */
+  jumpFromSkills: (id: ScreenId, step: number) => void;
+  returnToSkills: () => void;
 }
 
 const NavContext = createContext<Nav | null>(null);
@@ -42,6 +47,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
       close: () => dispatch({ type: 'close' }),
       toggleSide: () => dispatch({ type: 'toggleSide' }),
       toggleHints: () => dispatch({ type: 'toggleHints' }),
+      jumpFromSkills: (id: ScreenId, step: number) => dispatch({ type: 'jumpFromSkills', id, step }),
+      returnToSkills: () => dispatch({ type: 'returnToSkills' }),
     }),
     [],
   );
@@ -95,6 +102,10 @@ export function NavProvider({ children }: { children: ReactNode }) {
         case 'S':
           dispatch({ type: 'toggleSide' });
           break;
+        case 'b':
+        case 'B':
+          dispatch({ type: 'returnToSkills' });
+          break;
         case 'Home':
           dispatch({ type: 'goTo', id: 'title' });
           break;
@@ -121,6 +132,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
       notesOpen: state.notesOpen,
       openCard: state.openCard,
       hintsVisible: state.hintsVisible,
+      canReturnToSkills: state.skillReturn !== null,
       ...actions,
     };
   }, [state, actions]);

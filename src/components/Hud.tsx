@@ -3,7 +3,7 @@ import { screens, ui } from '../content';
 import { CatalogMotif } from '../art/CatalogMotif';
 import { useTween } from '../hooks/useTween';
 import { useNav } from '../nav/NavContext';
-import { SCREENS, lastStep } from '../nav/screens';
+import { SCREENS, cardsAt, lastStep } from '../nav/screens';
 import { useWorld } from '../nav/useWorld';
 import './Hud.css';
 
@@ -12,15 +12,23 @@ const noFocus = (e: MouseEvent) => e.preventDefault();
 
 /** The System strip: level, screen name, progress pips, catalog motif, hint, prev/next. */
 export function Hud() {
-  const { screenId, index, step, next, prev } = useNav();
+  const { screenId, index, step, next, prev, canReturnToSkills, returnToSkills } = useNav();
   const { level, motifTier } = useWorld();
   const shownLevel = useTween(level, 900);
+  const cardCount = cardsAt(screenId, step).length;
+  const cardHint = cardCount > 1 ? ui.hints.cards : cardCount === 1 ? ui.hints.card : '';
   const hint =
     screenId === 'side-quests'
       ? `${ui.hints.cards}   ${ui.hints.back}`
-      : screenId === 'character' || screenId === 'final' || (screenId === 'chapter-3' && step === lastStep(index))
-        ? `${ui.hints.notes}   ${ui.hints.sideQuests}`
-        : ui.hints.notes;
+      : [
+          cardHint,
+          ui.hints.notes,
+          screenId === 'character' || screenId === 'final' || (screenId === 'chapter-3' && step === lastStep(index))
+            ? ui.hints.sideQuests
+            : '',
+        ]
+          .filter(Boolean)
+          .join('   ');
 
   return (
     <header className={`hud sys${screenId === 'title' ? ' is-off' : ''}`} data-no-advance>
@@ -43,6 +51,11 @@ export function Hud() {
           {ui.catalog} {ui.tiers[motifTier]}
         </span>
       </div>
+      {canReturnToSkills && screenId !== 'character' && (
+        <button type="button" className="hud__return mono" onMouseDown={noFocus} onClick={returnToSkills}>
+          {ui.skillsReturn}
+        </button>
+      )}
       <span className="hud__hint mono">{hint}</span>
       <nav className="hud__nav">
         <button

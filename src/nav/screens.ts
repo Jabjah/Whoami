@@ -1,4 +1,4 @@
-import { screens, type Beat, type ScreenId } from '../content';
+import { featuredSideQuests, screens, type Beat, type Card, type ScreenId } from '../content';
 
 export type { ScreenId };
 
@@ -45,4 +45,10 @@ export function isScreenId(value: string): value is ScreenId {
 export function beatAt(id: ScreenId, step: number): Beat | undefined {
   const beats = screens[id].beats;
   return beats[Math.min(Math.max(0, step), beats.length - 1)];
+}
+
+/** The openable cards at a position (keys 1, 2): side quests' two chips, or the beat's own `cards`. */
+export function cardsAt(id: ScreenId, step: number): readonly Card[] {
+  if (id === 'side-quests') return featuredSideQuests;
+  return beatAt(id, step)?.cards ?? [];
 }

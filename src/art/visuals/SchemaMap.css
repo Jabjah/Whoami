@@ -62,8 +62,29 @@
 .vis-smap__photo {
   fill: #f3e2c7;
 }
+/* Fill comes inline from the retailer's swatch (teal). */
 .vis-smap__shoe {
-  fill: #4b3fb5;
+  fill: #1ba7a4;
+}
+.vis-smap__strip {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-smap__strip-bar {
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+}
+.vis-smap__edge-our {
+  fill: var(--vis-cyan);
+  stroke: var(--vis-cyan);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.vis-smap__edge-their {
+  fill: var(--vis-ink);
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
 .vis-smap__scrib {
   fill: none;
@@ -187,6 +208,9 @@
   }
   .vis-smap__cap {
     animation: vis-pop 420ms var(--vis-pop) 1500ms both;
+  }
+  .vis-smap__strip {
+    animation: vis-pop 360ms var(--vis-pop) var(--d, 1350ms) both;
   }
   .vis-smap__done {
     animation: vis-burst 520ms var(--vis-pop) 2300ms both;

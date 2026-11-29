@@ -315,8 +315,22 @@
   stroke: var(--vis-ink);
   stroke-width: 1.5;
 }
-.vis-purple__ghost .vis-purple__word {
-  font-size: 15px;
+.vis-purple__sw {
+  stroke: var(--vis-ink);
+  stroke-width: 1.5;
+}
+.vis-purple__paper--product {
+  stroke-width: 3.5;
+}
+.vis-purple__paper--code {
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+.vis-purple__squiggle {
+  fill: none;
+  stroke: var(--vis-warn);
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
 
 /* ================================================================ 3. MatchConfidence */

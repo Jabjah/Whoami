@@ -335,9 +335,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    'label value'
+    'label sources'
     'bar bar';
   align-items: end;
+  column-gap: 20px;
   row-gap: 10px;
   transition: opacity 400ms var(--ease-out);
 }
@@ -360,27 +361,65 @@
   text-transform: uppercase;
   letter-spacing: 1px;
 }
-.stat__value {
-  grid-area: value;
-  font-size: 42px;
+.stat__sources {
+  grid-area: sources;
+  display: flex;
+  gap: 10px;
+}
+/* footnote chip: jumps to the beat where the skill was earned */
+.stat__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 3px 14px;
+  border: 1.5px solid rgba(127, 233, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(127, 233, 255, 0.06);
+  color: var(--sys-cyan-2);
+  font-size: 21px;
   font-weight: 700;
-  line-height: 1;
-  color: var(--sys-text);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.stat__source:hover {
+  background: rgba(127, 233, 255, 0.2);
+  border-color: var(--sys-cyan);
+}
+.stat__source-arrow {
+  font-size: 18px;
+  color: var(--sys-cyan);
 }
 .stat__bar {
   grid-area: bar;
   position: relative;
-  height: 18px;
-  border-radius: 10px;
-  background: var(--sys-track);
+  height: 28px;
+  border-radius: 14px;
+  background: rgba(127, 233, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(127, 233, 255, 0.18);
   overflow: hidden;
+}
+/* four light ticks (at 20/40/60/80%) so relative length reads at a glance */
+.stat__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)) 20% 0 / 2px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)) 40% 0 / 2px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)) 60% 0 / 2px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)) 80% 0 / 2px 100% no-repeat;
 }
 .stat__bar > i {
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--sys-bar);
   box-shadow: 0 0 12px rgba(127, 233, 255, 0.8);
   animation: stat-fill 900ms var(--ease-out) both;
@@ -390,8 +429,7 @@
     width: 0;
   }
 }
-.stat--sig .stat__label,
-.stat--sig .stat__value {
+.stat--sig .stat__label {
   color: var(--sys-gold-2);
 }
 .stat--sig .stat__tag {
@@ -406,13 +444,12 @@
   background: rgba(80, 255, 140, 0.12);
   animation: sys-pulse 2.6s ease-in-out infinite;
 }
-.stat.is-lit .stat__label,
-.stat.is-lit .stat__value {
+.stat.is-lit .stat__label {
   color: var(--sys-green);
 }
 .stat.is-lit .stat__bar > i {
   background: repeating-linear-gradient(115deg, #3cc7ef 0 12px, #a9f3ff 12px 24px);
-  background-size: 52px 20px;
+  background-size: 52px 28px;
   animation:
     stat-drain 1400ms var(--ease-out) both,
     sys-stripe-lg 2.4s linear infinite;
@@ -432,48 +469,419 @@
   }
 }
 
-/* ------------------------------------------------------------------ "What I've unlocked" */
+/* ------------------------------------------------------------------ "What I've unlocked": four picture tiles */
 .trophies {
-  padding: 28px 40px 36px;
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 14px 4px 4px;
 }
-.trophies .panel__text {
-  gap: 8px;
+.trophies__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
-.trophies .headline {
-  font-size: 54px;
+.trophies__title {
+  font-family: var(--font-comic);
+  font-weight: 400;
+  font-size: 60px;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--ink);
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 #ff7a59;
+  transform: rotate(-1.5deg);
 }
-/* a 3×2 grid that takes the rest of the panel */
 .trophies__grid {
   flex: 1 1 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 26px 32px;
 }
 .trophy {
+  --tilt: -1.2deg;
+  --field: var(--field-sunset);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 18px 22px;
+  gap: 8px;
   min-height: 0;
-  animation: rise-in var(--dur-med) var(--ease-out) both;
+  padding: 12px 12px 8px;
+  background: var(--page);
+  border: var(--panel-border);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(var(--tilt));
+  animation: tile-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
-.trophy__icon {
+.trophy--2 { --tilt: 1.1deg; --field: var(--field-teal); }
+.trophy--3 { --tilt: 1deg; --field: var(--field-lilac); }
+.trophy--4 { --tilt: -1.2deg; --field: var(--field-sky); }
+.trophy__art {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
-  color: var(--sys-gold);
+  align-items: center;
+  justify-content: center;
+  background: var(--field);
+  border: 4px solid var(--ink);
+  overflow: hidden;
+}
+.trophy__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--halftone);
+  pointer-events: none;
+  opacity: 0.6;
 }
 .trophy__label {
-  font-size: 28px;
+  flex: none;
+  font-family: var(--font-comic);
+  font-size: 34px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  padding-top: 2px;
+  text-align: center;
+  color: var(--ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.trophy__label--long {
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+.trophies__notes {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+.trophies__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 20px 4px;
+  font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.15;
-  color: #ffffff;
+  font-size: 26px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
 }
 
-/* ------------------------------------------------------------------ "Day one" */
+/* the big graphics inside the trophy tiles */
+.tart {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--ink);
+}
+.tart__big {
+  font-family: var(--font-comic);
+  font-size: 110px;
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: #ffffff;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
+}
+.tart__zero {
+  font-size: 170px;
+}
+.tart__arrow {
+  flex: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tart__burst {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 208px;
+  animation: chip-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) 200ms both;
+}
+.tart__burst > svg {
+  position: absolute;
+  inset: 0;
+  fill: var(--caption-bg);
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.tart__burst-text {
+  position: relative;
+  font-family: var(--font-comic);
+  font-size: 50px;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: var(--ink);
+  transform: rotate(-6deg);
+}
+.tart__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.tart__money {
+  font-family: var(--font-comic);
+  font-size: 46px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  padding: 6px 18px 2px;
+  background: var(--caption-bg);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+.tart__tile {
+  fill: #ffffff;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.tart__tile-img {
+  fill: #ffcf4a;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.tart__tile-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tart__row {
+  fill: #50c878;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  animation: rise-in var(--dur-med) var(--ease-out) both;
+}
+.tart__row rect {
+  stroke-width: 2.5;
+}
+.tart__bar {
+  fill: var(--sys-cyan-deep);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.tart__badge,
+.tart__bot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--sys-bg-solid);
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  color: var(--sys-gold);
+}
+.tart__badge {
+  width: 160px;
+  height: 160px;
+}
+.tart__bot {
+  width: 120px;
+  height: 120px;
+}
+.tart--agents {
+  gap: 40px;
+}
+.tart__pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.tart__pair .tart__mini {
+  margin-left: -18px;
+  margin-bottom: -14px;
+  position: relative;
+}
+
+/* ------------------------------------------------------------------ large icon lines */
+.ilines {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+}
+.ilines__line {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 1.08;
+  color: var(--ink);
+  animation: rise-in var(--dur-med) var(--ease-out) both;
+}
+.ilines__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--caption-bg);
+  border: 4px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+}
+
+/* Chapter 1 Director: the retailer hub beside three "what I learned" lines */
+.panel--figure-lines .figure-row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 56px;
+}
+.figure-row__flow {
+  flex: none;
+  width: 600px;
+  height: 264px;
+}
+.figure-row__flow .flow {
+  zoom: 0.6;
+  margin-top: 0;
+}
+.panel--figure-lines .ilines {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-top: 0;
+  gap: 22px;
+}
+.panel--figure-lines .ilines__line {
+  font-size: 32px;
+}
+.panel--figure-lines .ilines__icon {
+  width: 56px;
+  height: 56px;
+}
+
+/* a small openable chip in the panel's bottom-right corner; the visual keeps clear of it */
+.panel--visual.panel--has-cards {
+  padding-bottom: 70px;
+}
+.corner-cards {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  gap: 14px;
+}
+.corner-cards__chip {
+  font-size: 24px;
+  padding: 6px 8px 6px 14px;
+  gap: 10px;
+}
+.corner-cards__chip .side__chip-key {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+}
+
+/* Chapter 3 "Building now": two large clickable icon tiles */
+.panel--tiles {
+  padding: 36px 48px 44px;
+  gap: 26px;
+}
+.panel--tiles .headline {
+  font-size: 64px;
+}
+.ctiles {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px;
+}
+.ctiles__tile {
+  --tilt: -1.4deg;
+  --field: var(--field-teal);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 14px 12px;
+  background: var(--page);
+  border: var(--panel-border);
+  box-shadow: 9px 9px 0 var(--ink);
+  transform: rotate(var(--tilt));
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  animation: tile-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+.ctiles__tile:hover {
+  translate: 0 -4px;
+}
+.ctiles__tile--2 {
+  --tilt: 1.4deg;
+  --field: var(--field-lilac);
+}
+.ctiles__block {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--field);
+  border: 4px solid var(--ink);
+  overflow: hidden;
+}
+.ctiles__block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--halftone);
+  pointer-events: none;
+}
+.ctiles__block > svg {
+  position: relative;
+  z-index: 1;
+}
+.ctiles__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.ctiles__label {
+  font-family: var(--font-comic);
+  font-size: 58px;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.ctiles__key {
+  width: 46px;
+  height: 46px;
+  font-size: 26px;
+  border: 3px solid var(--ink);
+}
+
+/* ------------------------------------------------------------------ "Rewind" */
 .panel--bare {
   background: none;
 }
@@ -712,19 +1120,23 @@
   flex: 1 1 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* 60 columns: three big tiles of 20 on top, five hobby tiles of 12 below (no column gap; tiles carry the spacing) */
+  grid-template-columns: repeat(60, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 26px 26px;
+  gap: 26px 0;
+  margin-inline: -10px;
 }
 .about__tile {
   --tilt: -1.4deg;
   --field: var(--field-sunset);
-  grid-column: span 3;
+  grid-column: span 12;
+  margin-inline: 10px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-height: 0;
-  padding: 12px 12px 8px;
+  padding: 10px 10px 8px;
   background: var(--page);
   border: var(--panel-border);
   box-shadow: 8px 8px 0 var(--ink);
@@ -734,7 +1146,7 @@
 .about__tile--family,
 .about__tile--dog,
 .about__tile--cats {
-  grid-column: span 4;
+  grid-column: span 20;
 }
 .about__tile--family { --tilt: -1.6deg; --field: var(--field-sunset); }
 .about__tile--dog { --tilt: 1.2deg; --field: var(--field-teal); }
@@ -743,6 +1155,7 @@
 .about__tile--games { --tilt: -1.2deg; --field: var(--field-mint); }
 .about__tile--reading { --tilt: 1.6deg; --field: var(--field-sunset); }
 .about__tile--lifting { --tilt: -1.5deg; --field: var(--field-teal); }
+.about__tile--ai { --tilt: 1.3deg; --field: var(--field-lilac); }
 @keyframes about-pop {
   from {
     opacity: 0;
@@ -776,8 +1189,8 @@
 .about__label {
   flex: none;
   font-family: var(--font-comic);
-  font-size: 32px;
-  letter-spacing: 1.5px;
+  font-size: 28px;
+  letter-spacing: 1px;
   line-height: 1;
   padding-top: 2px;
   text-align: center;
@@ -789,4 +1202,5 @@
 .about__tile--dog .about__label,
 .about__tile--cats .about__label {
   font-size: 38px;
+  letter-spacing: 1.5px;
 }

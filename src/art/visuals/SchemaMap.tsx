@@ -16,9 +16,16 @@ const PILL_X = 42;
 const SLOT_X = 660;
 const SLOT_W = 228;
 const NODE_X = 472;
-/** Swatches: our value (left) and their term (right). */
-const OUR = ['#8b4fe0', '#1fb5b0', '#ffcf4a'] as const;
-const THEIR = ['#4b3fb5', '#178f8a', '#ffb547'] as const;
+/**
+ * Swatches: our value (left) and their term (right). The headline pair is one colour that two
+ * systems name differently: a clear blue on our side, a teal close to it on theirs.
+ */
+const OUR = ['#2f7fe0', '#ff9a6b', '#ffcf4a'] as const;
+const THEIR = ['#1ba7a4', '#f2734f', '#ffb547'] as const;
+/** Where each side draws the blue/teal line on the strip under the headline node (0..1). */
+const OUR_EDGE = 0.62;
+const THEIR_EDGE = 0.38;
+const STRIP_W = 132;
 
 function pillW(text: string, big: boolean): number {
   return Math.round(text.length * (big ? 26 : 21) * 0.6 + (big ? 74 : 62));
@@ -81,6 +88,12 @@ export function SchemaMap({ active }: VisualProps) {
         <pattern id={`${id}-dots`} width="7" height="7" patternUnits="userSpaceOnUse">
           <circle cx="3.5" cy="3.5" r="1.4" className="vis-dot" />
         </pattern>
+        <linearGradient id={`${id}-hue`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#2563d8" />
+          <stop offset="0.5" stopColor={OUR[0]} />
+          <stop offset="0.75" stopColor="#1f9bc2" />
+          <stop offset="1" stopColor={THEIR[0]} />
+        </linearGradient>
         <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="4" result="b" />
           <feMerge>
@@ -127,7 +140,7 @@ export function SchemaMap({ active }: VisualProps) {
         </text>
         <rect x={R_X + 18} y="82" width="104" height="64" className="vis-smap__photo vis-ink-stroke vis-ink-stroke--thin" />
         <g transform={`translate(${R_X + 70} 116) scale(0.62) translate(-70 -46)`}>
-          <path d={SHOE_UPPER} className="vis-smap__shoe vis-ink-stroke" />
+          <path d={SHOE_UPPER} className="vis-smap__shoe vis-ink-stroke" style={{ fill: THEIR[0] }} />
           <path d={SHOE_SOLE} className="vis-paper vis-ink-stroke" />
           <path d={SHOE_DETAIL} className="vis-ink-line" />
         </g>
@@ -172,8 +185,26 @@ export function SchemaMap({ active }: VisualProps) {
         const x0 = L_X + L_W;
         return (
           <g key={ours}>
-            <path d={`M${x0} ${y} H${SLOT_X}`} pathLength={1} className={`vis-smap__wire${big ? ' vis-smap__wire--big' : ''}`} style={cssVars({ '--d': `${300 + i * 120}ms` })} />
-            <path d={`M${NODE_X} ${y} H${SLOT_X}`} pathLength={1} className="vis-smap__wire-ink" style={cssVars({ '--d': `${t + 380}ms` })} />
+            {big ? (
+              <>
+                {/* the headline wire carries our blue in and their teal out */}
+                <path d={`M${x0} ${y} H${NODE_X}`} pathLength={1} className="vis-smap__wire vis-smap__wire--big" style={cssVars({ '--d': '300ms', stroke: OUR[0] })} />
+                <path d={`M${NODE_X} ${y} H${SLOT_X}`} pathLength={1} className="vis-smap__wire vis-smap__wire--big" style={cssVars({ '--d': `${t + 380}ms`, stroke: THEIR[0] })} />
+                {/* the same colour range, cut in two different places */}
+                <g transform={`translate(${NODE_X - STRIP_W / 2} ${y + 50})`}>
+                  <g className="vis-smap__strip" style={cssVars({ '--d': `${t + 700}ms` })}>
+                    <rect width={STRIP_W} height="14" rx="3" fill={`url(#${id}-hue)`} className="vis-smap__strip-bar" />
+                    <path className="vis-smap__edge-our" d={`M${STRIP_W * OUR_EDGE} -8 V22 M${STRIP_W * OUR_EDGE - 6} -14 L${STRIP_W * OUR_EDGE} -6 L${STRIP_W * OUR_EDGE + 6} -14 Z`} />
+                    <path className="vis-smap__edge-their" d={`M${STRIP_W * THEIR_EDGE} -8 V22 M${STRIP_W * THEIR_EDGE - 6} 28 L${STRIP_W * THEIR_EDGE} 20 L${STRIP_W * THEIR_EDGE + 6} 28 Z`} />
+                  </g>
+                </g>
+              </>
+            ) : (
+              <>
+                <path d={`M${x0} ${y} H${SLOT_X}`} pathLength={1} className="vis-smap__wire" style={cssVars({ '--d': `${300 + i * 120}ms` })} />
+                <path d={`M${NODE_X} ${y} H${SLOT_X}`} pathLength={1} className="vis-smap__wire-ink" style={cssVars({ '--d': `${t + 380}ms` })} />
+              </>
+            )}
             <circle cx={x0} cy={y} r="6" className="vis-smap__port" />
             <g transform={`translate(${NODE_X} ${y})`}>
               <g className="vis-smap__node" style={cssVars({ '--d': `${t + 300}ms` })}>

@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState, type ReactElement } from 'react';
-import { featuredSideQuests, screens, ui } from '../content';
+import { screens, ui } from '../content';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useNav } from '../nav/NavContext';
-import { beatAt, type ScreenId } from '../nav/screens';
+import { beatAt, cardsAt, type ScreenId } from '../nav/screens';
 import { AboutPanel, AchievementsPanel, RewindPanel, SideQuestsPanel, StatsPanel, StoryPanel } from '../screens/Panels';
 import { VisualBox } from '../screens/Visual';
 import { Overlay } from './DetailPanel';
@@ -17,14 +17,19 @@ interface Shown {
 }
 
 /** The panel for a position. Screens whose beats build one panel keep one key, so the panel stays. */
-function panelFor(screenId: ScreenId, step: number, onOpen: (i: number) => void): { key: string; node: ReactElement | null } {
+function panelFor(
+  screenId: ScreenId,
+  step: number,
+  onOpen: (i: number) => void,
+  onJump: (id: ScreenId, step: number) => void,
+): { key: string; node: ReactElement | null } {
   const beat = beatAt(screenId, step);
   if (!beat || screenId === 'title') return { key: 'title', node: null };
   switch (screenId) {
     case 'about':
       return { key: 'about', node: <AboutPanel beat={beat} /> };
     case 'character':
-      return { key: 'character', node: <StatsPanel beat={beat} evalsLit={step >= 1} /> };
+      return { key: 'character', node: <StatsPanel beat={beat} evalsLit={step >= 1} onJump={onJump} /> };
     case 'quests':
       return { key: 'quests', node: <AchievementsPanel beat={beat} /> };
     case 'rewind':
@@ -32,7 +37,7 @@ function panelFor(screenId: ScreenId, step: number, onOpen: (i: number) => void)
     case 'side-quests':
       return { key: 'side-quests', node: <SideQuestsPanel onOpen={onOpen} /> };
     default:
-      return { key: `${screenId}/${step}`, node: <StoryPanel beat={beat} /> };
+      return { key: `${screenId}/${step}`, node: <StoryPanel beat={beat} onOpen={onOpen} /> };
   }
 }
 
@@ -83,9 +88,9 @@ export function Content() {
   const nav = useNav();
   const { screenId, step, index, screen } = nav;
   const cover = screenId === 'title';
-  const { key, node } = panelFor(screenId, step, nav.showCard);
+  const { key, node } = panelFor(screenId, step, nav.showCard, nav.jumpFromSkills);
   const beat = beatAt(screenId, step);
-  const card = nav.openCard === null ? undefined : featuredSideQuests[nav.openCard];
+  const card = nav.openCard === null ? undefined : cardsAt(screenId, step)[nav.openCard];
 
   return (
     <main className={`content${cover ? ' is-off' : ''}`}>
@@ -115,7 +120,7 @@ export function Content() {
         </Overlay>
       )}
       {card && (
-        <Overlay heading={card.label} kicker={screens['side-quests'].name} onClose={nav.close} wide>
+        <Overlay heading={card.heading ?? card.label} kicker={screens[screenId].name} onClose={nav.close} wide>
           <div className="overlay__visual-slot">
             <VisualBox name={card.visual} className="overlay__visual" />
           </div>

@@ -598,6 +598,71 @@ function Lifting() {
   );
 }
 
+/** A home-made robot tinkering beside a bubbling flask, holding a glowing chip. */
+function AiExperiments() {
+  const u = useUid();
+  const dots = `${u}-ai-dots`;
+  const glow = `${u}-ai-glow`;
+  return (
+    <svg className="art-about art-about-ai" viewBox="0 0 260 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <Dots id={dots} />
+        <radialGradient id={glow}>
+          <stop offset="0%" stopColor="#fff3c4" stopOpacity="1" />
+          <stop offset="100%" stopColor="#ffcf4a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="130" cy="190" rx="104" ry="7" fill={INK} opacity="0.2" />
+      {/* bubbling flask */}
+      <path d="M 186 104 L 186 132 L 166 176 C 162 184, 168 190, 176 190 L 224 190 C 232 190, 238 184, 234 176 L 214 132 L 214 104 Z" fill="#ffffff" {...heavy} strokeWidth={4.2} />
+      <path d="M 176 158 L 224 158 L 234 176 C 238 184, 232 190, 224 190 L 176 190 C 168 190, 162 184, 166 176 Z" fill="#5ccf8f" />
+      <path d="M 210 158 L 224 158 L 234 176 C 238 184, 232 190, 224 190 L 214 190 C 222 180, 218 168, 210 158 Z" fill="#2f9e6c" />
+      <path d="M 186 104 L 186 132 L 166 176 C 162 184, 168 190, 176 190 L 224 190 C 232 190, 238 184, 234 176 L 214 132 L 214 104 Z" fill="none" {...heavy} strokeWidth={4.2} />
+      <rect x="180" y="96" width="40" height="10" rx="4" fill="#d4dcef" {...light} />
+      <circle cx="194" cy="172" r="4" fill="#ffffff" />
+      <circle cx="206" cy="80" r="7" fill="#ffffff" {...light} strokeWidth={2.6} />
+      <circle cx="194" cy="58" r="5" fill="#ffffff" {...light} strokeWidth={2.4} />
+      <circle cx="210" cy="40" r="3.5" fill="#ffffff" {...light} strokeWidth={2} />
+      {/* the robot */}
+      <path d="M 84 34 L 84 18" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+      <circle cx="84" cy="14" r="16" fill={`url(#${glow})`} />
+      <circle cx="84" cy="14" r="6.5" fill="#ff5d7a" {...light} />
+      <rect x="44" y="32" width="80" height="58" rx="14" fill="#7fe9ff" {...heavy} />
+      <path d="M 104 34 C 118 36, 124 44, 124 60 L 124 76 C 124 84, 118 90, 108 90 C 114 74, 114 50, 104 34 Z" fill="#3cc7ef" />
+      <rect x="56" y="44" width="56" height="34" rx="9" fill="#1a2648" {...light} />
+      <circle cx="72" cy="61" r="7" fill="#ffe14d" />
+      <circle cx="96" cy="61" r="7" fill="#ffe14d" />
+      <circle cx="74" cy="58" r="2.4" fill="#ffffff" />
+      <circle cx="98" cy="58" r="2.4" fill="#ffffff" />
+      <path d="M 78 72 C 82 76, 88 76, 92 72" fill="none" stroke="#ffe14d" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="44" cy="61" r="6" fill="#ff7a59" {...light} />
+      <circle cx="124" cy="61" r="6" fill="#ff7a59" {...light} />
+      <rect x="76" y="90" width="16" height="10" fill="#8a93ad" {...light} />
+      {/* body, a box with a patch and bolts */}
+      <rect x="50" y="98" width="68" height="62" rx="10" fill="#ffb547" {...heavy} />
+      <path d="M 100 100 C 114 104, 118 114, 118 128 L 118 150 C 118 156, 114 160, 108 160 C 114 140, 112 116, 100 100 Z" fill="#e0862a" />
+      <path d="M 100 100 C 114 104, 118 114, 118 128 L 118 150 C 118 156, 114 160, 108 160 C 114 140, 112 116, 100 100 Z" fill={`url(#${dots})`} />
+      <rect x="58" y="108" width="20" height="14" rx="2" fill="#ffffff" {...light} strokeWidth={2.4} transform="rotate(-8 68 115)" />
+      <circle cx="60" cy="150" r="3" fill={INK} />
+      <circle cx="108" cy="110" r="3" fill={INK} />
+      <path d="M 70 160 L 70 178 M 98 160 L 98 178" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+      <ellipse cx="68" cy="182" rx="12" ry="6" fill="#3a3f55" {...light} strokeWidth={2.4} />
+      <ellipse cx="100" cy="182" rx="12" ry="6" fill="#3a3f55" {...light} strokeWidth={2.4} />
+      {/* arms: one waves, one holds up a glowing chip */}
+      <path d="M 50 118 C 36 112, 30 100, 32 88" fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+      <circle cx="32" cy="84" r="7" fill="#d4dcef" {...light} />
+      <path d="M 118 120 C 132 124, 140 128, 148 130" fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+      <circle cx="152" cy="126" r="22" fill={`url(#${glow})`} />
+      <rect x="140" y="114" width="24" height="24" rx="4" fill="#ffcf4a" {...light} transform="rotate(10 152 126)" />
+      <rect x="146" y="120" width="12" height="12" rx="2" fill="#1a2648" transform="rotate(10 152 126)" />
+      <path d="M 144 110 L 144 106 M 152 110 L 152 105 M 160 111 L 161 107 M 144 142 L 143 146 M 152 142 L 151 147 M 160 141 L 160 145" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <Sparkle x={164} y={86} r={10} fill="#ffe14d" />
+      <Sparkle x={24} y={140} r={7} />
+      <Sparkle x={240} y={60} r={8} fill="#ffe14d" />
+    </svg>
+  );
+}
+
 const ART: Record<AboutArtName, () => ReactElement> = {
   family: Family,
   dog: Dog,
@@ -606,6 +671,7 @@ const ART: Record<AboutArtName, () => ReactElement> = {
   games: Games,
   reading: Reading,
   lifting: Lifting,
+  ai: AiExperiments,
 };
 
 export interface AboutArtProps {

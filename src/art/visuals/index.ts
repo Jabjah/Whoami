@@ -30,6 +30,7 @@ export { VantageResult } from './VantageResult';
 export { IdMismatch } from './IdMismatch';
 export { ConfidenceApi } from './ConfidenceApi';
 export { ClusterResult } from './ClusterResult';
+export { ClusterIntro } from './ClusterIntro';
 
 /** Keys for the chapter-beat visuals (named after their `visualText` entries). */
 export type BeatVisualKey = 'manualGrind' | 'filterVanish' | 'schemaMap' | 'platformLoop';

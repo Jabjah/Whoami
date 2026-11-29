@@ -5,47 +5,143 @@ import './visuals.css';
 const CX = 320;
 const CY = 172;
 
-/**
- * Hand-placed chaos in a ring around the chip: six along the top, six along the bottom and the
- * long spellings down each side. Centre x/y, tilt, lettering style, ink colour, paper colour, size.
- * The tags tumble from here into the chip; a faded, smaller copy of each stays behind.
- */
-const TAGS: ReadonlyArray<readonly [number, number, number, number, number, number, number]> = [
-  [70, 46, -6, 0, 0, 0, 1],
-  [170, 50, 5, 1, 1, 1, 0.95],
-  [270, 44, -3, 2, 2, 0, 1],
-  [370, 50, 6, 3, 3, 2, 1],
-  [470, 46, -5, 0, 4, 0, 0.95],
-  [570, 50, 4, 1, 5, 1, 1],
-  [70, 306, 5, 2, 6, 0, 1],
-  [170, 300, -6, 3, 0, 2, 1],
-  [270, 306, 3, 0, 1, 0, 0.95],
-  [86, 118, -4, 1, 2, 1, 0.9],
-  [554, 118, 5, 2, 3, 0, 0.9],
-  [86, 172, 4, 3, 4, 2, 0.9],
-  [554, 172, -5, 0, 5, 0, 0.9],
-  [86, 226, -3, 1, 6, 1, 0.9],
-  [370, 300, -4, 2, 0, 0, 1],
-  [470, 306, 6, 3, 1, 1, 1],
-  [554, 226, 4, 0, 2, 2, 0.9],
-  [570, 300, -5, 1, 3, 0, 1],
-];
-const FONT_CLASS = ['vis-hand', 'vis-cond', 'vis-mono', 'vis-serif'] as const;
-const INKS = ['#7b3fc4', '#a05ac9', '#5b2a86', '#c084fc', '#6a1b9a', '#8e44ad', '#b07cd8'] as const;
-const PAPERS = ['#ffffff', '#fff4d8', '#fdeefe'] as const;
+/** What kind of spelling a tag is; sets its lettering and paper. */
+type Kind = 'shade' | 'lang' | 'product' | 'code' | 'typo';
 
-/** Chapter 2 signature: eighteen messy spellings of purple collapse into one clean colour family. */
+/**
+ * Each real variety gets its own tint (lighter for lavender and periwinkle, deeper for plum and
+ * indigo...) and a lettering style by kind. Unknown words fall back to a plain purple shade.
+ */
+const VARIETY: Record<string, readonly [Kind, string]> = {
+  purple: ['shade', '#8b4fe0'],
+  purpel: ['typo', '#9257dc'],
+  prpl: ['code', '#7a3fc8'],
+  violet: ['lang', '#7f5bdc'],
+  morado: ['lang', '#6e2c9e'],
+  lila: ['lang', '#c3a0ec'],
+  viola: ['lang', '#9a5fd0'],
+  indigo: ['shade', '#3f2a9c'],
+  periwinkle: ['shade', '#a3a8f2'],
+  lavender: ['shade', '#c8b0f0'],
+  plum: ['shade', '#6b2457'],
+  mauve: ['shade', '#c08bb8'],
+  'royal purple': ['product', '#6a2fb8'],
+  'grape crush': ['product', '#6f2d8f'],
+  'midnight orchid': ['product', '#3d2268'],
+  'purple/dk': ['code', '#5a2a8f'],
+  'dk purple': ['code', '#55278a'],
+  purplish: ['shade', '#a476dc'],
+};
+/** Lettering per kind: font class, size (px), average glyph width (em), ink, paper. */
+const KIND: Record<Kind, readonly [string, number, number, string, string]> = {
+  shade: ['vis-cond', 21, 0.5, '#4a1f78', '#ffffff'],
+  lang: ['vis-serif', 19, 0.66, '#5b2a86', '#fffaf0'],
+  product: ['vis-hand', 20, 0.5, '#6a1b9a', '#fff4d8'],
+  code: ['vis-mono', 17, 0.62, '#3d2a5c', '#eef1f6'],
+  typo: ['vis-hand', 20, 0.52, '#7b3fc4', '#ffffff'],
+};
+
+const TAG_H = 34;
+const SW = 13;
+const PAD_L = 9;
+const GAP = 7;
+const PAD_R = 11;
+/** Tag width from its word: left pad + swatch + gap + text + right pad. */
+function tagW(word: string, kind: Kind): number {
+  const [, size, em] = KIND[kind];
+  return Math.round(PAD_L + SW + GAP + word.length * size * em + PAD_R);
+}
+
+/** Which spellings sit where (by index): a ring of rows and columns around the chip. */
+const TOP = [0, 2, 3, 10, 5, 4];
+const BOTTOM = [6, 14, 13, 11];
+const LEFT = [1, 8, 7, 15];
+const RIGHT = [9, 12, 16, 17];
+const TILT = [-5, 4, -3, 5, -4, 3, -6, 4, -2, 6, -5, 3, 4, -4, 5, -3, 2, -5];
+
+interface Placed {
+  x: number;
+  y: number;
+  w: number;
+  kind: Kind;
+  tint: string;
+}
+
+function variety(word: string): readonly [Kind, string] {
+  return VARIETY[word.toLowerCase()] ?? ['shade', '#8b4fe0'];
+}
+
+/** Spread one row across the width, gaps shared evenly. */
+function row(ids: number[], words: readonly string[], y: number, out: Map<number, Placed>) {
+  const ws = ids.map((i) => tagW(words[i] ?? '', variety(words[i] ?? '')[0]));
+  const total = ws.reduce((a, b) => a + b, 0);
+  const gap = (636 - total) / Math.max(1, ids.length - 1);
+  let x = 2;
+  ids.forEach((i, k) => {
+    const w = ws[k] ?? 0;
+    const [kind, tint] = variety(words[i] ?? '');
+    out.set(i, { x: x + w / 2, y: y + (k % 2 ? 5 : 0), w, kind, tint });
+    x += w + gap;
+  });
+}
+
+function column(ids: number[], words: readonly string[], cx: number, y0: number, y1: number, out: Map<number, Placed>) {
+  const step = ids.length > 1 ? (y1 - y0) / (ids.length - 1) : 0;
+  ids.forEach((i, k) => {
+    const [kind, tint] = variety(words[i] ?? '');
+    const w = tagW(words[i] ?? '', kind);
+    out.set(i, { x: cx + (k % 2 ? 4 : -4) * Math.sign(cx - CX), y: y0 + k * step, w, kind, tint });
+  });
+}
+
+function layout(words: readonly string[]): Placed[] {
+  const out = new Map<number, Placed>();
+  row(TOP, words, 40, out);
+  row(BOTTOM, words, 306, out);
+  column(LEFT, words, 84, 98, 248, out);
+  column(RIGHT, words, 552, 98, 248, out);
+  return words.map((w, i) => out.get(i) ?? { x: CX, y: CY, w: tagW(w, 'shade'), kind: 'shade', tint: '#8b4fe0' });
+}
+
+/** One tag: a tinted swatch and the word in its own lettering. Centred on 0,0. */
+function Tag({ word, p, ghost }: { word: string; p: Placed; ghost?: boolean }) {
+  const [font, , , ink, paper] = KIND[p.kind];
+  const x0 = -p.w / 2;
+  return (
+    <g>
+      {!ghost && <rect x={x0 + 3} y={-TAG_H / 2 + 3} width={p.w} height={TAG_H} rx="5" className="vis-ink-shadow" />}
+      <rect
+        x={x0}
+        y={-TAG_H / 2}
+        width={p.w}
+        height={TAG_H}
+        rx={p.kind === 'code' ? 2 : 5}
+        fill={paper}
+        className={ghost ? 'vis-purple__ghost-tag' : `vis-ink-stroke vis-purple__paper--${p.kind}`}
+      />
+      <rect x={x0 + PAD_L} y={-SW / 2} width={SW} height={SW} rx={p.kind === 'code' ? 1 : 4} fill={p.tint} className="vis-purple__sw" />
+      <text x={x0 + PAD_L + SW + GAP} y="7" fill={ink} className={`vis-purple__word ${font}`}>
+        {word}
+      </text>
+      {p.kind === 'typo' && <path className="vis-purple__squiggle" d={`M${x0 + 34} 12 q3 -4 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0`} />}
+    </g>
+  );
+}
+
+/** Chapter 2 signature: eighteen real varieties of purple collapse into one clean colour family. */
 export function PurpleCollapse({ active }: VisualProps) {
   const { on, run } = useVisualRun(active);
   const id = useSvgId();
   const { spellings, family } = visualText.purpleCollapse;
+  const placed = layout(spellings);
+  const pipX0 = -37;
   return (
     <svg
       key={run}
       className={`vis vis-purple${on ? ' is-on' : ''}`}
       viewBox="0 0 640 360"
       role="img"
-      aria-label={`${spellings.length} × → ${family}`}
+      aria-label={`${spellings.join(', ')} → ${family}`}
     >
       <defs>
         <pattern id={`${id}-dots`} width="7" height="7" patternUnits="userSpaceOnUse">
@@ -67,7 +163,7 @@ export function PurpleCollapse({ active }: VisualProps) {
 
       {/* spokes left behind: every spelling now points at one family */}
       <g className="vis-purple__spokes">
-        {TAGS.map(([x, y], i) => (
+        {placed.map(({ x, y }, i) => (
           <g key={i}>
             <path className="vis-purple__spoke" d={`M${x} ${y} L${CX} ${CY}`} style={cssVars({ '--d': `${900 + i * 18}ms` })} />
             <path className="vis-purple__node" d={`M${x} ${y - 5} L${x + 5} ${y} L${x} ${y + 5} L${x - 5} ${y} Z`} style={cssVars({ '--d': `${900 + i * 18}ms` })} />
@@ -75,48 +171,35 @@ export function PurpleCollapse({ active }: VisualProps) {
         ))}
       </g>
 
-      {/* what stays behind: every spelling, faded and small, still on its spoke */}
+      {/* what stays behind: every spelling, faded, still on its spoke */}
       <g className="vis-purple__ghosts">
         {spellings.map((word, i) => {
-          const [x, y, rot, font, ink, paper] = TAGS[i % TAGS.length] ?? TAGS[0]!;
-          const w = Math.max(42, word.length * 8.6 + 22);
+          const p = placed[i]!;
           return (
-            <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`} className="vis-purple__ghost">
-              <rect x={-w / 2} y={-13} width={w} height={26} rx="4" fill={PAPERS[paper]} className="vis-purple__ghost-tag" />
-              <circle cx={-w / 2 + 7} cy="0" r="2.4" className="vis-purple__hole" />
-              <text x="4" y="5" textAnchor="middle" fill={INKS[ink]} className={`vis-purple__word ${FONT_CLASS[font]}`}>
-                {word}
-              </text>
+            <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${TILT[i % TILT.length] ?? 0})`} className="vis-purple__ghost">
+              <Tag word={word} p={p} ghost />
             </g>
           );
         })}
       </g>
 
-      {/* the chaos: ink-lettered tags that tumble into the centre */}
+      {/* the chaos: tags that tumble into the centre */}
       {spellings.map((word, i) => {
-        const t = TAGS[i % TAGS.length] ?? TAGS[0]!;
-        const [x, y, rot, font, ink, paper, size] = t;
-        const w = Math.max(48, word.length * 10.5 + 26);
+        const p = placed[i]!;
+        const rot = TILT[i % TILT.length] ?? 0;
         return (
-          <g key={i} transform={`translate(${x} ${y})`}>
+          <g key={i} transform={`translate(${p.x} ${p.y})`}>
             <g
               className="vis-purple__tag"
               style={cssVars({
-                '--dx': `${CX - x}px`,
-                '--dy': `${CY - y}px`,
+                '--dx': `${CX - p.x}px`,
+                '--dy': `${CY - p.y}px`,
                 '--r': `${rot}deg`,
                 '--spin': `${rot > 0 ? 300 : -300}deg`,
                 '--d': `${380 + ((i * 7) % 18) * 22}ms`,
               })}
             >
-              <g transform={`scale(${size})`}>
-                <rect x={-w / 2 + 3} y={-14} width={w} height={32} rx="5" className="vis-ink-shadow" />
-                <rect x={-w / 2} y={-17} width={w} height={32} rx="5" fill={PAPERS[paper]} className="vis-ink-stroke" />
-                <circle cx={-w / 2 + 9} cy="-1" r="3.2" className="vis-purple__hole" />
-                <text x="6" y="5" textAnchor="middle" fill={INKS[ink]} className={`vis-purple__word ${FONT_CLASS[font]}`}>
-                  {word}
-                </text>
-              </g>
+              <Tag word={word} p={p} />
             </g>
           </g>
         );
@@ -132,9 +215,10 @@ export function PurpleCollapse({ active }: VisualProps) {
           <text x="-44" y="4" className="vis-purple__family">
             {family}
           </text>
+          {/* one pip per variety, each in its own tint: all of them now live here */}
           <g className="vis-purple__pips">
-            {spellings.map((_, i) => (
-              <rect key={i} x={-40 + i * 10} y="20" width="6" height="6" transform={`rotate(45 ${-37 + i * 10} 23)`} />
+            {placed.map((p, i) => (
+              <rect key={i} x={pipX0 + i * 10 - 3} y="20" width="6" height="6" style={{ fill: p.tint }} transform={`rotate(45 ${pipX0 + i * 10} 23)`} />
             ))}
           </g>
         </g>

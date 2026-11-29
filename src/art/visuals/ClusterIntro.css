@@ -1,0 +1,405 @@
+/* ClusterIntro (raw data through an API, turned into something people want): base = finished frame; motion only under no-preference. */
+.vis-cint__mark,
+.vis-cint__tag,
+.vis-cint__api,
+.vis-cint__row,
+.vis-cint__fig,
+.vis-cint__chunk,
+.vis-cint__badge,
+.vis-cint__screen,
+.vis-cint__card,
+.vis-cint__ring,
+.vis-cint__burst,
+.vis-cint__spark,
+.vis-cint__cap {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-cint__arrow {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.vis-cint__bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+/* --- LEFT: the raw product */
+.vis-cint__word {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 68px;
+  letter-spacing: 3px;
+}
+.vis-cint__word--shadow {
+  fill: var(--vis-cyan);
+}
+.vis-cint__swash {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-cint__tag-key {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vis-cint__feed {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 20px;
+}
+.vis-cint__stream {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.22;
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.vis-cint__bits {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 9;
+  stroke-dasharray: 7 9;
+  filter: drop-shadow(0 0 3px rgba(127, 233, 255, 0.9));
+}
+.vis-cint__inlet {
+  fill: none;
+  stroke: var(--vis-cyan-2);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.vis-cint__diamond {
+  fill: var(--vis-gold);
+}
+.vis-cint__via {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 3px;
+}
+.vis-cint__led {
+  fill: rgba(127, 233, 255, 0.18);
+  stroke: var(--vis-cyan);
+  stroke-width: 1.5;
+}
+.vis-cint__led--on {
+  fill: var(--vis-green);
+  stroke: #e3ffe9;
+}
+.vis-cint__rule {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-cint__brace {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-cint__key {
+  fill: var(--vis-cyan);
+  fill-opacity: 0.85;
+}
+.vis-cint__colon {
+  fill: var(--vis-cyan-2);
+}
+.vis-cint__val--text {
+  fill: rgba(234, 252, 255, 0.55);
+}
+.vis-cint__val--gold {
+  fill: var(--vis-gold);
+  fill-opacity: 0.85;
+}
+.vis-cint__stub {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 3;
+}
+.vis-cint__port {
+  fill: var(--vis-navy-2);
+  stroke: var(--vis-cyan);
+  stroke-width: 3;
+}
+
+/* --- MIDDLE: the builder */
+.vis-cint__arrow-hi {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: 0.7;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-cint__arm-out {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 34;
+  stroke-linecap: round;
+}
+.vis-cint__arm {
+  fill: none;
+  stroke: #2f5fa8;
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.vis-cint__shirt {
+  fill: #2f5fa8;
+}
+.vis-cint__shirt-fold {
+  fill: none;
+  stroke: #1c3b6e;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vis-cint__skin {
+  fill: #f4c39b;
+}
+.vis-cint__hair-hi {
+  fill: none;
+  stroke: #4b5675;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-cint__cheek {
+  fill: none;
+  stroke: #e98b6d;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-cint__lanyard {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-cint__badge-bg {
+  fill: var(--vis-navy);
+  stroke: var(--vis-gold);
+  stroke-width: 3;
+}
+.vis-cint__clip {
+  fill: var(--vis-gold-2);
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+}
+.vis-cint__role {
+  fill: var(--vis-gold-2);
+  font-family: var(--vis-font-cond);
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.3px;
+}
+.vis-cint__chunk-br {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.vis-cint__chunk-dot {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* --- RIGHT: the demo screen */
+.vis-cint__bar-top {
+  fill: var(--vis-coral);
+}
+.vis-cint__frame {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 5;
+}
+.vis-cint__chart-bg {
+  fill: #f4f6fb;
+}
+.vis-cint__grid {
+  fill: none;
+  stroke: #c8cfdc;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+.vis-cint__bar {
+  fill: #3e6496;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+.vis-cint__bar--hi {
+  fill: var(--vis-coral);
+}
+.vis-cint__axis {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-cint__trend {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 0.02 0.018;
+  stroke-linecap: round;
+}
+.vis-cint__card-hi {
+  stroke: var(--vis-gold);
+  stroke-width: 5;
+}
+.vis-cint__prod-a {
+  fill: var(--vis-coral);
+}
+.vis-cint__prod-b {
+  fill: #3e6496;
+}
+.vis-cint__prod-c {
+  fill: #2fbf71;
+}
+.vis-cint__scrib {
+  fill: none;
+  stroke: #4b5675;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-cint__price {
+  fill: #2fbf71;
+}
+.vis-cint__star {
+  fill: var(--vis-gold);
+  stroke: var(--vis-ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.vis-cint__star--off {
+  fill: #e4e6ea;
+}
+.vis-cint__ring-shape {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 5;
+  filter: drop-shadow(0 0 4px rgba(255, 207, 74, 0.9));
+}
+.vis-cint__burst-shape {
+  fill: var(--vis-gold);
+}
+.vis-cint__up {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-cint__spark-shape {
+  fill: var(--vis-gold);
+}
+.vis-cint__cap-txt {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 32px;
+  letter-spacing: 1.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-cint__api {
+    animation: vis-snap-left 520ms var(--vis-pop) both;
+  }
+  .vis-cint__mark {
+    animation: vis-pop 420ms var(--vis-pop) 120ms both;
+  }
+  .vis-cint__tag {
+    animation: vis-pop 380ms var(--vis-pop) var(--d, 200ms) both;
+  }
+  .vis-cint__stream {
+    animation: vis-fade-in 300ms ease-out 300ms both;
+  }
+  .vis-cint__bits {
+    animation: vis-cint-pour 1400ms var(--vis-out) var(--d, 300ms) both;
+  }
+  .vis-cint__row {
+    animation: vis-cint-type 300ms ease-out var(--d, 450ms) both;
+  }
+  .vis-cint__fig {
+    animation: vis-cint-rise 560ms var(--vis-pop) 750ms both;
+  }
+  .vis-cint__chunk {
+    animation: vis-cint-pull 520ms var(--vis-out) 1050ms both;
+  }
+  .vis-cint__arrow {
+    animation: vis-grow-x 520ms var(--vis-out) 1150ms both;
+  }
+  .vis-cint__screen {
+    animation: vis-snap-right 560ms var(--vis-pop) 1250ms both;
+  }
+  .vis-cint__bar {
+    animation: vis-grow-y 380ms var(--vis-out) var(--d, 1450ms) both;
+  }
+  .vis-cint__trend {
+    animation: vis-fade-in 400ms ease-out 1950ms both;
+  }
+  .vis-cint__card {
+    animation: vis-pop 380ms var(--vis-pop) var(--d, 1550ms) both;
+  }
+  .vis-cint__card--placed {
+    animation: vis-cint-place 460ms var(--vis-out) var(--d, 1550ms) both;
+  }
+  .vis-cint__ring {
+    animation: vis-pop 360ms var(--vis-pop) 2050ms both;
+  }
+  .vis-cint__burst {
+    animation: vis-burst 520ms var(--vis-pop) 2150ms both;
+  }
+  .vis-cint__spark {
+    animation: vis-burst 420ms var(--vis-pop) var(--d, 2350ms) both;
+  }
+  .vis-cint__cap {
+    animation: vis-pop 420ms var(--vis-pop) 2300ms both;
+  }
+}
+
+@keyframes vis-cint-pour {
+  from {
+    stroke-dashoffset: 96;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-cint-type {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2) translate(-20px, 0);
+  }
+}
+@keyframes vis-cint-rise {
+  from {
+    opacity: 0;
+    transform: translate(0, 60px) scale(0.8);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes vis-cint-pull {
+  from {
+    opacity: 0;
+    transform: translate(-30px, 0) scale(0.6);
+  }
+}
+@keyframes vis-cint-place {
+  from {
+    opacity: 0;
+    transform: translate(-60px, 20px) rotate(-12deg);
+  }
+  40% {
+    opacity: 1;
+  }
+}

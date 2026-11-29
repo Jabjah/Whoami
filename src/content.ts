@@ -13,7 +13,7 @@
 
 // ---------------------------------------------------------------- types
 
-/** Hero look: 0 = LV 1 starter, 1 = after NPD, 2 = after Cluster, 3 = now. */
+/** Hero look: 0 = LV 13 (start of the story), 1 = after NPD, 2 = after Cluster, 3 = now. */
 export type StageIndex = 0 | 1 | 2 | 3;
 
 /** Icon names drawn by src/art/Icon.tsx. */
@@ -65,7 +65,17 @@ export type VisualName =
   | 'clusterResult'
   | 'oneLogin'
   | 'launchPlan'
-  | 'vantageResult';
+  | 'vantageResult'
+  | 'clusterIntro';
+
+/** Icons for large icon lines: any Icon name, plus glyphs drawn in the screen itself. */
+export type LineIconName = IconName | 'graph';
+
+/** One large line with an icon (e.g. "What I learned"). */
+export interface IconLine {
+  icon: LineIconName;
+  text: string;
+}
 
 /** Simple pictures built in the screen from existing pieces (no art component). */
 export type FigureName = 'retailer-flow';
@@ -90,6 +100,15 @@ export interface Beat {
   motif?: true;
   /** Large lines under the headline, set as a short list (not chips). */
   lines?: string[];
+  /** Large lines, each with an icon. Beside a figure, or under the headline. */
+  iconLines?: IconLine[];
+  /**
+   * Openable cards (keys 1, 2; click; Esc closes), shown in the shared overlay.
+   * By default a small chip in the panel's bottom-right corner; with `cardTiles` large tiles.
+   */
+  cards?: Card[];
+  /** Show `cards` as large clickable icon tiles instead of a corner chip. */
+  cardTiles?: true;
   /** The closing beat: `headline` as a big comic caption, the hero's next level loading, press start. */
   ending?: { level: number };
   chips?: string[];
@@ -97,8 +116,6 @@ export interface Beat {
   chipsLabel?: string;
   /** A comic caption under the panel content, e.g. "To be continued…". */
   caption?: string;
-  /** Quests screen: how many achievement tiles are showing at this beat. */
-  show?: number;
   /** The hero levels up at this beat (avatar stage + level badge, LEVEL UP burst). */
   levelUp?: LevelUp;
   /** Presenter cues, shown only in the E detail panel. 2–4 short lines. */
@@ -126,7 +143,7 @@ export interface Screen {
 }
 
 /** Drawings in src/art/AboutArt.tsx ("Who I am"). */
-export type AboutArtName = 'family' | 'dog' | 'cats' | 'travel' | 'games' | 'reading' | 'lifting';
+export type AboutArtName = 'family' | 'dog' | 'cats' | 'travel' | 'games' | 'reading' | 'lifting' | 'ai';
 
 /** One illustrated tile on "Who I am": a drawing and a one-to-three-word label, nothing else. */
 export interface AboutTile {
@@ -135,10 +152,20 @@ export interface AboutTile {
   label: string;
 }
 
+/** A footnote on a stat: where in the deck the skill was earned (a screen and its 0-based beat). */
+export interface StatSource {
+  label: string;
+  screen: ScreenId;
+  beat: number;
+}
+
 export interface Stat {
   id: string;
   label: string;
+  /** Sets the bar's length only (relative to the other skills); never printed. */
   value: number;
+  /** Footnote chips at the right end of the row; a click jumps to that beat (B returns). */
+  sources: StatSource[];
   /** One of the two signature stats. */
   signature?: true;
   /**
@@ -148,20 +175,39 @@ export interface Stat {
   levelling?: { label: string; value: number };
 }
 
+/** The big graphic drawn in each "What I've unlocked" tile (src/screens/TrophyArt.tsx). */
+export type TrophyArtName = 'zero-to-product' | 'campaigns' | 'enrichment' | 'agents';
+
 export interface Achievement {
+  id: string;
+  art: TrophyArtName;
+  /** At most four words. */
+  label: string;
+  /** Lettering inside the graphic, in order (e.g. the figure in the burst). */
+  figures: string[];
+}
+
+/** A quiet small note under the trophy tiles. */
+export interface AchievementNote {
   id: string;
   icon: IconName;
   label: string;
 }
 
+/** An openable card: a chip or tile that opens the shared overlay with a visual and two lines. */
 export interface FeaturedSideQuest {
   id: string;
   icon: IconName;
+  /** On the chip or tile. */
   label: string;
+  /** Overlay title; defaults to `label`. */
+  heading?: string;
   visual: VisualName;
   /** Shown in the card's panel, under the visual. At most two short lines. */
   details: string[];
 }
+
+export type Card = FeaturedSideQuest;
 
 export interface SideQuest {
   id: string;
@@ -183,29 +229,101 @@ export const profile = {
 
 /** The hero as he is now (cover, "PM skills", "What I've unlocked", "What's next"). */
 export const heroNow: LevelUp = { stage: 3, level: 36 };
-/** The hero at "Day one". */
-export const heroStart: LevelUp = { stage: 0, level: 1 };
+/** The hero at "Rewind" and the start of Chapter 1. */
+export const heroStart: LevelUp = { stage: 0, level: 13 };
 
 // ---------------------------------------------------------------- stats ("PM skills" only)
 
 export const stats: Stat[] = [
-  { id: 'problem-solving', label: 'Problem Solving', value: 95, signature: true },
-  { id: 'curiosity', label: 'Curiosity', value: 95, signature: true },
-  { id: 'catalog-data', label: 'Catalog and Commerce Data', value: 90 },
-  { id: 'ai-product', label: 'AI Product Building', value: 85 },
-  { id: 'enterprise', label: 'Enterprise Launches and Partners', value: 85 },
-  { id: 'evals', label: 'Evals', value: 80, levelling: { label: 'Evals at Scale', value: 60 } },
+  {
+    id: 'problem-solving',
+    label: 'Problem Solving',
+    value: 95,
+    signature: true,
+    sources: [
+      { label: 'NPD', screen: 'chapter-1', beat: 1 },
+      { label: 'Cluster', screen: 'chapter-2', beat: 2 },
+    ],
+  },
+  {
+    id: 'curiosity',
+    label: 'Curiosity',
+    value: 95,
+    signature: true,
+    sources: [
+      { label: 'Off the clock', screen: 'about', beat: 0 },
+      { label: 'Side quests', screen: 'side-quests', beat: 0 },
+    ],
+  },
+  {
+    id: 'catalog-data',
+    label: 'Catalog and Commerce Data',
+    value: 90,
+    sources: [
+      { label: 'NPD', screen: 'chapter-1', beat: 0 },
+      { label: 'Cluster', screen: 'chapter-2', beat: 4 },
+    ],
+  },
+  {
+    id: 'ai-product',
+    label: 'AI Product Building',
+    value: 85,
+    sources: [
+      { label: 'Cluster', screen: 'chapter-2', beat: 5 },
+      { label: 'Vantage', screen: 'chapter-3', beat: 4 },
+    ],
+  },
+  {
+    id: 'enterprise',
+    label: 'Enterprise Launches and Partners',
+    value: 85,
+    sources: [{ label: 'Vantage', screen: 'chapter-3', beat: 2 }],
+  },
+  {
+    id: 'evals',
+    label: 'Evals',
+    value: 80,
+    levelling: { label: 'Evals at Scale', value: 60 },
+    sources: [
+      { label: 'Cluster', screen: 'chapter-2', beat: 2 },
+      { label: 'Vantage', screen: 'chapter-3', beat: 4 },
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------- achievements ("What I've unlocked")
 
 export const achievements: Achievement[] = [
-  { id: 'launch', icon: 'launch', label: 'From zero to a $XXM+ product' },
-  { id: 'platform', icon: 'migrate', label: 'Built a platform managing hundreds of thousands of ad campaigns worth $XXXM' },
-  { id: 'enrichment', icon: 'ai', label: 'AI catalog enrichment, 0 to 1, into acquisition talks' },
-  { id: 'merchandising', icon: 'chart', label: 'Retail merchandising advisor' },
+  { id: 'launch', art: 'zero-to-product', label: 'Zero to $XXM+ product', figures: ['0', '$XXM+'] },
+  { id: 'platform', art: 'campaigns', label: 'Ad campaigns at scale', figures: ['100K+', '$XXXM'] },
+  { id: 'enrichment', art: 'enrichment', label: 'AI catalog enrichment → acquisition talks', figures: [] },
+  { id: 'agentic', art: 'agents', label: 'Launched agentic products', figures: [] },
+];
+
+/** The quiet row of two small notes under the trophy tiles. */
+export const achievementNotes: AchievementNote[] = [
   { id: 'teams', icon: 'team', label: 'Built and led teams' },
-  { id: 'agentic', icon: 'agent', label: 'Launched agentic products: insights and image generation' },
+  { id: 'merchandising', icon: 'chart', label: 'Retail merchandising advisor' },
+];
+
+// ---------------------------------------------------------------- openable cards
+
+/** The two quieter, openable chips on side quests and on Chapter 3 "Building now" (click, or keys 1 and 2). */
+export const featuredSideQuests: FeaturedSideQuest[] = [
+  {
+    id: 'strategist',
+    icon: 'agent',
+    label: 'Strategist',
+    visual: 'insightPipeline',
+    details: ['Analyst agents propose, a validator checks, a judge ranks.', 'In the platform, and to other agents through MCP.'],
+  },
+  {
+    id: 'activate',
+    icon: 'app',
+    label: 'Activate',
+    visual: 'creativeFanOut',
+    details: ['One catalog image becomes creative in every format.', 'I built the working concept to show engineering how.'],
+  },
 ];
 
 // ---------------------------------------------------------------- the story, one beat per press
@@ -232,7 +350,7 @@ export const screens: Record<ScreenId, Screen> = {
     crumb: 'Who I am',
     beats: [
       {
-        kicker: 'Who I am',
+        kicker: '',
         headline: 'Off the clock',
         notes: ['A little about me first: family, the pets, and what I do for fun.'],
       },
@@ -266,39 +384,29 @@ export const screens: Record<ScreenId, Screen> = {
 
   quests: {
     name: "What I've unlocked",
-    crumb: "What I've unlocked",
+    crumb: '',
     beats: [
       {
         kicker: 'Achievements',
         headline: "What I've unlocked",
-        show: 3,
         notes: [
           'Took a product from zero to $XXM+.',
-          'Built the platform that now manages hundreds of thousands of ad campaigns, worth $XXXM.',
+          'Built the platform that now manages 100K+ ad campaigns, worth $XXXM.',
           'Took AI catalog enrichment from 0 to 1, into acquisition talks.',
-        ],
-      },
-      {
-        kicker: 'Achievements',
-        headline: "What I've unlocked",
-        show: 6,
-        notes: [
-          'Advised retailers on merchandising with catalog and point-of-sale data.',
-          'Built and led teams: analysts, then product, design and project management.',
-          'Launched agentic products: insights and image generation.',
+          'Launched agentic products: insights and image generation. Also built and led teams, and advised retailers on merchandising.',
         ],
       },
     ],
   },
 
   rewind: {
-    name: 'Day one',
-    crumb: 'Day one',
+    name: 'Rewind',
+    crumb: 'Rewind',
     beats: [
       {
-        kicker: 'Day one',
-        headline: "Let's start from the beginning.",
-        notes: ['Back to level 1.', 'Three chapters: NPD Group, Cluster, Vantage.'],
+        kicker: 'Rewind',
+        headline: "Let's rewind a few levels.",
+        notes: ['Skipping ahead to the parts of the story that matter here.', 'Three chapters: NPD Group, Cluster, Vantage.'],
       },
     ],
   },
@@ -309,57 +417,38 @@ export const screens: Record<ScreenId, Screen> = {
     beats: [
       {
         kicker: 'Chapter 1 · NPD Group',
-        headline: 'Point-of-sale and catalog data for retail',
-        sub: 'How retailers decide what to buy and sell',
+        headline: 'Where I learned how retail decides',
+        sub: 'Catalog and point-of-sale data, turned into strategy',
         notes: [
           'Market research: point-of-sale and catalog data.',
-          'Where I learned how retailers think and how merchandising decisions get made.',
+          'The foundation for everything after it, so I will keep it quick.',
         ],
       },
       {
-        kicker: 'On site',
-        headline: 'Embedded with Best Buy Canada',
-        sub: 'Learning how merchants really make decisions',
-        notes: [
-          'Worked up to senior account manager, on site.',
-          'Learned what data merchants want for buying decisions.',
-          'How they fill out assortments, price segments and key dates.',
-          'What they look at weekly and daily.',
-        ],
-      },
-      {
-        kicker: 'The problem',
-        headline: 'Every insight was pulled by hand',
-        visual: 'manualGrind',
-        notes: [
-          'Data came out of a report builder.',
-          'Copied and pasted into charts.',
-          'All manual.',
-        ],
-      },
-      {
-        kicker: 'What I built',
-        headline: 'Insight Finder: two CSVs in, insights out',
-        sub: 'Hundreds of hours a month became one',
-        chips: ['Where I fell in love with building products'],
-        visual: 'slideBuilder',
-        notes: [
-          'Upload two large CSVs of the whole database; it finds which products and attributes move the market.',
-          "The team's time went to insight and to learning merchandising.",
-          'The curiosity and drive to solve a problem end to end with technology started here.',
-          'AI has since made that possible in ways I never expected.',
-        ],
-      },
-      {
-        kicker: 'Level up',
-        headline: 'Director',
-        sub: 'Creating value through a team, not just myself',
+        kicker: 'Director',
+        headline: "Leading the team behind retail's biggest names",
         figure: 'retailer-flow',
         chips: ['Amazon', 'Best Buy', 'Sephora', 'Nordstrom', 'Canadian Tire'],
-        levelUp: { stage: 1, level: 12 },
+        iconLines: [
+          { icon: 'retailer', text: 'How retailers work, through their catalog data' },
+          { icon: 'chart', text: 'Decisions made with data' },
+          { icon: 'team', text: 'Leading a team' },
+        ],
+        cards: [
+          {
+            id: 'insight-finder',
+            icon: 'doc',
+            label: 'Insight Finder',
+            heading: 'Insight Finder: two CSVs in, insights out',
+            visual: 'slideBuilder',
+            details: ['Every insight used to be pulled by hand.', 'Hundreds of hours a month became one.'],
+          },
+        ],
+        levelUp: { stage: 1, level: 21 },
         notes: [
-          'Led the analyst team supporting the biggest names in retail.',
-          'Took what I learned out to the organisation.',
+          'Embedded on site with Best Buy Canada, learning how merchants decide: assortments, price segments, key dates, weekly and daily rhythms.',
+          'Then led the analyst team supporting the biggest names in retail.',
+          'Built the Insight Finder for myself and the team (press 1). That is where I fell in love with building products.',
         ],
       },
       {
@@ -382,21 +471,24 @@ export const screens: Record<ScreenId, Screen> = {
     beats: [
       {
         kicker: 'Chapter 2 · Cluster · Head of Sales Engineering',
-        headline: 'Great data, sold as APIs. No front end.',
-        sub: 'So I built the front end that showed its power',
+        headline: 'Marketplace sales and catalog data, sold by API',
+        sub: 'My job: turn it into something people want',
+        visual: 'clusterIntro',
         notes: [
           'Cluster sold marketplace sales data and catalog data as external APIs.',
           'With no interface, the data had to be brought to life for each customer.',
         ],
       },
       {
-        kicker: 'Problem one',
+        kicker: 'Problem one · Identity resolution',
         headline: 'Same product, different IDs',
         sub: "UPC, GTIN and EAN don't guarantee a match",
+        chips: ['Hardest case: Facebook Marketplace'],
         visual: 'idMismatch',
         notes: [
           'Marketplaces liked the sales data but could not match it to their own catalog.',
           'The same product shows up under different identifiers.',
+          'The Meta work on identity resolution for Facebook Marketplace was the hardest version, and is probably still unsolved.',
         ],
       },
       {
@@ -412,8 +504,8 @@ export const screens: Record<ScreenId, Screen> = {
       },
       {
         kicker: 'Problem two',
-        headline: 'Filter on. Marketplace products vanish.',
-        sub: 'A coverage and precision problem',
+        headline: 'Retail sites run on structured catalog data',
+        sub: 'Without it, marketplace products vanish from filters',
         visual: 'filterVanish',
         notes: [
           'Marketplace listings had weak or wrong structured attributes.',
@@ -426,20 +518,20 @@ export const screens: Record<ScreenId, Screen> = {
         sub: 'Eighteen purples become one',
         visual: 'purpleCollapse',
         notes: [
-          'One schema across categories, starting with the categories driving the most API calls.',
-          'Image recognition plus AI to turn free text into structured attributes.',
-          'Found OpenAI before ChatGPT.',
+          'Real varieties, other languages, shades, product names and misspellings.',
+          'Every one mapped from colour to colour family.',
+          'Image recognition plus AI turned free text into structured attributes. Found OpenAI before ChatGPT.',
         ],
       },
       {
         kicker: 'The insight',
-        headline: 'We say purple. They say indigo.',
+        headline: 'We say blue. They say teal.',
         sub: "So AI mapped our catalog into each retailer's schema, and pushed it in",
         visual: 'schemaMap',
         notes: [
-          "Retailers had no capacity to map to Cluster's catalog.",
-          "The AI enrichment product translated our schema into each retailer's and pushed attributes in through Mirakl's APIs, for retailers such as Decathlon and Kingfisher.",
-          'Also worked with Meta (identity resolution for Facebook Marketplace), Google (structured catalog data), Mercado Libre and TikTok.',
+          'Synonyms like purple and indigo are the easy case.',
+          'The harder, more interesting problem is different boundaries: our blue is their teal. That means rebuilding the mapping per retailer.',
+          "Pushed attributes in through Mirakl's APIs, for retailers such as Decathlon and Kingfisher.",
         ],
       },
       {
@@ -447,8 +539,22 @@ export const screens: Record<ScreenId, Screen> = {
         headline: 'Acquisition talks with Mirakl',
         sub: 'Better coverage and precision across a multi-million product catalog',
         visual: 'clusterResult',
-        levelUp: { stage: 2, level: 24 },
+        levelUp: { stage: 2, level: 29 },
         notes: ['On the strength of that product.', 'Several rounds of talks.', 'It did not close.'],
+      },
+      {
+        kicker: 'What I learned',
+        headline: 'What I took from Cluster',
+        iconLines: [
+          { icon: 'analysts', text: 'Identity resolution' },
+          { icon: 'graph', text: 'Building product graphs' },
+          { icon: 'engineers', text: 'Selling external APIs' },
+          { icon: 'doc', text: 'Catalog data at scale, for the biggest companies' },
+        ],
+        notes: [
+          'Worked with Meta, Google, Mercado Libre and TikTok on catalog and identity problems.',
+          'All of it is the foundation for agentic shopping.',
+        ],
       },
       {
         kicker: 'New opportunity',
@@ -481,34 +587,36 @@ export const screens: Record<ScreenId, Screen> = {
         kicker: 'What I owned',
         headline: 'The whole loop, end to end',
         visual: 'platformLoop',
+        cards: [
+          {
+            id: 'one-login',
+            icon: 'company',
+            label: 'Under the hood',
+            heading: 'One login. Many systems.',
+            visual: 'oneLogin',
+            details: [
+              'SSO, account mapping and automatic account creation.',
+              'A creative tool built in by SDK, its accounts mapped behind the scenes.',
+            ],
+          },
+        ],
         notes: [
           'Product catalog and attribution pipelines in.',
           'A UI that must show fresh data, or customers lose trust.',
           'Publishing to multiple ad servers, with tight integration testing and launch checkpoints.',
-          'Closed-loop measurement coming back as insights that improve performance.',
-        ],
-      },
-      {
-        kicker: 'Under the hood',
-        headline: 'One login. Many systems.',
-        sub: 'The user only ever saw one platform',
-        visual: 'oneLogin',
-        notes: [
-          'SSO, with brand-to-advertiser and account mapping.',
-          'Automatic account creation.',
-          'A full creative tool integrated by SDK, with its own accounts mapped behind the scenes.',
+          'Closed-loop measurement coming back as insights. Press 1 for what sits under the hood.',
         ],
       },
       {
         kicker: 'The go-to-market',
-        headline: 'Replacing the incumbent, live',
-        sub: '50,000+ campaigns and $XXXM in ad spend migrated',
+        headline: 'A high-stakes launch, run jointly with the partner',
+        sub: '50,000+ campaigns and $XXXM migrated, on a tight timeline',
         visual: 'launchPlan',
         notes: [
-          'Multiple rounds of migration and testing, then ongoing support.',
-          'Daily calls with the retailer.',
-          'Two other external integrations.',
-          'Three engineering teams plus account and support teams.',
+          "Owned the whole launch jointly with the partner, not only my own team's part, and guided what the partner's product teams prioritised, as the industry expert.",
+          'Managed risk carefully while holding the timeline: multiple rounds of migration and testing.',
+          'Daily partner calls and two other external integrations.',
+          'Three engineering teams plus account and support.',
         ],
       },
       {
@@ -518,18 +626,19 @@ export const screens: Record<ScreenId, Screen> = {
         levelUp: { stage: 3, level: 36 },
         notes: [
           'Learned enterprise scale and integration with a large partner.',
-          'The company grew from 20 to 120 people.',
+          'The company grew from 2X to 1XX people.',
           'The product team grew from 1 to 8.',
         ],
       },
       {
-        kicker: "What I'm building now",
-        headline: 'AI, native to the platform',
-        lines: ['AI Media Strategist: agentic insights', 'Open to other agents through MCP'],
+        kicker: 'Building now',
+        headline: 'Agentic Insights and Activation',
+        cardTiles: true,
+        cards: featuredSideQuests,
         notes: [
-          'Strategist: agentic insights on platform data, checked before they ship.',
-          'Available in the platform and to other agents through MCP.',
-          'Press S for the side quests.',
+          'Strategist: agentic insights on platform data, checked before they ship. In the platform and to other agents through MCP.',
+          'Activate: one catalog image becomes creative in every format.',
+          'Press 1 or 2 to open either one.',
         ],
       },
     ],
@@ -555,13 +664,18 @@ export const screens: Record<ScreenId, Screen> = {
         notes: ['Not a question of if, but how fast.'],
       },
       {
-        kicker: 'What follows',
-        headline: "An agent's answer is only as good as the product data.",
-        chips: ['Accurate', 'Fresh', 'Structured', 'Trusted'],
-        notes: ['Accurate, fresh, structured and trusted.', 'Everything in my story so far has been about that data.'],
+        kicker: 'So',
+        headline: 'Great product data stops being table stakes.',
+        chips: ['Fresh', 'Accurate', 'Structured', 'Trusted'],
+        notes: ['Fresh, accurate, structured and trusted.', 'Everything in my story so far has been about that data.'],
       },
       {
-        kicker: 'What changes',
+        kicker: 'One step further',
+        headline: 'Agents will use your catalog to steer buying decisions, at massive scale.',
+        notes: ['The agent reads the catalog, then recommends.', 'Every shopper, every query, at once.'],
+      },
+      {
+        kicker: 'Which means',
         headline: "The catalog becomes the retailer's voice.",
         lines: [
           'Your catalog is your marketing.',
@@ -571,10 +685,16 @@ export const screens: Record<ScreenId, Screen> = {
         notes: ['When an agent shops, the catalog is what it reads.', 'So the catalog has to carry the brand, the pitch and the product.'],
       },
       {
-        kicker: 'The problem I want to solve',
-        headline: 'How does the catalog evolve for agentic shopping?',
+        kicker: 'The size of it',
+        headline: 'A fundamental shift in e-commerce.',
+        sub: 'Not a feature. A change in how people shop and how retailers sell.',
+        notes: ['This is bigger than a product line.', 'It changes how retail works.'],
+      },
+      {
+        kicker: '',
+        headline: "That's the problem I want to solve.",
         motif: true,
-        notes: ['The catalog has been on screen since level 1.', 'This is the problem I want to work on next.'],
+        notes: ['The catalog has been on screen the whole story.', 'This is the problem I want to work on next.'],
       },
       {
         kicker: '',
@@ -603,11 +723,12 @@ export const screens: Record<ScreenId, Screen> = {
 
 // ---------------------------------------------------------------- "Who I am"
 
-/** Six things, drawn: the first three are the large top row, the rest the hobby row. */
+/** Eight things, drawn: the first three are the large top row, the rest the hobby row. */
 export const aboutTiles: AboutTile[] = [
   { id: 'family', art: 'family', label: 'Husband and dad' },
   { id: 'dog', art: 'dog', label: 'One mini Aussie' },
   { id: 'cats', art: 'cats', label: 'Two cats' },
+  { id: 'ai', art: 'ai', label: 'AI experiments' },
   { id: 'travel', art: 'travel', label: 'Travel' },
   { id: 'games', art: 'games', label: 'Video games' },
   { id: 'reading', art: 'reading', label: 'Reading' },
@@ -616,23 +737,6 @@ export const aboutTiles: AboutTile[] = [
 
 // ---------------------------------------------------------------- side quests
 
-/** The two quieter, openable chips at the bottom of side quests (click, or keys 1 and 2). */
-export const featuredSideQuests: FeaturedSideQuest[] = [
-  {
-    id: 'strategist',
-    icon: 'agent',
-    label: 'Strategist',
-    visual: 'insightPipeline',
-    details: ['Analyst agents propose, a validator checks, a judge ranks.', 'In the platform, and to other agents through MCP.'],
-  },
-  {
-    id: 'activate',
-    icon: 'app',
-    label: 'Activate',
-    visual: 'creativeFanOut',
-    details: ['One catalog image becomes creative in every format.', 'I built the working concept to show engineering how.'],
-  },
-];
 
 /** The four big, playful side-quest tiles. No sub-text. */
 export const sideQuests: SideQuest[] = [
@@ -648,9 +752,9 @@ export const visualText = {
   slideBuilder: { inputs: ['CSV', 'CSV'], output: 'Slide' },
   purpleCollapse: {
     spellings: [
-      'purple', 'Purple', 'PURPLE', 'purpel', 'purpl', 'prpl',
-      'pruple', 'Purp', 'PURP', 'purple-ish', 'purplish', 'Dk Purple',
-      'purple/dk', 'Pur ple', 'PRPL', 'purp.', 'purple_', 'Purpel',
+      'purple', 'Purpel', 'PRPL', 'violet', 'morado', 'lila',
+      'viola', 'indigo', 'periwinkle', 'lavender', 'plum', 'mauve',
+      'Royal Purple', 'Grape Crush', 'Midnight Orchid', 'purple/dk', 'Dk Purple', 'purplish',
     ],
     family: 'Purple',
   },
@@ -685,12 +789,19 @@ export const visualText = {
     check: 'Real GTIN check',
   },
   schemaValues: {
-    caption: 'We say purple. They say indigo.',
+    caption: 'We say blue. They say teal.',
     pairs: [
-      ['Purple', 'Indigo'],
+      ['Blue', 'Teal'],
       ['Knit', 'Mesh knit'],
       ['Regular', 'True to size'],
     ],
+  },
+  clusterIntro: {
+    product: 'Cluster',
+    feeds: ['Marketplace sales data', 'Catalog data'],
+    via: 'API',
+    role: 'Head of Sales Engineering',
+    output: 'Something people want',
   },
   clusterResult: { gauges: ['Coverage', 'Precision'], partner: 'Mirakl', caption: 'Acquisition talks' },
   oneLogin: {
@@ -699,12 +810,12 @@ export const visualText = {
     systems: ['SSO', 'Brand-to-advertiser mapping', 'Automatic account creation', 'Creative tool via SDK'],
   },
   launchPlan: {
-    rows: ['Migration rounds', 'Testing', 'Daily retailer calls', 'External integrations', 'Teams'],
+    rows: ['Migration rounds', 'Testing', 'Daily partner calls', 'External integrations', 'Teams'],
     rounds: ['Round 1', 'Round 2', 'Round 3'],
     integrations: ['Integration 1', 'Integration 2'],
     teams: ['Engineering x3', 'Account', 'Support'],
   },
-  vantageResult: { from: 'Zero', to: '$XXM+', lines: ['Company 20 → 120', 'Product team 1 → 8'] },
+  vantageResult: { from: 'Zero', to: '$XXM+', lines: ['Company 2X → 1XX people', 'Product team 1 → 8'] },
   creativeFanOut: { ratios: ['1:1', '4:5', '9:16', '16:9'] },
 };
 
@@ -716,6 +827,10 @@ export const ui = {
   loading: 'loading…',
   levelPrefix: 'LV',
   levelUp: 'Level up!',
+  /** HUD chip after jumping from a PM skills footnote (B or click returns). */
+  skillsReturn: '↩ PM skills · B',
+  /** Screen-reader prefix for a stat's footnote chips. */
+  statSourcesLabel: 'Where this was earned',
   statTags: {
     signature: 'Signature',
     levelling: 'Levelling up',
@@ -729,6 +844,7 @@ export const ui = {
     notes: 'E · notes',
     sideQuests: 'S · side quests',
     cards: '1 · 2 · open',
+    card: '1 · open',
     back: 'S · back',
     close: 'Esc · close',
   },
@@ -744,8 +860,9 @@ export const ui = {
     { keys: ['←'], action: 'Back' },
     { keys: ['E', '↓'], action: 'Presenter notes' },
     { keys: ['Esc', '↑'], action: 'Close' },
-    { keys: ['1', '2'], action: 'Side quests: open a card' },
+    { keys: ['1', '2'], action: 'Open a card (on beats that have one)' },
     { keys: ['S'], action: 'Side quests' },
+    { keys: ['B'], action: 'Back to PM skills (after a footnote jump)' },
     { keys: ['Home'], action: 'Title' },
     { keys: ['H'], action: 'Toggle this help' },
   ] satisfies KeyHint[],

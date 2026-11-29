@@ -1,5 +1,4 @@
-import { featuredSideQuests } from '../content';
-import { SCREENS, beatAt, isScreenId, lastStep, screenAt, screenIndex, type ScreenId } from './screens';
+import { SCREENS, beatAt, cardsAt, isScreenId, lastStep, screenAt, screenIndex, type ScreenId } from './screens';
 
 export interface NavPosition {
   index: number;
@@ -9,11 +8,13 @@ export interface NavPosition {
 export interface NavState extends NavPosition {
   /** The E panel (presenter notes for the current beat) is open. */
   notesOpen: boolean;
-  /** Side quests: the featured card whose panel is open (0-based), or null. */
+  /** The openable card (see cardsAt) whose overlay is open (0-based), or null. */
   openCard: number | null;
   hintsVisible: boolean;
   /** Where S returns to when side quests were opened with S. */
   sideReturn: NavPosition | null;
+  /** Where B returns to after a "PM skills" footnote jump (cleared when used or on the title). */
+  skillReturn: NavPosition | null;
 }
 
 export type NavAction =
@@ -25,12 +26,15 @@ export type NavAction =
   | { type: 'close' }
   | { type: 'toggleSide' }
   | { type: 'toggleHints' }
+  | { type: 'jumpFromSkills'; id: ScreenId; step: number }
+  | { type: 'returnToSkills' }
   | { type: 'fromHash'; hash: string };
 
 const SIDE = screenIndex('side-quests');
 const FINAL = screenIndex('final');
 const CHARACTER = screenIndex('character');
 const CHAPTER_3 = screenIndex('chapter-3');
+const TITLE = screenIndex('title');
 const LAST = SCREENS.length - 1;
 
 function clampStep(index: number, step: number): number {
@@ -41,7 +45,10 @@ function isOpen(state: NavState): boolean {
   return state.notesOpen || state.openCard !== null;
 }
 
-/** Move to a position; closes any panel and forgets the side-quest return unless staying on side quests. */
+/**
+ * Move to a position; closes any panel and forgets the side-quest return unless staying on side quests.
+ * The footnote return (skillReturn) survives everything except reaching the title.
+ */
 function move(state: NavState, index: number, step: number): NavState {
   return {
     ...state,
@@ -50,6 +57,7 @@ function move(state: NavState, index: number, step: number): NavState {
     notesOpen: false,
     openCard: null,
     sideReturn: index === SIDE ? state.sideReturn : null,
+    skillReturn: index === TITLE ? null : state.skillReturn,
   };
 }
 
@@ -73,7 +81,7 @@ export function toHash({ index, step }: NavPosition): string {
 
 export function initialState(hash: string): NavState {
   const pos = parseHash(hash) ?? { index: 0, step: 0 };
-  return { ...pos, notesOpen: false, openCard: null, hintsVisible: false, sideReturn: null };
+  return { ...pos, notesOpen: false, openCard: null, hintsVisible: false, sideReturn: null, skillReturn: null };
 }
 
 export function navReducer(state: NavState, action: NavAction): NavState {
@@ -106,7 +114,8 @@ export function navReducer(state: NavState, action: NavAction): NavState {
       return { ...state, notesOpen: true };
     }
     case 'openCard': {
-      if (state.index !== SIDE || action.index < 0 || action.index >= featuredSideQuests.length) return state;
+      const cards = cardsAt(screenAt(state.index).id, state.step);
+      if (action.index < 0 || action.index >= cards.length) return state;
       if (state.openCard === action.index) return close(state);
       return { ...state, notesOpen: false, openCard: action.index };
     }
@@ -124,6 +133,16 @@ export function navReducer(state: NavState, action: NavAction): NavState {
     }
     case 'toggleHints':
       return { ...state, hintsVisible: !state.hintsVisible };
+    case 'jumpFromSkills': {
+      if (state.index !== CHARACTER) return move(state, screenIndex(action.id), action.step);
+      const from = { index: state.index, step: state.step };
+      return { ...move(state, screenIndex(action.id), action.step), skillReturn: from };
+    }
+    case 'returnToSkills': {
+      if (!state.skillReturn) return state;
+      const back = state.skillReturn;
+      return { ...move(state, back.index, back.step), skillReturn: null };
+    }
     case 'fromHash': {
       const pos = parseHash(action.hash);
       if (!pos || (pos.index === state.index && pos.step === state.step)) return state;
