@@ -3,21 +3,24 @@ import { visualText } from '../../content';
 import { polar, splitTwoLines } from './shapes';
 import { cssVars, useSvgId, useVisualRun, type VisualProps } from './SlideBuilder';
 import './visuals.css';
+import './PlatformLoop.css';
 
 /** The loop: a rounded rectangle through the four station centres, run clockwise from the top-left. */
 const TRACK = 'M220 115 H580 A60 60 0 0 1 640 175 V275 A60 60 0 0 1 580 335 H220 A60 60 0 0 1 160 275 V175 A60 60 0 0 1 220 115 Z';
 const PULSE_START = 300;
-const PULSE_MS = 2000;
-/** Station centres and the moment the pulse reaches each (fraction of the loop × duration). */
+/** The intro pulse spends the same time on every leg, so each station wakes 1.5s after the last. */
+const LEG_MS = 1500;
+const LOOP_MS = LEG_MS * 4;
+/** Station centres, clockwise from the top-left. The pulse timing lives in PlatformLoop.css. */
 const STATIONS = [
-  { x: 160, y: 115, f: 0 },
-  { x: 640, y: 115, f: 0.314 },
-  { x: 640, y: 335, f: 0.464 },
-  { x: 160, y: 335, f: 0.813 },
+  { x: 160, y: 115 },
+  { x: 640, y: 115 },
+  { x: 640, y: 335 },
+  { x: 160, y: 335 },
 ] as const;
 const PANEL_W = 240;
 const PANEL_H = 160;
-const at = (f: number) => Math.round(PULSE_START + f * PULSE_MS);
+const at = (i: number) => PULSE_START + i * LEG_MS;
 
 /** 1. Catalog cards and an attribution stream flow into the store. */
 function IconIntake({ t }: { t: number }) {
@@ -174,7 +177,7 @@ function LoopGlyph({ r }: { r: number }) {
   return <>{arcs}</>;
 }
 
-/** Chapter 3, the centrepiece: the whole loop, owned end to end. A pulse runs it once and it closes. */
+/** Chapter 3, the centrepiece: the whole loop, owned end to end. A pulse runs it once, slowly, then data keeps flowing. */
 export function PlatformLoop({ active }: VisualProps) {
   const { on, run } = useVisualRun(active);
   const id = useSvgId();
@@ -219,6 +222,8 @@ export function PlatformLoop({ active }: VisualProps) {
       <path d={TRACK} pathLength={1000} className="vis-loop__trail" filter={`url(#${id}-glow)`} />
       {/* the pulse runs under the panels; each panel lights as it arrives */}
       <path d={TRACK} pathLength={1000} className="vis-loop__pulse" filter={`url(#${id}-bloom)`} />
+      {/* after the first lap, data keeps flowing round the loop for as long as it is on screen */}
+      <path d={TRACK} pathLength={1296} className="vis-loop__flow" filter={`url(#${id}-glow)`} />
       <path className="vis-loop__chev" d="M392 105 L404 115 L392 125 M408 325 L396 335 L408 345 M630 219 L640 231 L650 219 M150 231 L160 219 L170 231" />
 
       {/* the hub */}
@@ -234,7 +239,7 @@ export function PlatformLoop({ active }: VisualProps) {
       {/* the four stations */}
       {STATIONS.map((s, i) => {
         const Icon = icons[i] ?? IconIntake;
-        const t = at(s.f);
+        const t = at(i);
         const lines = splitTwoLines(stages[i] ?? '');
         return (
           <g key={i} transform={`translate(${s.x} ${s.y})`}>
@@ -284,7 +289,7 @@ export function PlatformLoop({ active }: VisualProps) {
                 rx="8"
                 className="vis-loop__flash"
                 filter={`url(#${id}-glow)`}
-                style={cssVars({ '--d': `${PULSE_START + PULSE_MS - 60}ms` })}
+                style={cssVars({ '--d': `${PULSE_START + LOOP_MS - 60}ms` })}
               />
             )}
           </g>

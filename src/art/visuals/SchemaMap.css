@@ -1,0 +1,240 @@
+/* SchemaMap (values translated into the retailer's words): base = finished frame; motion only under no-preference. */
+.vis-smap__left,
+.vis-smap__right,
+.vis-smap__cap,
+.vis-smap__node,
+.vis-smap__go,
+.vis-smap__land,
+.vis-smap__check,
+.vis-smap__done {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vis-smap__diamond {
+  fill: var(--vis-gold);
+}
+.vis-smap__title {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 23px;
+}
+.vis-smap__rule {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-smap__field {
+  fill: var(--vis-cyan);
+  font-family: var(--vis-font-mono);
+  font-weight: 500;
+  font-size: 20px;
+}
+.vis-smap__pill {
+  fill: var(--vis-navy-2);
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+}
+.vis-smap__swatch {
+  stroke: var(--vis-cyan-2);
+  stroke-width: 2;
+}
+.vis-smap__val {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 21px;
+}
+.vis-smap__val--big {
+  font-size: 26px;
+}
+
+.vis-smap__header {
+  fill: var(--vis-coral);
+}
+.vis-smap__rtitle {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 30px;
+  letter-spacing: 1.5px;
+}
+.vis-smap__photo {
+  fill: #f3e2c7;
+}
+.vis-smap__shoe {
+  fill: #4b3fb5;
+}
+.vis-smap__scrib {
+  fill: none;
+  stroke: #4b5675;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.vis-smap__label {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-cond);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 22px;
+}
+.vis-smap__label--big {
+  font-size: 26px;
+}
+.vis-smap__empty {
+  fill: #f4f5f7;
+  stroke: #9aa0ad;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.vis-smap__filled {
+  fill: #ffffff;
+}
+.vis-smap__term {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 25px;
+}
+.vis-smap__term--big {
+  font-size: 32px;
+}
+
+.vis-smap__cap-txt {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 31px;
+  letter-spacing: 1.5px;
+}
+
+.vis-smap__wire {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(127, 233, 255, 0.8));
+}
+.vis-smap__wire--big {
+  stroke-width: 6;
+}
+.vis-smap__wire-ink {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-dasharray: 0.02 0.03;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.vis-smap__port {
+  fill: var(--vis-cyan);
+  stroke: #0b1530;
+  stroke-width: 2;
+}
+.vis-smap__spark {
+  fill: var(--vis-gold);
+}
+
+.vis-smap__go {
+  opacity: 0;
+}
+
+.vis-smap__check-bg {
+  fill: #2fbf71;
+}
+.vis-smap__tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-smap__burst {
+  fill: var(--vis-gold);
+}
+.vis-smap__tick--ink {
+  stroke: var(--vis-ink);
+  stroke-width: 5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-smap__left {
+    animation: vis-snap-left 520ms var(--vis-pop) both;
+  }
+  .vis-smap__right {
+    animation: vis-snap-right 520ms var(--vis-pop) 100ms both;
+  }
+  .vis-smap__wire {
+    stroke-dasharray: 1 1;
+    animation: vis-draw-1 420ms ease-out var(--d, 300ms) both;
+  }
+  .vis-smap__wire-ink {
+    animation: vis-fade-in 300ms ease-out var(--d, 1000ms) both;
+  }
+  .vis-smap__node {
+    animation: vis-smap-zap 520ms var(--vis-pop) var(--d, 950ms) both;
+  }
+  .vis-smap__go {
+    animation: vis-smap-go 420ms var(--vis-in) var(--d, 650ms) both;
+  }
+  .vis-smap__land {
+    animation: vis-smap-land 460ms var(--vis-out) var(--d, 1030ms) both;
+  }
+  .vis-smap__check {
+    animation: vis-pop 340ms var(--vis-pop) var(--d, 1400ms) both;
+  }
+  .vis-smap__shoe {
+    animation: vis-smap-tint 400ms ease-out 1450ms both;
+  }
+  .vis-smap__cap {
+    animation: vis-pop 420ms var(--vis-pop) 1500ms both;
+  }
+  .vis-smap__done {
+    animation: vis-burst 520ms var(--vis-pop) 2300ms both;
+  }
+}
+
+@keyframes vis-smap-go {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+}
+@keyframes vis-smap-land {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), 0) scale(0.3);
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    transform: translate(0, 0) scale(1.06);
+  }
+}
+@keyframes vis-smap-zap {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.35) rotate(45deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+@keyframes vis-smap-tint {
+  from {
+    fill: #e4e6ea;
+  }
+}

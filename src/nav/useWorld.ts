@@ -12,6 +12,8 @@ export interface World {
   motifTier: MotifTier;
   /** The current beat is a level-up beat (LEVEL UP burst). */
   levelUpNow: boolean;
+  /** The closing beat: the level badge shows the next level, still loading. */
+  loading?: boolean;
 }
 
 const REWIND = screenIndex('rewind');
@@ -26,7 +28,17 @@ export function worldAt(screenId: ScreenId, step: number): World {
   const index = screenIndex(screenId);
   const levelUpNow = Boolean(beatAt(screenId, step)?.levelUp);
   if (index < REWIND) return { ...heroNow, motifTier: 3, levelUpNow };
-  if (index >= FINAL) return { ...heroNow, motifTier: screenId === 'final' ? 4 : 3, levelUpNow };
+  if (index >= FINAL) {
+    // "What's next": catalog tier 4; the closing beat shows the next level loading.
+    const ending = screenId === 'final' ? beatAt(screenId, step)?.ending : undefined;
+    return {
+      ...heroNow,
+      level: ending ? ending.level : heroNow.level,
+      motifTier: screenId === 'final' ? 4 : 3,
+      levelUpNow,
+      loading: Boolean(ending),
+    };
+  }
 
   let hero = heroStart;
   for (let i = REWIND; i <= index; i++) {

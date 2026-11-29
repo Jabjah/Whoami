@@ -24,14 +24,16 @@ One clear point per press. The warm cover background is the world; everything el
 | Screen | Beats |
 | --- | --- |
 | `title` | 1 — cover, hero on the right, press start |
-| `character` | 2 — "What I bring": four stats, then Evals at Scale lights up |
+| `character` | 2 — "What I bring": six stats at full strength, then Evals drains to "Evals at Scale" 60, levelling up |
 | `quests` | 2 — "What I've unlocked": three tiles, then all six |
 | `rewind` | 1 — "Let's start from the beginning." Hero back to level 1 |
-| `chapter-1` | 6 — NPD Group; level 12 at Insight Finder (beat 5) |
-| `chapter-2` | 7 — Cluster; level 24 at the Mirakl talks (beat 6) |
-| `chapter-3` | 4 — Vantage; level 36 at the result (beat 4) |
-| `final` | 4 — "What's next": the Agent at the Gate, three beliefs |
-| `side-quests` | 1 — two openable cards (Strategist, Vantage Activate) and the rest |
+| `chapter-1` | 6 — NPD Group: retail data, Best Buy Canada, by hand, Insight Finder, Director (level 12, beat 5), marketplaces |
+| `chapter-2` | 8 — Cluster: APIs, ID mismatch, match-confidence API, filters, purples, schema mapping, Mirakl talks (level 24, beat 7), commodity |
+| `chapter-3` | 6 — Vantage: Home Depot, the loop, one login, replacing the incumbent, the result (level 36, beat 5), AI native to the platform |
+| `final` | 6 — "What's next": the Agent at the Gate, my bet, product data, the catalog's voice, the problem (catalog tier V), "On to the next level." (LV 37 loading) |
+| `side-quests` | 1 — four playful tiles, plus two openable chips (Strategist, Activate) |
+
+33 beats in all.
 
 ## Edit a beat
 
@@ -44,11 +46,12 @@ Each screen in `screens` is a list of beats; one beat is one press. A beat has:
 - `sub` — optional, at most about ten words
 - `visual` — optional signature visual, by component name (`slideBuilder` → `SlideBuilder` in `src/art/visuals/index.ts`; a missing one renders nothing)
 - `picture` — optional villain illustration (the picture of a threat)
-- `figure`, `motif`, `chips`, `chipsLabel`, `caption` — optional extras
+- `figure`, `motif` (catalog beside the headline), `lines` (large list lines), `chips`, `chipsLabel`, `caption` — optional extras
+- `ending: { level }` — the closing beat: headline as a comic caption, the next level loading, press start
 - `levelUp: { stage, level }` — the hero levels up at this beat and stays there
 - `notes` — 2–4 short presenter cues, shown only in the E panel
 
-Add or remove a beat by adding or removing an object; the step count, dots and deep links follow. Stats are in `stats`, trophies in `achievements`, side quests in `featuredSideQuests` and `sideQuests`, text inside the visuals in `visualText`. Money is placeholders only: `$XXM+` and `$XXXM`.
+Add or remove a beat by adding or removing an object; the step count, dots and deep links follow. Stats are in `stats`, trophies in `achievements`, side quests in `featuredSideQuests` (the two openable chips) and `sideQuests` (the four tiles), text inside the visuals in `visualText`. Money is placeholders only: `$XXM+` and `$XXXM`.
 
 ## Re-skin it
 
@@ -62,8 +65,8 @@ Theme values live in `src/styles/tokens.css`; shared INK and SYSTEM building blo
 | ← · PageUp | Previous beat |
 | E · ↓ | Presenter notes for the current beat |
 | Esc · ↑ | Close notes or a side-quest card |
-| 1 · 2 | Side quests: open Strategist or Vantage Activate (or click the card) |
-| S | Side quests from "What I bring" or "What's next"; press again to return |
+| 1 · 2 | Side quests: open Strategist or Activate (or click the chip) |
+| S | Side quests from "What I bring", Chapter 3 or "What's next"; press again to return |
 | Home | Back to the title |
 | H | Toggle the key-hint overlay |
 

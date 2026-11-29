@@ -1,0 +1,207 @@
+/* ConfidenceApi: base = finished frame; motion only under no-preference. */
+.vis-capi__in,
+.vis-capi__check,
+.vis-capi__node,
+.vis-capi__card,
+.vis-capi__val,
+.vis-capi__variant,
+.vis-capi__label {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-capi__seg {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.vis-capi__diamond {
+  fill: var(--vis-gold);
+}
+.vis-capi__name {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 24px;
+}
+.vis-capi__seg {
+  fill: rgba(127, 233, 255, 0.1);
+  stroke: rgba(127, 233, 255, 0.35);
+  stroke-width: 1.2;
+}
+.vis-capi__seg--on {
+  fill: var(--vis-cyan);
+  stroke: var(--vis-cyan-2);
+}
+.vis-capi__seg--weak {
+  fill: #ffb547;
+  stroke: #ffe0a8;
+}
+
+.vis-capi__wire {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: var(--w, 6);
+  stroke-linecap: round;
+}
+.vis-capi__wire--weak {
+  stroke: #ffb547;
+}
+.vis-capi__out {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-capi__out--gold {
+  stroke: var(--vis-gold);
+}
+.vis-capi__out--amber {
+  stroke: #ffb547;
+  stroke-width: 4;
+}
+
+.vis-capi__check-bg {
+  fill: #2fbf71;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+}
+.vis-capi__check-dot {
+  fill: #ffffff;
+}
+.vis-capi__check-dot + .vis-capi__tick {
+  stroke: #2fbf71;
+}
+.vis-capi__check-txt {
+  fill: #ffffff;
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 20px;
+}
+.vis-capi__tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vis-capi__core {
+  fill: var(--vis-gold);
+}
+
+.vis-capi__card-bg--gold {
+  stroke: var(--vis-gold);
+  stroke-width: 3;
+}
+.vis-capi__card-bg--amber {
+  stroke: #ffb547;
+  stroke-width: 2.5;
+}
+.vis-capi__case {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-cond);
+  font-weight: 700;
+  font-size: 27px;
+}
+.vis-capi__rule {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.4);
+  stroke-width: 1.5;
+}
+.vis-capi__shoe {
+  fill: #8b4fe0;
+}
+.vis-capi__ok {
+  fill: #2fbf71;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+
+.vis-capi__track {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.16);
+  stroke-width: 14;
+}
+.vis-capi__arc {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--end);
+}
+.vis-capi__arc--gold {
+  filter: drop-shadow(0 0 6px rgba(255, 207, 74, 0.8));
+}
+.vis-capi__arc--amber {
+  stroke: #ffb547;
+}
+.vis-capi__num {
+  fill: var(--vis-gold-2);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.vis-capi__warn {
+  fill: #ffcf8a;
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 20px;
+}
+.vis-capi__title {
+  fill: #1f2d4f;
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-capi__in {
+    animation: vis-snap-left 520ms var(--vis-pop) var(--d, 0ms) both;
+  }
+  .vis-capi__seg--on,
+  .vis-capi__seg--weak {
+    animation: vis-grow-y 200ms var(--vis-out) var(--d, 400ms) both;
+  }
+  .vis-capi__check {
+    animation: vis-pop 380ms var(--vis-pop) 950ms both;
+  }
+  .vis-capi__wire,
+  .vis-capi__out {
+    stroke-dasharray: 1 1;
+    animation: vis-draw-1 380ms ease-out var(--d, 700ms) both;
+  }
+  .vis-capi__node {
+    animation: vis-capi-pulse 520ms var(--vis-pop) 950ms both;
+  }
+  .vis-capi__label {
+    animation: vis-fade-in 400ms ease-out 1300ms both;
+  }
+  .vis-capi__card {
+    animation: vis-pop 420ms var(--vis-pop) var(--d, 1350ms) both;
+  }
+  .vis-capi__arc {
+    animation: vis-ring 700ms var(--vis-out) var(--d, 1500ms) both;
+  }
+  .vis-capi__val {
+    animation: vis-pop 360ms var(--vis-pop) var(--d, 2100ms) both;
+  }
+  .vis-capi__variant {
+    animation: vis-capi-fan 420ms var(--vis-out) var(--d, 1750ms) both;
+  }
+}
+
+@keyframes vis-capi-pulse {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes vis-capi-fan {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}

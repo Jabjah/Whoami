@@ -1,0 +1,183 @@
+/* LaunchPlan: the go-to-market as a war-room Gantt board. */
+.vis-plan__fill,
+.vis-plan__pop,
+.vis-plan__flag {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-plan__fill {
+  transform-origin: left center;
+}
+.vis-plan__flag {
+  transform-origin: left bottom;
+}
+
+.vis-plan__board {
+  fill: #fffdf6;
+}
+.vis-plan__lane-tint {
+  fill: #f4eedf;
+}
+.vis-plan__grid {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-opacity: 0.12;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+.vis-plan__row {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+.vis-plan__block-txt {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+.vis-plan__team {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-cond);
+  font-weight: 700;
+  font-size: 21px;
+}
+
+/* lane 1: rounds */
+.vis-plan__round {
+  fill: #ffb547;
+}
+.vis-plan__check-bg {
+  fill: #5ccf8f;
+}
+.vis-plan__check-tick {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* lane 2: testing */
+.vis-plan__test {
+  fill: #a678f0;
+}
+.vis-plan__gate {
+  fill: #8b4fe0;
+}
+.vis-plan__gate-tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-plan__dep {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+/* lane 3: daily calls */
+.vis-plan__call-guide {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-opacity: 0.2;
+  stroke-width: 2;
+}
+.vis-plan__call {
+  fill: #2f6fe0;
+}
+
+/* lane 4: integrations */
+.vis-plan__integ {
+  fill: #3cc7b4;
+}
+.vis-plan__merge {
+  fill: none;
+  stroke: #1d8f80;
+  stroke-width: 3.5;
+  stroke-dasharray: 8 5;
+  stroke-linecap: round;
+}
+.vis-plan__merge-head {
+  fill: #1d8f80;
+}
+
+/* lane 5: teams */
+.vis-plan__token--eng {
+  fill: #2f6fe0;
+}
+.vis-plan__token--acct {
+  fill: #ff7a59;
+}
+.vis-plan__token--sup {
+  fill: #2fae6a;
+}
+.vis-plan__pin {
+  fill: #ff3d57;
+}
+
+/* the launch flag */
+.vis-plan__burst {
+  fill: var(--vis-gold);
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.vis-plan__flag-cloth {
+  fill: #ffffff;
+}
+.vis-plan__flag-check {
+  fill: var(--vis-ink);
+}
+
+/* the "today" marker */
+.vis-plan__today-ink {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.vis-plan__today-line {
+  fill: none;
+  stroke: #ff3d57;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.vis-plan__today-head {
+  fill: #ff3d57;
+}
+
+/* ---------------------------------------------------------------- motion */
+@media (prefers-reduced-motion: no-preference) {
+  .vis-plan__today {
+    animation: vis-plan-sweep 5200ms linear 400ms both;
+  }
+  .vis-plan__fill {
+    animation: vis-grow-x var(--dur, 600ms) linear var(--d, 0ms) both;
+  }
+  .vis-plan__pop {
+    animation: vis-pop 360ms var(--vis-pop) var(--d, 0ms) both;
+  }
+  .vis-plan__appear {
+    animation: vis-fade-in 260ms ease-out var(--d, 0ms) both;
+  }
+  .vis-plan__flag {
+    animation: vis-plan-raise 700ms var(--vis-pop) var(--d, 5600ms) both;
+  }
+}
+
+@keyframes vis-plan-sweep {
+  from {
+    transform: translate(-522px, 0);
+  }
+}
+@keyframes vis-plan-raise {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-14deg);
+  }
+}

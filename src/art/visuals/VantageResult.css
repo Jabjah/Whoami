@@ -1,0 +1,167 @@
+/* VantageResult: the payoff. A rise from zero into a burst, and the teams that grew with it. */
+.vis-result__head,
+.vis-result__burst,
+.vis-result__to,
+.vis-result__from,
+.vis-result__sparkle,
+.vis-result__chip {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-result__bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+/* ---------------------------------------------------------------- INK */
+.vis-result__sky-disc {
+  fill: #ff9a4f;
+}
+.vis-result__rays {
+  fill: #ffc648;
+  opacity: 0.75;
+}
+.vis-result__rise-ink,
+.vis-result__rise,
+.vis-result__rise-hi {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-dasharray: 1 1;
+}
+.vis-result__rise-ink {
+  stroke: var(--vis-ink);
+  stroke-width: 44;
+}
+.vis-result__rise {
+  stroke: #ff3d57;
+  stroke-width: 32;
+}
+.vis-result__rise-hi {
+  stroke: #ff8a9b;
+  stroke-width: 7;
+  transform: translate(-4px, -8px);
+}
+.vis-result__head-fill {
+  fill: #ff3d57;
+}
+.vis-result__to-txt,
+.vis-result__to-shadow {
+  font-family: var(--vis-font-comic);
+  font-size: 112px;
+  letter-spacing: 3px;
+}
+.vis-result__to-txt {
+  fill: #ffffff;
+  stroke: var(--vis-ink);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.vis-result__to-shadow {
+  fill: #ff3d57;
+  stroke: var(--vis-ink);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.vis-result__from-txt {
+  font-size: 32px;
+}
+.vis-result__sparkle {
+  fill: #ffffff;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+/* ---------------------------------------------------------------- SYSTEM */
+.vis-result__pip {
+  fill: var(--vis-gold);
+}
+.vis-result__stat {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.vis-result__axis {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.55);
+  stroke-width: 2;
+}
+.vis-result__bar {
+  fill: var(--vis-cyan);
+  fill-opacity: 0.7;
+}
+.vis-result__bar--hi {
+  fill: var(--vis-gold);
+  fill-opacity: 1;
+}
+
+/* ---------------------------------------------------------------- motion */
+@media (prefers-reduced-motion: no-preference) {
+  .vis-result__from {
+    animation: vis-pop 420ms var(--vis-pop) 100ms both;
+  }
+  .vis-result__rise-ink,
+  .vis-result__rise,
+  .vis-result__rise-hi {
+    animation: vis-result-draw 900ms cubic-bezier(0.5, 0, 0.8, 0.6) 350ms both;
+  }
+  .vis-result__speed {
+    animation: vis-fade-in-out 900ms ease-out 500ms both;
+  }
+  .vis-result__head {
+    animation: vis-pop 320ms var(--vis-pop) 1200ms both;
+  }
+  .vis-result__burst {
+    animation: vis-burst 640ms var(--vis-pop) 1250ms both;
+  }
+  .vis-result__to {
+    animation: vis-result-slam 560ms var(--vis-out) 1380ms both;
+  }
+  .vis-result__sparkle {
+    animation: vis-result-twinkle 700ms var(--vis-pop) var(--d, 1500ms) both;
+  }
+  .vis-result__chip {
+    animation: vis-result-chip 520ms var(--vis-out) var(--d, 1800ms) both;
+  }
+  .vis-result__bar {
+    animation: vis-grow-y 520ms var(--vis-out) var(--d, 2000ms) both;
+  }
+}
+
+@keyframes vis-result-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-result-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-6deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(1deg);
+  }
+  75% {
+    transform: scale(1.04);
+  }
+}
+@keyframes vis-result-twinkle {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+  }
+}
+@keyframes vis-result-chip {
+  from {
+    opacity: 0;
+    transform: translate(60px, 0);
+  }
+}

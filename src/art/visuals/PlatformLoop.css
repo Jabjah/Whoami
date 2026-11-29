@@ -1,0 +1,94 @@
+/*
+ * PlatformLoop: slower intro (about 1.5s a leg, 6s a lap) and a live loop afterwards.
+ * Overrides the PlatformLoop timings in visuals.css (higher specificity), so that
+ * shared file does not need editing. Station wake delays come from the component.
+ */
+
+/* Data packets: small bright dots spaced round the whole track. */
+.vis-loop .vis-loop__flow {
+  fill: none;
+  stroke: #fff6cf;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 54;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-loop .vis-loop__trail {
+    animation: vis-loop-trail-slow 6000ms linear 300ms both;
+  }
+  .vis-loop .vis-loop__pulse {
+    animation: vis-loop-pulse-slow 6000ms linear 300ms both;
+  }
+  .vis-loop .vis-loop__hub {
+    animation: vis-grind-spin 6000ms ease-in-out 300ms both;
+  }
+  .vis-loop .vis-loop__station {
+    animation: vis-loop-wake 700ms var(--vis-pop) var(--d, 0ms) both;
+  }
+  .vis-loop .vis-loop__flash {
+    animation: vis-loop-flash 1100ms ease-out var(--d, 0ms) both;
+  }
+  /* about 72 units a second: roughly 4.5s for an average leg */
+  .vis-loop .vis-loop__flow {
+    animation:
+      vis-fade-in 900ms ease-out 6200ms both,
+      vis-loop-flow 750ms linear 6200ms infinite;
+  }
+}
+
+/* Reduced motion: every station lit, the track solid, nothing moving. */
+@media (prefers-reduced-motion: reduce) {
+  .vis-loop .vis-loop__flow {
+    display: none;
+  }
+}
+
+/* Each leg takes a quarter of the lap, whatever its length (head positions on a 1000-unit track). */
+@keyframes vis-loop-trail-slow {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  25% {
+    stroke-dashoffset: 686;
+  }
+  50% {
+    stroke-dashoffset: 536;
+  }
+  75% {
+    stroke-dashoffset: 187;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-loop-pulse-slow {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 34;
+  }
+  25% {
+    stroke-dashoffset: -280;
+  }
+  50% {
+    stroke-dashoffset: -430;
+  }
+  75% {
+    stroke-dashoffset: -779;
+  }
+  97% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -966;
+  }
+}
+@keyframes vis-loop-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -54;
+  }
+}

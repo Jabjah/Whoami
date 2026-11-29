@@ -30,6 +30,7 @@ export type NavAction =
 const SIDE = screenIndex('side-quests');
 const FINAL = screenIndex('final');
 const CHARACTER = screenIndex('character');
+const CHAPTER_3 = screenIndex('chapter-3');
 const LAST = SCREENS.length - 1;
 
 function clampStep(index: number, step: number): number {
@@ -116,7 +117,7 @@ export function navReducer(state: NavState, action: NavAction): NavState {
         const back = state.sideReturn ?? { index: FINAL, step: lastStep(FINAL) };
         return move(state, back.index, back.step);
       }
-      if (state.index === CHARACTER || state.index === FINAL) {
+      if (state.index === CHARACTER || state.index === CHAPTER_3 || state.index === FINAL) {
         return { ...move(state, SIDE, 0), sideReturn: { index: state.index, step: state.step } };
       }
       return state;

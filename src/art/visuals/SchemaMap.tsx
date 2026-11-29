@@ -2,63 +2,85 @@ import { visualText } from '../../content';
 import { SHOE_DETAIL, SHOE_SOLE, SHOE_UPPER } from './shapes';
 import { cssVars, useSvgId, useVisualRun, type VisualProps } from './SlideBuilder';
 import './visuals.css';
+import './SchemaMap.css';
 
-/** Row centres: the System card's fields (left) and the retailer's inputs (right). */
-const LEFT_Y = [190, 268, 346] as const;
-const RIGHT_Y = [206, 284, 362] as const;
-const LEFT_CHIP_X = 254;
-const RIGHT_CHIP_X = 542;
-const PORT_L = 306;
-const PORT_R = 520;
+/** Row centres, shared by both cards so every value travels along a straight wire. */
+const ROW_Y = [214, 334, 440] as const;
+/** The first pair is the headline: bigger pill, bigger node, bigger words. */
+const BIG = [true, false, false] as const;
+const L_X = 20;
+const L_W = 284;
+const R_X = 640;
+const R_W = 290;
+const PILL_X = 42;
+const SLOT_X = 660;
+const SLOT_W = 228;
+const NODE_X = 472;
+/** Swatches: our value (left) and their term (right). */
+const OUR = ['#8b4fe0', '#1fb5b0', '#ffcf4a'] as const;
+const THEIR = ['#4b3fb5', '#178f8a', '#ffb547'] as const;
 
-/** The value itself, drawn rather than written: a colour swatch, a fabric weave, a fit gauge. */
-function ValueChip({ kind, id }: { kind: number; id: string }) {
-  if (kind === 0) {
-    return <rect x="-17" y="-17" width="34" height="34" rx="6" fill={`url(#${id}-purple)`} className="vis-schema__chip" />;
-  }
-  if (kind === 1) {
-    return (
-      <>
-        <rect x="-17" y="-17" width="34" height="34" rx="6" className="vis-schema__chip vis-schema__chip--fabric" />
-        <rect x="-17" y="-17" width="34" height="34" rx="6" fill={`url(#${id}-weave)`} />
-        <rect x="-17" y="-17" width="34" height="34" rx="6" className="vis-schema__chip vis-nofill" />
-      </>
-    );
-  }
+function pillW(text: string, big: boolean): number {
+  return Math.round(text.length * (big ? 26 : 21) * 0.6 + (big ? 74 : 62));
+}
+
+/** Our value as a System chip: swatch + mono word. Drawn with its left edge at x=0, centred on y=0. */
+function OurPill({ text, i }: { text: string; i: number }) {
+  const big = BIG[i] ?? false;
+  const h = big ? 56 : 44;
+  const w = pillW(text, big);
+  const sw = big ? 14 : 11;
   return (
-    <>
-      <rect x="-17" y="-17" width="34" height="34" rx="6" className="vis-schema__chip vis-schema__chip--fit" />
-      <path className="vis-schema__fit" d="M-10 -9 V9 M10 -9 V9 M-6 0 H6 M-3 -3 L-6 0 L-3 3 M3 -3 L6 0 L3 3" />
-    </>
+    <g>
+      <rect x="0" y={-h / 2} width={w} height={h} rx={h / 2} className="vis-smap__pill" />
+      <circle cx={h / 2} cy="0" r={sw} fill={OUR[i]} className="vis-smap__swatch" />
+      <text x={h / 2 + sw + 12} y={big ? 9 : 7} className={`vis-smap__val${big ? ' vis-smap__val--big' : ''}`}>
+        {text}
+      </text>
+    </g>
   );
 }
 
-/** Chapter 2, the insight: our clean catalog fields, translated into the retailer's own shape. */
+/** Their term, written into their form in ink. Drawn with its left edge at x=0, centred on y=0. */
+function TheirValue({ text, i }: { text: string; i: number }) {
+  const big = BIG[i] ?? false;
+  const h = big ? 60 : 46;
+  const sw = big ? 15 : 11;
+  return (
+    <g>
+      <rect x="0" y={-h / 2} width={SLOT_W} height={h} rx="4" className="vis-smap__filled vis-ink-stroke" />
+      <circle cx={sw + 12} cy="0" r={sw} fill={THEIR[i]} className="vis-ink-stroke vis-ink-stroke--thin" />
+      <text x={sw * 2 + 24} y={big ? 11 : 8} className={`vis-smap__term${big ? ' vis-smap__term--big' : ''}`}>
+        {text}
+      </text>
+    </g>
+  );
+}
+
+function Sparkle({ r }: { r: number }) {
+  const k = r * 0.28;
+  return <path className="vis-smap__spark" d={`M0 ${-r} L${k} ${-k} L${r} 0 L${k} ${k} L0 ${r} L${-k} ${k} L${-r} 0 L${-k} ${-k} Z`} />;
+}
+
+/** Cluster, the insight: our values, translated into the retailer's own words and written into their catalog. */
 export function SchemaMap({ active }: VisualProps) {
   const { on, run } = useVisualRun(active);
   const id = useSvgId();
   const { from, to, fields } = visualText.schemaMap;
+  const { caption, pairs } = visualText.schemaValues;
+  const [capA, capB] = caption.includes('. ') ? [caption.slice(0, caption.indexOf('. ') + 1), caption.slice(caption.indexOf('. ') + 2)] : [caption, ''];
   return (
     <svg
       key={run}
-      className={`vis vis-schema${on ? ' is-on' : ''}`}
-      viewBox="0 0 800 450"
+      className={`vis vis-smap${on ? ' is-on' : ''}`}
+      viewBox="0 0 950 520"
       role="img"
-      aria-label={`${from} → ${to}: ${fields.map(([a, b]) => `${a} → ${b}`).join(', ')}`}
+      aria-label={`${from} → ${to}: ${pairs.map(([a, b]) => `${a} → ${b}`).join(', ')}. ${caption}`}
     >
       <defs>
         <pattern id={`${id}-dots`} width="7" height="7" patternUnits="userSpaceOnUse">
           <circle cx="3.5" cy="3.5" r="1.4" className="vis-dot" />
         </pattern>
-        <pattern id={`${id}-weave`} width="6" height="6" patternUnits="userSpaceOnUse">
-          <path d="M0 6 L6 0 M-1 1 L1 -1 M5 7 L7 5" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="1.4" />
-          <path d="M0 0 L6 6" stroke="#0b1530" strokeOpacity="0.35" strokeWidth="1.2" />
-        </pattern>
-        <linearGradient id={`${id}-purple`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#c9a3ff" />
-          <stop offset="0.5" stopColor="#8b4fe0" />
-          <stop offset="1" stopColor="#5b2a9e" />
-        </linearGradient>
         <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="4" result="b" />
           <feMerge>
@@ -68,112 +90,148 @@ export function SchemaMap({ active }: VisualProps) {
         </filter>
       </defs>
 
-      {/* direction of travel */}
-      <path className="vis-schema__chev" d="M368 70 L382 84 L368 98 M394 70 L408 84 L394 98 M420 70 L434 84 L420 98" />
-
       {/* LEFT: our catalog (System) */}
-      <g className="vis-schema__left">
-        <rect x="30" y="56" width="276" height="338" rx="10" className="vis-sys" filter={`url(#${id}-glow)`} />
-        <path className="vis-corner" d="M24 76 V50 H50 M312 374 V400 H286" />
-        <path className="vis-schema__diamond" d="M56 92 L64 100 L56 108 L48 100 Z" />
-        <text x="74" y="108" className="vis-schema__title">
+      <g className="vis-smap__left">
+        <rect x={L_X} y="24" width={L_W} height="476" rx="10" className="vis-sys" filter={`url(#${id}-glow)`} />
+        <path className="vis-corner" d={`M${L_X - 6} 44 V18 H${L_X + 20} M${L_X + L_W + 6} 480 V506 H${L_X + L_W - 20}`} />
+        <path className="vis-smap__diamond" d="M46 52 L54 60 L46 68 L38 60 Z" />
+        <text x="64" y="68" className="vis-smap__title">
           {from}
         </text>
-        <path className="vis-schema__rule" d="M48 130 H288" />
-        {fields.map(([name], i) => {
-          const y = LEFT_Y[i] ?? 0;
+        <path className="vis-smap__rule" d={`M38 90 H${L_X + L_W - 18}`} />
+        {pairs.map(([ours = ''], i) => {
+          const y = ROW_Y[i] ?? 0;
+          const big = BIG[i] ?? false;
+          const field = fields[i]?.[0] ?? '';
           return (
-            <g key={name}>
-              <rect x="48" y={y - 27} width="240" height="54" rx="6" className="vis-schema__row" />
-              <text x="62" y={y + 6} className="vis-schema__field">
-                {name}
+            <g key={ours}>
+              <text x={PILL_X + 2} y={y - (big ? 42 : 34)} className="vis-smap__field">
+                {field}
               </text>
-              <g transform={`translate(${LEFT_CHIP_X} ${y})`}>
-                <ValueChip kind={i} id={id} />
+              <g transform={`translate(${PILL_X} ${y})`}>
+                <OurPill text={ours} i={i} />
               </g>
             </g>
           );
         })}
       </g>
 
-      {/* RIGHT: the retailer's product form (ink) */}
-      <g className="vis-schema__right">
-        <path className="vis-ink-shadow" d="M508 56 L780 50 L782 408 L512 404 Z" />
-        <path className="vis-paper vis-ink-stroke vis-ink-stroke--heavy" d="M500 48 L772 42 L776 400 L504 396 Z" />
-        <path className="vis-schema__header vis-ink-stroke" d="M500 48 L772 42 L773 96 L501 100 Z" />
-        <path d="M500 48 L772 42 L773 96 L501 100 Z" fill={`url(#${id}-dots)`} opacity="0.25" />
-        <text x="518" y="84" className="vis-schema__rtitle">
+      {/* RIGHT: the retailer's own product form (ink) */}
+      <g className="vis-smap__right">
+        <path className="vis-ink-shadow" d={`M${R_X + 8} 28 L${R_X + R_W + 8} 22 L${R_X + R_W + 10} 512 L${R_X + 12} 508 Z`} />
+        <path className="vis-paper vis-ink-stroke vis-ink-stroke--heavy" d={`M${R_X} 20 L${R_X + R_W} 14 L${R_X + R_W + 2} 502 L${R_X + 4} 498 Z`} />
+        <path className="vis-smap__header vis-ink-stroke" d={`M${R_X} 20 L${R_X + R_W} 14 L${R_X + R_W} 66 L${R_X} 70 Z`} />
+        <path d={`M${R_X} 20 L${R_X + R_W} 14 L${R_X + R_W} 66 L${R_X} 70 Z`} fill={`url(#${id}-dots)`} opacity="0.25" />
+        <text x={R_X + 18} y="56" className="vis-smap__rtitle">
           {to}
         </text>
-        {/* their product, waiting for its attributes */}
-        <rect x="518" y="110" width="72" height="50" className="vis-schema__photo vis-ink-stroke vis-ink-stroke--thin" />
-        <g transform="translate(554 136) scale(0.44) translate(-70 -46)">
-          <path d={SHOE_UPPER} className="vis-schema__shoe vis-ink-stroke" />
+        <rect x={R_X + 18} y="82" width="104" height="64" className="vis-smap__photo vis-ink-stroke vis-ink-stroke--thin" />
+        <g transform={`translate(${R_X + 70} 116) scale(0.62) translate(-70 -46)`}>
+          <path d={SHOE_UPPER} className="vis-smap__shoe vis-ink-stroke" />
           <path d={SHOE_SOLE} className="vis-paper vis-ink-stroke" />
           <path d={SHOE_DETAIL} className="vis-ink-line" />
         </g>
-        <path className="vis-schema__scrib" d="M604 124 h120 M604 146 h76" />
-        {fields.map(([, label], i) => {
-          const y = RIGHT_Y[i] ?? 0;
+        <path className="vis-smap__scrib" d={`M${R_X + 138} 100 h120 M${R_X + 138} 126 h80`} />
+        {pairs.map(([ours = ''], i) => {
+          const y = ROW_Y[i] ?? 0;
+          const big = BIG[i] ?? false;
+          const h = big ? 60 : 46;
+          const label = fields[i]?.[1] ?? '';
           return (
-            <g key={label}>
-              <text x="520" y={y - 24} className="vis-schema__label">
+            <g key={ours}>
+              <text x={SLOT_X} y={y - h / 2 - 10} className={`vis-smap__label${big ? ' vis-smap__label--big' : ''}`}>
                 {label}
               </text>
-              <rect x="520" y={y - 17} width="190" height="34" rx="3" className="vis-paper vis-ink-stroke" />
-              <rect x="526" y={y - 11} width="178" height="22" rx="2" className="vis-schema__empty" style={cssVars({ '--d': `${760 + i * 220 + 560}ms` })} />
+              <rect x={SLOT_X} y={y - h / 2} width={SLOT_W} height={h} rx="4" className="vis-smap__empty" />
             </g>
           );
         })}
       </g>
 
-      {/* the mappings, field to field */}
-      {fields.map(([name], i) => {
-        const ly = LEFT_Y[i] ?? 0;
-        const ry = RIGHT_Y[i] ?? 0;
-        const d = `M${PORT_L} ${ly} C${PORT_L + 104} ${ly} ${PORT_R - 100} ${ry} ${PORT_R} ${ry}`;
-        const t = 420 + i * 200;
+      {/* the caption: the whole insight in one line */}
+      <g transform="translate(472 66) rotate(-2)">
+        <g className="vis-smap__cap">
+          <rect x="-150" y="-46" width="300" height="92" className="vis-ink-shadow" transform="translate(5 5)" />
+          <rect x="-150" y="-46" width="300" height="92" className="vis-caption" />
+          <text y={capB ? -6 : 10} textAnchor="middle" className="vis-smap__cap-txt">
+            {capA}
+          </text>
+          {capB && (
+            <text y="30" textAnchor="middle" className="vis-smap__cap-txt">
+              {capB}
+            </text>
+          )}
+        </g>
+      </g>
+
+      {/* wires, each passing through a translate node */}
+      {pairs.map(([ours = ''], i) => {
+        const y = ROW_Y[i] ?? 0;
+        const big = BIG[i] ?? false;
+        const t = 650 + i * 380;
+        const x0 = L_X + L_W;
         return (
-          <g key={name}>
-            <path d={d} pathLength={1} className="vis-schema__wire" filter={`url(#${id}-glow)`} style={cssVars({ '--d': `${t}ms` })} />
-            <path d={d} pathLength={1} className="vis-schema__flow" style={cssVars({ '--d': `${t + 300}ms` })} />
-            <circle cx={PORT_L} cy={ly} r="6" className="vis-schema__port" />
-            <circle cx={PORT_R} cy={ry} r="5" className="vis-schema__port vis-schema__port--ink" />
+          <g key={ours}>
+            <path d={`M${x0} ${y} H${SLOT_X}`} pathLength={1} className={`vis-smap__wire${big ? ' vis-smap__wire--big' : ''}`} style={cssVars({ '--d': `${300 + i * 120}ms` })} />
+            <path d={`M${NODE_X} ${y} H${SLOT_X}`} pathLength={1} className="vis-smap__wire-ink" style={cssVars({ '--d': `${t + 380}ms` })} />
+            <circle cx={x0} cy={y} r="6" className="vis-smap__port" />
+            <g transform={`translate(${NODE_X} ${y})`}>
+              <g className="vis-smap__node" style={cssVars({ '--d': `${t + 300}ms` })}>
+                <circle r={big ? 34 : 25} className="vis-sys" filter={`url(#${id}-glow)`} />
+                <Sparkle r={big ? 20 : 14} />
+                <g transform={`translate(${big ? 16 : 12} ${big ? -14 : -10})`}>
+                  <Sparkle r={big ? 7 : 5} />
+                </g>
+              </g>
+            </g>
           </g>
         );
       })}
 
-      {/* values arrive and fill the empty slots */}
-      {fields.map(([name], i) => {
-        const ly = LEFT_Y[i] ?? 0;
-        const ry = RIGHT_Y[i] ?? 0;
-        const t = 760 + i * 220;
+      {/* our value travels to the node... */}
+      {pairs.map(([ours = ''], i) => {
+        const y = ROW_Y[i] ?? 0;
+        const big = BIG[i] ?? false;
+        const w = pillW(ours, big);
+        const t = 650 + i * 380;
         return (
-          <g key={name}>
-            <path
-              className="vis-schema__value-line"
-              d={`M568 ${ry} h${[96, 70, 52][i] ?? 60}`}
-              style={cssVars({ '--d': `${t + 600}ms` })}
-            />
-            <g transform={`translate(${RIGHT_CHIP_X} ${ry})`}>
-              <g
-                className="vis-schema__traveller"
-                style={cssVars({ '--dx': `${LEFT_CHIP_X - RIGHT_CHIP_X}px`, '--dy': `${ly - ry}px`, '--d': `${t}ms` })}
-              >
-                <g transform="scale(0.82)">
-                  <ValueChip kind={i} id={id} />
-                </g>
+          <g key={ours} transform={`translate(${NODE_X - w / 2} ${y})`}>
+            <g className="vis-smap__go" style={cssVars({ '--dx': `${PILL_X - (NODE_X - w / 2)}px`, '--d': `${t}ms` })}>
+              <OurPill text={ours} i={i} />
+            </g>
+          </g>
+        );
+      })}
+
+      {/* ...and arrives as their word, filling the empty slot */}
+      {pairs.map(([ours = '', theirs = ''], i) => {
+        const y = ROW_Y[i] ?? 0;
+        const big = BIG[i] ?? false;
+        const t = 650 + i * 380;
+        return (
+          <g key={ours}>
+            <g transform={`translate(${SLOT_X} ${y})`}>
+              <g className="vis-smap__land" style={cssVars({ '--dx': `${NODE_X - SLOT_X - SLOT_W / 2}px`, '--d': `${t + 380}ms` })}>
+                <TheirValue text={theirs} i={i} />
               </g>
             </g>
-            <g transform={`translate(742 ${ry})`}>
-              <g className="vis-schema__check" style={cssVars({ '--d': `${t + 650}ms` })}>
-                <circle r="15" className="vis-schema__check-bg vis-ink-stroke" />
-                <path className="vis-schema__tick" d="M-7 0 L-2 5 L7 -5" />
+            <g transform={`translate(${SLOT_X + SLOT_W + 22} ${y})`}>
+              <g className="vis-smap__check" style={cssVars({ '--d': `${t + 760}ms` })}>
+                <circle r={big ? 17 : 14} className="vis-smap__check-bg vis-ink-stroke" />
+                <path className="vis-smap__tick" d={big ? 'M-8 0 L-2 6 L8 -6' : 'M-6 0 L-2 4 L6 -5'} />
               </g>
             </g>
           </g>
         );
       })}
+
+      {/* their product card, complete */}
+      <g transform={`translate(${R_X + R_W - 18} 92)`}>
+        <g className="vis-smap__done">
+          <path className="vis-smap__burst vis-ink-stroke" d="M0 -40 L10 -18 L34 -26 L22 -6 L42 6 L18 12 L24 36 L4 22 L-10 40 L-12 16 L-36 20 L-20 2 L-38 -14 L-14 -14 L-18 -38 Z" />
+          <path className="vis-smap__tick vis-smap__tick--ink" d="M-10 0 L-3 7 L11 -8" />
+        </g>
+      </g>
     </svg>
   );
 }

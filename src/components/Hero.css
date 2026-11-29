@@ -197,3 +197,20 @@
     transform: scale(0.2) rotate(-25deg);
   }
 }
+
+/* the closing beat: the next level is still loading (a light sweep across the badge) */
+.world__lv.is-loading,
+.lv-shimmer {
+  background:
+    linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%) 40% 0 / 60% 100% no-repeat,
+    var(--sys-lv);
+  animation: lv-shimmer 1.8s ease-in-out infinite;
+}
+@keyframes lv-shimmer {
+  from {
+    background-position: -150% 0, 0 0;
+  }
+  to {
+    background-position: 250% 0, 0 0;
+  }
+}

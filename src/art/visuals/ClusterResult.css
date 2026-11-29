@@ -1,0 +1,286 @@
+/* ClusterResult: base = finished frame; motion only under no-preference. */
+.vis-cres__plate,
+.vis-cres__head,
+.vis-cres__pow,
+.vis-cres__panel,
+.vis-cres__marks,
+.vis-cres__spark,
+.vis-cres__cap {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-cres__banner {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* The needle pivots on its group's origin (the dial centre). */
+.vis-cres__needle {
+  transform: rotate(var(--a1));
+}
+
+/* --- the up flourish */
+.vis-cres__swoosh-shadow {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.vis-cres__swoosh {
+  fill: none;
+  stroke: var(--vis-coral);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+.vis-cres__swoosh-hi {
+  fill: none;
+  stroke: #ffd84a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-cres__arrowhead {
+  fill: var(--vis-coral);
+  stroke-width: 4;
+}
+
+/* --- dials */
+.vis-cres__tick {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.55);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-cres__tick--hi {
+  stroke: var(--vis-gold);
+}
+.vis-cres__track {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.14);
+  stroke-width: 24;
+}
+.vis-cres__arc {
+  fill: none;
+  stroke-width: 24;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: var(--end);
+  filter: drop-shadow(0 0 6px rgba(127, 233, 255, 0.7));
+}
+.vis-cres__needle-shape {
+  fill: var(--vis-gold);
+  stroke: #fff3c4;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(255, 207, 74, 0.9));
+}
+.vis-cres__hub {
+  fill: var(--vis-navy-2);
+  stroke: var(--vis-gold);
+  stroke-width: 3;
+}
+.vis-cres__hub-dot {
+  fill: var(--vis-gold);
+}
+.vis-cres__pow-shape {
+  fill: #ffd84a;
+}
+.vis-cres__name {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 26px;
+}
+.vis-cres__slot {
+  fill: rgba(127, 233, 255, 0.05);
+  stroke: rgba(127, 233, 255, 0.28);
+  stroke-width: 1.5;
+}
+
+/* --- the panel */
+.vis-cres__rays {
+  fill: none;
+  stroke: #fff4d8;
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.vis-cres__table {
+  fill: #7a4a30;
+}
+.vis-cres__table-edge {
+  fill: none;
+  stroke: #b0764c;
+  stroke-width: 4;
+}
+.vis-cres__doc-lines {
+  fill: none;
+  stroke: #8d93a3;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-cres__sig {
+  fill: none;
+  stroke: #2a46c9;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-cres__pen {
+  fill: #1f2d4f;
+}
+.vis-cres__sleeve-l {
+  fill: #24345c;
+}
+.vis-cres__sleeve-r {
+  fill: #3d4652;
+}
+.vis-cres__skin-a {
+  fill: #f2c39c;
+}
+.vis-cres__skin-b {
+  fill: #9a6142;
+}
+.vis-cres__knuckle {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.vis-cres__spark-shape {
+  fill: #ffffff;
+}
+.vis-cres__frame {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 5;
+}
+.vis-cres__ribbon {
+  fill: #1f2d4f;
+}
+.vis-cres__ribbon-tail {
+  fill: #13203d;
+}
+.vis-cres__partner {
+  fill: #ffffff;
+  font-family: var(--vis-font-comic);
+  font-size: 40px;
+  letter-spacing: 3px;
+}
+.vis-cres__cap-txt {
+  font-size: 26px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-cres__plate {
+    animation: vis-pop 420ms var(--vis-pop) var(--d, 0ms) both;
+  }
+  .vis-cres__arc {
+    animation: vis-cres-sweep 1100ms var(--vis-out) var(--d, 450ms) both;
+  }
+  .vis-cres__needle {
+    animation: vis-cres-needle 1100ms var(--vis-out) var(--d, 450ms) both;
+  }
+  .vis-cres__pow {
+    animation: vis-burst 420ms var(--vis-pop) var(--d, 1350ms) both;
+  }
+  .vis-cres__swoosh,
+  .vis-cres__swoosh-shadow,
+  .vis-cres__swoosh-hi {
+    animation: vis-cres-wipe 520ms var(--vis-out) 1250ms both;
+  }
+  .vis-cres__head {
+    animation: vis-pop 360ms var(--vis-pop) 1650ms both;
+  }
+  .vis-cres__speed {
+    animation: vis-fade-in 300ms ease-out 1750ms both;
+  }
+  .vis-cres__panel {
+    animation: vis-snap-right 560ms var(--vis-pop) 150ms both;
+  }
+  .vis-cres__arm-l {
+    animation: vis-cres-in-l 480ms var(--vis-out) 550ms both;
+  }
+  .vis-cres__arm-r {
+    animation: vis-cres-in-r 480ms var(--vis-out) 550ms both;
+  }
+  .vis-cres__shake {
+    animation: vis-cres-shake 640ms ease-in-out 1030ms both;
+  }
+  .vis-cres__marks {
+    animation: vis-fade-in 300ms ease-out 1150ms both;
+  }
+  .vis-cres__banner {
+    animation: vis-cres-unfurl 460ms var(--vis-pop) 1500ms both;
+  }
+  .vis-cres__spark {
+    animation: vis-burst 420ms var(--vis-pop) var(--d, 1700ms) both;
+  }
+  .vis-cres__cap {
+    animation: vis-pop 400ms var(--vis-pop) 1950ms both;
+  }
+}
+
+@keyframes vis-cres-sweep {
+  0% {
+    stroke-dashoffset: var(--start);
+  }
+  75% {
+    stroke-dashoffset: var(--over);
+  }
+  100% {
+    stroke-dashoffset: var(--end);
+  }
+}
+@keyframes vis-cres-needle {
+  0% {
+    transform: rotate(var(--a0));
+  }
+  75% {
+    transform: rotate(var(--a2));
+  }
+  100% {
+    transform: rotate(var(--a1));
+  }
+}
+@keyframes vis-cres-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes vis-cres-in-l {
+  from {
+    opacity: 0;
+    transform: translate(-110px, 50px);
+  }
+}
+@keyframes vis-cres-in-r {
+  from {
+    opacity: 0;
+    transform: translate(110px, 50px);
+  }
+}
+@keyframes vis-cres-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translate(0, -12px);
+  }
+  45% {
+    transform: translate(0, 9px);
+  }
+  70% {
+    transform: translate(0, -6px);
+  }
+  85% {
+    transform: translate(0, 3px);
+  }
+}
+@keyframes vis-cres-unfurl {
+  from {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+}

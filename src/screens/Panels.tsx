@@ -1,7 +1,8 @@
-import { achievements, featuredSideQuests, sideQuests, stats, ui, type Beat } from '../content';
+import { achievements, featuredSideQuests, sideQuests, stats, ui, type Beat, type Stat } from '../content';
 import { BossSilhouette } from '../art/BossSilhouette';
 import { CatalogMotif } from '../art/CatalogMotif';
 import { Icon } from '../art/Icon';
+import { useTween } from '../hooks/useTween';
 import { RetailerFlow } from './RetailerFlow';
 import { VisualBox, visualComponent } from './Visual';
 import './panels.css';
@@ -31,8 +32,35 @@ function Chips({ chips, label }: { chips: string[]; label?: string }) {
   );
 }
 
+function Lines({ lines }: { lines: string[] }) {
+  return (
+    <ul className="lines">
+      {lines.map((line, i) => (
+        <li key={line} className="lines__line" style={{ animationDelay: `${150 + i * 140}ms` }}>
+          {line}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The closing beat: a comic caption, the hero's next level still loading, and press start. */
+function EndingPanel({ beat, level }: { beat: Beat; level: number }) {
+  return (
+    <section className="panel panel--bare ending">
+      <span className="caption ending__caption">{beat.headline}</span>
+      <span className="lv-badge lv-shimmer ending__lv">
+        {ui.levelPrefix} <span className="mono">{level}</span>
+        <span className="ending__loading">· {ui.loading}</span>
+      </span>
+      <span className="sys ending__start mono">▶ {ui.pressStart}</span>
+    </section>
+  );
+}
+
 /** The story panel: kicker, one big headline, optional sub, one picture. */
 export function StoryPanel({ beat }: { beat: Beat }) {
+  if (beat.ending) return <EndingPanel beat={beat} level={beat.ending.level} />;
   if (beat.picture) {
     return (
       <section className="panel panel--threat">
@@ -50,15 +78,17 @@ export function StoryPanel({ beat }: { beat: Beat }) {
   }
 
   const hasVisual = Boolean(beat.visual && visualComponent(beat.visual));
-  const hasPicture = hasVisual || Boolean(beat.figure) || Boolean(beat.motif);
+  const hasPicture = hasVisual || Boolean(beat.figure);
+  const layout = beat.motif ? ' panel--motif' : hasPicture ? ' panel--with-picture' : ' panel--plain';
   return (
     <section
-      className={`panel panel--ink${hasPicture ? ' panel--with-picture' : ' panel--plain'}${hasVisual ? ' panel--visual' : ''}${beat.levelUp ? ' panel--levelup' : ''}`}
+      className={`panel panel--ink${layout}${hasVisual ? ' panel--visual' : ''}${beat.levelUp ? ' panel--levelup' : ''}`}
     >
       <div className="panel__text">
         <Kicker text={beat.kicker} />
         <h2 className="headline">{beat.headline}</h2>
         {beat.sub && <p className="sub">{beat.sub}</p>}
+        {beat.lines && <Lines lines={beat.lines} />}
         {beat.chips && !beat.figure && <Chips chips={beat.chips} label={beat.chipsLabel} />}
       </div>
       {beat.visual && hasVisual && (
@@ -70,7 +100,7 @@ export function StoryPanel({ beat }: { beat: Beat }) {
       {beat.motif && (
         <div className="panel__motif">
           <div className="panel__motif-art sys sys--gold">
-            <CatalogMotif tier={4} size={300} />
+            <CatalogMotif tier={4} size={340} />
           </div>
           {beat.caption && <span className="caption panel__caption">{beat.caption}</span>}
         </div>
@@ -79,32 +109,36 @@ export function StoryPanel({ beat }: { beat: Beat }) {
   );
 }
 
-/** "What I bring": five stats, shown once. Evals is dimmed until it is lit. */
+function StatRow({ stat, lit }: { stat: Stat; lit: boolean }) {
+  const levelling = lit ? stat.levelling : undefined;
+  const value = levelling ? levelling.value : stat.value;
+  // the numeral counts down with the bar when the row drains (starts full on a deep link)
+  const shown = useTween(value, 1400, stat.value);
+  const label = levelling ? levelling.label : stat.label;
+  const tag = stat.signature ? ui.statTags.signature : levelling ? ui.statTags.levelling : undefined;
+  return (
+    <li className={`stat${stat.signature ? ' stat--sig' : ''}${levelling ? ' is-lit' : ''}`}>
+      <span className="stat__label">
+        {label}
+        {tag && <span className="stat__tag mono">{tag}</span>}
+      </span>
+      <span className="stat__value mono">{Math.round(shown)}</span>
+      <b className="stat__bar">
+        <i style={{ width: `${value}%`, ['--from' as string]: `${stat.value}%` }} />
+      </b>
+    </li>
+  );
+}
+
+/** "What I bring": six stats, shown once, all at full strength; on the second beat the evals row drains. */
 export function StatsPanel({ beat, evalsLit }: { beat: Beat; evalsLit: boolean }) {
   return (
     <section className="panel panel--sys sys stats">
       <h2 className="stats__title">{beat.headline}</h2>
       <ol className="stats__rows">
-        {stats.map((s) => {
-          const dim = s.levelling && !evalsLit;
-          const lit = s.levelling && evalsLit;
-          const tag = s.signature ? ui.statTags.signature : lit ? ui.statTags.levelling : undefined;
-          return (
-            <li
-              key={s.id}
-              className={`stat${s.signature ? ' stat--sig' : ''}${dim ? ' is-dim' : ''}${lit ? ' is-lit' : ''}`}
-            >
-              <span className="stat__label">
-                {s.label}
-                {tag && <span className="stat__tag mono">{tag}</span>}
-              </span>
-              <span className="stat__value mono">{s.value}</span>
-              <b className="stat__bar">
-                <i style={{ width: `${s.value}%` }} />
-              </b>
-            </li>
-          );
-        })}
+        {stats.map((s) => (
+          <StatRow key={s.id} stat={s} lit={evalsLit} />
+        ))}
       </ol>
     </section>
   );
@@ -142,38 +176,32 @@ export function RewindPanel({ beat }: { beat: Beat }) {
   );
 }
 
-/** Side quests: two large openable cards, then the rest. */
+/** Side quests: four big playful tiles, then a quieter row of two openable chips. */
 export function SideQuestsPanel({ onOpen }: { onOpen: (index: number) => void }) {
   return (
     <section className="panel panel--bare side">
-      <ul className="side__featured">
-        {featuredSideQuests.map((q, i) => (
-          <li key={q.id}>
-            <button type="button" className="side__card sys sys--gold" data-no-advance onClick={() => onOpen(i)}>
-              <span className="side__card-icon">
-                <Icon name={q.icon} size={64} />
-              </span>
-              <span className="side__card-label">{q.label}</span>
-              <span className="side__card-open mono">
-                {ui.openCard} · {i + 1}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
       <ul className="side__grid">
-        {sideQuests.map((q) => (
-          <li key={q.id} className="side__tile sys">
-            <span className="side__tile-icon">
-              <Icon name={q.icon} size={44} />
+        {sideQuests.map((q, i) => (
+          <li key={q.id} className={`side__tile side__tile--${i + 1}`} style={{ animationDelay: `${i * 90}ms` }}>
+            <span className="side__tile-block" aria-hidden="true">
+              <Icon name={q.icon} size={110} />
             </span>
-            <span className="side__tile-text">
-              <span className="side__tile-label">{q.label}</span>
-              {q.note && <span className="side__tile-note">{q.note}</span>}
-            </span>
+            <span className="side__tile-label">{q.label}</span>
           </li>
         ))}
       </ul>
+      <div className="side__open">
+        <span className="side__open-label mono">{ui.openCard}</span>
+        {featuredSideQuests.map((q, i) => (
+          <button key={q.id} type="button" className="side__chip sys" data-no-advance onClick={() => onOpen(i)}>
+            <span className="side__chip-key mono">{i + 1}</span>
+            <span className="side__chip-icon">
+              <Icon name={q.icon} size={34} />
+            </span>
+            {q.label}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

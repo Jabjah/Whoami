@@ -13,7 +13,7 @@ import './Hero.css';
  */
 export function Hero() {
   const { screenId, step } = useNav();
-  const { stage, level, levelUpNow } = useWorld();
+  const { stage, level, levelUpNow, loading } = useWorld();
   const cover = screenId === 'title';
   const shownLevel = useTween(level, levelUpNow ? 1200 : 900);
 
@@ -34,7 +34,7 @@ export function Hero() {
 
         {/* column only */}
         <div className="world__plate world__column-only" aria-hidden="true" />
-        <span className="world__lv lv-badge world__column-only">
+        <span className={`world__lv lv-badge world__column-only${loading ? ' is-loading' : ''}`}>
           {ui.levelPrefix} <span className="mono">{Math.round(shownLevel)}</span>
         </span>
         {levelUpNow && !cover && (

@@ -24,6 +24,12 @@ export {
   SchemaMap,
   SlideBuilder,
 };
+export { OneLogin } from './OneLogin';
+export { LaunchPlan } from './LaunchPlan';
+export { VantageResult } from './VantageResult';
+export { IdMismatch } from './IdMismatch';
+export { ConfidenceApi } from './ConfidenceApi';
+export { ClusterResult } from './ClusterResult';
 
 /** Keys for the chapter-beat visuals (named after their `visualText` entries). */
 export type BeatVisualKey = 'manualGrind' | 'filterVanish' | 'schemaMap' | 'platformLoop';

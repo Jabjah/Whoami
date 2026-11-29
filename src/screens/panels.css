@@ -157,22 +157,105 @@
   font-size: 30px;
 }
 
-/* the catalog at its largest (final) */
-.panel__motif {
-  flex: 1;
-  display: flex;
+/* the catalog at its largest (final), beside the headline */
+.panel--motif {
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 60px;
+  gap: 48px;
+  padding: 50px 56px 50px 64px;
+}
+.panel--motif .panel__text {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 22px;
+}
+.panel--motif .headline {
+  font-size: 76px;
+  line-height: 1.02;
+}
+.panel__motif {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
 }
 .panel__motif-art {
-  padding: 18px;
+  padding: 22px;
   line-height: 0;
+  animation: rise-in var(--dur-med) var(--ease-out) 150ms both;
 }
 .panel__caption {
   font-size: 52px;
   transform: rotate(-3deg);
   animation: rise-in var(--dur-med) var(--ease-out) 250ms both;
+}
+
+/* large lines under a headline: a short list, not chips */
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+.lines__line {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 1.1;
+  color: var(--ink);
+  animation: rise-in var(--dur-med) var(--ease-out) both;
+}
+.lines__line::before {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: var(--caption-bg);
+  border: 4px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(45deg);
+}
+
+/* ------------------------------------------------------------------ the closing beat */
+.ending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+}
+.ending__caption {
+  font-size: 104px;
+  padding: 22px 48px 14px;
+  border-width: 6px;
+  box-shadow: 12px 12px 0 var(--ink);
+  transform: rotate(-2deg);
+  animation: rise-in var(--dur-med) var(--ease-out) both;
+}
+.ending__lv {
+  height: 92px;
+  padding: 0 64px;
+  font-size: 54px;
+  gap: 14px;
+  animation-delay: 300ms;
+}
+.ending__loading {
+  font-size: 40px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.ending__start {
+  padding: 16px 30px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sys-cyan);
+  animation: world-blink 1.6s ease-in-out infinite;
 }
 
 /* ------------------------------------------------------------------ the threat (villain picture) */
@@ -229,7 +312,9 @@
 .stats {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 18px;
+  padding-top: 36px;
+  padding-bottom: 40px;
 }
 .stats__title {
   font-family: var(--font-display);
@@ -261,7 +346,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
   color: var(--sys-text);
   white-space: nowrap;
@@ -285,7 +370,7 @@
 .stat__bar {
   grid-area: bar;
   position: relative;
-  height: 20px;
+  height: 18px;
   border-radius: 10px;
   background: var(--sys-track);
   overflow: hidden;
@@ -316,9 +401,6 @@
   background: var(--sys-bar-gold);
   box-shadow: 0 0 14px var(--sys-gold);
 }
-.stat.is-dim {
-  opacity: 0.32;
-}
 .stat.is-lit .stat__tag {
   color: var(--sys-green);
   background: rgba(80, 255, 140, 0.12);
@@ -332,8 +414,14 @@
   background: repeating-linear-gradient(115deg, #3cc7ef 0 12px, #a9f3ff 12px 24px);
   background-size: 52px 20px;
   animation:
-    stat-fill 900ms var(--ease-out) both,
+    stat-drain 1400ms var(--ease-out) both,
     sys-stripe-lg 2.4s linear infinite;
+}
+/* the bar drains from its full value (--from) to the levelling value */
+@keyframes stat-drain {
+  from {
+    width: var(--from);
+  }
 }
 @keyframes sys-stripe-lg {
   from {
@@ -346,8 +434,8 @@
 
 /* ------------------------------------------------------------------ "What I've unlocked" */
 .trophies {
-  padding: 30px 40px 40px;
-  gap: 24px;
+  padding: 28px 40px 36px;
+  gap: 20px;
 }
 .trophies .panel__text {
   gap: 8px;
@@ -369,8 +457,8 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 14px;
-  padding: 22px 24px;
+  gap: 10px;
+  padding: 18px 22px;
   min-height: 0;
   animation: rise-in var(--dur-med) var(--ease-out) both;
 }
@@ -379,7 +467,7 @@
   color: var(--sys-gold);
 }
 .trophy__label {
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.15;
   color: #ffffff;
@@ -402,98 +490,136 @@
   transform: rotate(-2deg);
 }
 
-/* ------------------------------------------------------------------ side quests */
+/* ------------------------------------------------------------------ side quests: fun and light */
 .side {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-.side__featured {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  height: 290px;
-}
-.side__featured > li {
-  display: flex;
-}
-.side__card {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 28px 30px;
-  text-align: left;
-  cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-.side__card:hover {
-  transform: translateY(-4px);
-}
-.side__card-icon {
-  display: flex;
-  color: var(--sys-gold);
-}
-.side__card-label {
-  font-family: var(--font-display);
-  font-size: 44px;
-  font-weight: 800;
-  line-height: 1.05;
-  color: #ffffff;
-}
-.side__card-open {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: var(--sys-gold);
-  padding: 4px 12px;
-  border-radius: 4px;
+  gap: 30px;
+  padding: 6px 14px 4px 4px;
 }
 .side__grid {
   flex: 1 1 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 34px 38px;
 }
+/* an ink comic panel, slightly tilted, with a halftone colour block holding a big icon */
 .side__tile {
+  --tilt: -1.6deg;
+  --field: var(--field-sunset);
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 20px;
+  gap: 30px;
+  padding: 22px 30px 22px 22px;
   min-height: 0;
+  background: var(--page);
+  border: var(--panel-border);
+  box-shadow: 9px 9px 0 var(--ink);
+  transform: rotate(var(--tilt));
+  animation: tile-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
-/* an odd one out at the end of the last row takes the spare slot, so the grid fills the panel */
-.side__tile:last-child:nth-child(4n + 3) {
-  grid-column: span 2;
+.side__tile--2 {
+  --tilt: 1.4deg;
+  --field: var(--field-teal);
 }
-.side__tile-icon {
+.side__tile--3 {
+  --tilt: 1.2deg;
+  --field: var(--field-lilac);
+}
+.side__tile--4 {
+  --tilt: -1.4deg;
+  --field: var(--field-sky);
+}
+@keyframes tile-pop {
+  from {
+    opacity: 0;
+    transform: rotate(var(--tilt)) scale(0.8);
+  }
+}
+.side__tile-block {
+  position: relative;
+  flex: none;
+  width: 170px;
+  align-self: stretch;
   display: flex;
-  flex-shrink: 0;
-  color: var(--sys-cyan);
+  align-items: center;
+  justify-content: center;
+  background: var(--field);
+  border: 4px solid var(--ink);
+  color: var(--ink);
+  overflow: hidden;
 }
-.side__tile-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+.side__tile-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--halftone);
+  pointer-events: none;
+}
+.side__tile-block > svg {
+  position: relative;
+  z-index: 1;
 }
 .side__tile-label {
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: #ffffff;
+  font-family: var(--font-comic);
+  font-size: 54px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  color: var(--ink);
+  text-transform: uppercase;
 }
-.side__tile-note {
-  font-size: 23px;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--sys-cyan-2);
+
+/* the quieter row: two openable chips (click, or keys 1 and 2) */
+.side__open {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.side__open-label {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--caption-bg);
+  border: 3px solid var(--ink);
+  padding: 4px 12px 2px;
+}
+.side__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 26px 10px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.side__chip:hover {
+  transform: translateY(-3px);
+}
+.side__chip-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--sys-gold);
+}
+.side__chip-icon {
+  display: flex;
+  color: var(--sys-gold);
 }
 
 /* ------------------------------------------------------------------ chapter 1: retailer flow */
@@ -551,4 +677,8 @@
     opacity: 0;
     scale: 0.6;
   }
+}
+.side__chip::before,
+.side__chip::after {
+  display: none;
 }

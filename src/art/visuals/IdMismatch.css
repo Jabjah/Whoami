@@ -1,0 +1,237 @@
+/* IdMismatch: base = finished frame; motion only under no-preference. */
+.vis-idm__left,
+.vis-idm__right,
+.vis-idm__same,
+.vis-idm__stick,
+.vis-idm__verdict {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vis-idm__header {
+  fill: var(--vis-coral);
+}
+.vis-idm__ltitle {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 28px;
+  letter-spacing: 1.5px;
+}
+.vis-idm__photo {
+  fill: #f3e2c7;
+}
+.vis-idm__shoe {
+  fill: #8b4fe0;
+}
+.vis-idm__scrib {
+  fill: none;
+  stroke: #4b5675;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.vis-idm__stars {
+  fill: var(--vis-gold);
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.vis-idm__btn {
+  fill: var(--vis-coral);
+}
+.vis-idm__rtitle {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 22px;
+}
+.vis-idm__diamond {
+  fill: var(--vis-gold);
+}
+.vis-idm__diamond--dim {
+  fill: var(--vis-cyan);
+}
+.vis-idm__plate {
+  fill: var(--vis-navy-2);
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-idm__row {
+  fill: rgba(127, 233, 255, 0.35);
+}
+
+.vis-idm__same-line {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+}
+.vis-idm__eq {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.vis-idm__stick-ink {
+  fill: #ffffff;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+}
+.vis-idm__bar-ink {
+  fill: var(--vis-ink);
+}
+.vis-idm__stick-sys {
+  fill: var(--vis-navy);
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+}
+.vis-idm__bar-sys {
+  fill: var(--vis-cyan-2);
+}
+.vis-idm__empty {
+  fill: rgba(255, 93, 122, 0.08);
+  stroke: var(--vis-warn);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+.vis-idm__q {
+  fill: var(--vis-warn);
+  font-family: var(--vis-font-comic);
+  font-size: 40px;
+}
+
+.vis-idm__tag {
+  fill: #ffffff;
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+}
+.vis-idm__tagtxt {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.vis-idm__wire {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-idm__wire--ok {
+  stroke: #2fbf71;
+}
+.vis-idm__wire--bad {
+  stroke: var(--vis-warn);
+}
+.vis-idm__wire--none {
+  stroke: #b8bdc8;
+  stroke-width: 4;
+  stroke-dasharray: 0.03 0.03;
+}
+.vis-idm__link {
+  fill: #ffffff;
+  fill-opacity: 0;
+  stroke-width: 5;
+}
+.vis-idm__verdict--match .vis-idm__link {
+  stroke: #2fbf71;
+}
+.vis-idm__verdict--broken .vis-idm__link {
+  stroke: var(--vis-warn);
+}
+.vis-idm__ok-bg {
+  fill: #2fbf71;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+.vis-idm__tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-idm__crack {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.vis-idm__spark,
+.vis-idm__fray {
+  fill: none;
+  stroke: var(--vis-warn);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-idm__fray {
+  stroke: #9aa0ad;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-idm__left {
+    animation: vis-snap-left 560ms var(--vis-pop) both;
+  }
+  .vis-idm__right {
+    animation: vis-snap-right 560ms var(--vis-pop) 100ms both;
+  }
+  .vis-idm__same {
+    animation: vis-pop 420ms var(--vis-pop) 380ms both;
+  }
+  .vis-idm__stick--l {
+    animation: vis-idm-out-l 420ms var(--vis-out) var(--d, 600ms) both;
+  }
+  .vis-idm__stick--r {
+    animation: vis-idm-out-r 420ms var(--vis-out) var(--d, 680ms) both;
+  }
+  .vis-idm__wire {
+    stroke-dasharray: 1 1;
+    animation: vis-draw-1 320ms ease-out var(--d, 850ms) both;
+  }
+  .vis-idm__wire--none {
+    stroke-dasharray: 0.03 0.03;
+    animation: vis-fade-in 320ms ease-out var(--d, 850ms) both;
+  }
+  .vis-idm__verdict--match {
+    animation: vis-pop 380ms var(--vis-pop) var(--d, 1100ms) both;
+  }
+  .vis-idm__verdict--broken {
+    animation: vis-idm-snap 520ms ease-out var(--d, 1100ms) both;
+  }
+  .vis-idm__verdict--missing {
+    animation: vis-fade-in 300ms ease-out var(--d, 1100ms) both;
+  }
+}
+
+@keyframes vis-idm-out-l {
+  from {
+    opacity: 0;
+    transform: translate(-50px, 0) scale(0.7);
+  }
+}
+@keyframes vis-idm-out-r {
+  from {
+    opacity: 0;
+    transform: translate(50px, 0) scale(0.7);
+  }
+}
+@keyframes vis-idm-snap {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  45% {
+    transform: translate(-4px, 0) rotate(-6deg);
+  }
+  60% {
+    transform: translate(4px, 0) rotate(6deg);
+  }
+  75% {
+    transform: translate(-2px, 0) rotate(-3deg);
+  }
+}

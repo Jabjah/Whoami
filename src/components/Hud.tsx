@@ -3,7 +3,7 @@ import { screens, ui } from '../content';
 import { CatalogMotif } from '../art/CatalogMotif';
 import { useTween } from '../hooks/useTween';
 import { useNav } from '../nav/NavContext';
-import { SCREENS } from '../nav/screens';
+import { SCREENS, lastStep } from '../nav/screens';
 import { useWorld } from '../nav/useWorld';
 import './Hud.css';
 
@@ -18,7 +18,7 @@ export function Hud() {
   const hint =
     screenId === 'side-quests'
       ? `${ui.hints.cards}   ${ui.hints.back}`
-      : screenId === 'character' || screenId === 'final'
+      : screenId === 'character' || screenId === 'final' || (screenId === 'chapter-3' && step === lastStep(index))
         ? `${ui.hints.notes}   ${ui.hints.sideQuests}`
         : ui.hints.notes;
 

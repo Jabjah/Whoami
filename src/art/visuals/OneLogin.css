@@ -1,0 +1,249 @@
+/* OneLogin: one login out front, four systems stitched together behind the wall. */
+.vis-login__module,
+.vis-login__icon,
+.vis-login__btn,
+.vis-login__door {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------------------------------------------------------------- INK, out front */
+.vis-login__wall {
+  fill: #ece5d6;
+}
+/* finished frame: the patch is gone */
+.vis-login__cover {
+  opacity: 0;
+}
+.vis-login__hole-edge {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.vis-login__jacket {
+  fill: #2f6fe0;
+}
+.vis-login__shirt {
+  fill: var(--vis-paper);
+}
+.vis-login__skin {
+  fill: #f2c19a;
+}
+.vis-login__door-avatar {
+  fill: #2f6fe0;
+}
+.vis-login__field {
+  fill: #f1f3f6;
+}
+.vis-login__dots {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.vis-login__btn-bg {
+  fill: var(--vis-caption);
+}
+.vis-login__port {
+  fill: var(--vis-gold);
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.vis-login__cap-txt {
+  font-size: 24px;
+}
+
+/* ---------------------------------------------------------------- SYSTEM, behind the wall */
+.vis-login__inside {
+  fill: #0a1733;
+}
+.vis-login__wire {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.22);
+  stroke-width: 9;
+}
+.vis-login__wire-lit {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 4;
+}
+.vis-login__wire-lit--bus {
+  stroke-dasharray: 1 1;
+}
+.vis-login__tokens {
+  fill: none;
+  stroke: var(--vis-gold-2);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 46;
+}
+.vis-login__label {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-cond);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.3px;
+}
+.vis-login__live {
+  fill: var(--vis-green);
+}
+.vis-login__flash {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 4;
+  opacity: 0;
+}
+.vis-login__icon-gold,
+.vis-login__icon-cyan {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-login__icon-cyan {
+  stroke: var(--vis-cyan);
+}
+.vis-login__card {
+  fill: #12305a;
+  stroke: var(--vis-cyan);
+  stroke-width: 2.2;
+}
+.vis-login__avatar {
+  fill: var(--vis-cyan);
+}
+.vis-login__card-line {
+  fill: none;
+  stroke: var(--vis-cyan-2);
+  stroke-opacity: 0.8;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-login__stamp {
+  fill: var(--vis-gold);
+  stroke: #fff3c4;
+  stroke-width: 2;
+}
+.vis-login__stamp-plus {
+  fill: none;
+  stroke: #0b1530;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vis-login__swatch--a {
+  fill: #ff7a59;
+}
+.vis-login__swatch--b {
+  fill: #8b4fe0;
+}
+.vis-login__brush {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-login__plug {
+  fill: #12305a;
+  stroke: var(--vis-gold);
+  stroke-width: 2.5;
+}
+
+/* ---------------------------------------------------------------- motion */
+@media (prefers-reduced-motion: no-preference) {
+  .vis-login__user {
+    animation: vis-login-walk 700ms var(--vis-out) both;
+  }
+  .vis-login__btn {
+    animation: vis-login-press 360ms ease-in-out var(--d, 700ms) both;
+  }
+  .vis-login__cover {
+    animation: vis-login-tear 600ms var(--vis-in) 800ms both;
+  }
+  .vis-login__wire-lit--bus {
+    animation: vis-login-draw 800ms linear 1100ms both;
+  }
+  .vis-login__wire-lit--branch {
+    animation: vis-fade-in 200ms ease-out 1750ms both;
+  }
+  .vis-login__module {
+    animation: vis-login-wake 600ms var(--vis-pop) var(--d, 1900ms) both;
+  }
+  .vis-login__flash {
+    animation: vis-login-flash 1000ms ease-out var(--d, 1900ms) both;
+  }
+  .vis-login__icon {
+    animation: vis-pop 420ms var(--vis-pop) var(--d, 1980ms) both;
+  }
+  /* identity tokens keep flowing from the login into the machinery */
+  .vis-login__tokens {
+    animation:
+      vis-fade-in 700ms ease-out 2300ms both,
+      vis-login-flow 700ms linear 2300ms infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vis-login__tokens {
+    display: none;
+  }
+}
+
+@keyframes vis-login-walk {
+  from {
+    opacity: 0;
+    transform: translate(-60px, 0);
+  }
+}
+@keyframes vis-login-press {
+  50% {
+    transform: scale(0.9);
+  }
+}
+@keyframes vis-login-tear {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(30px, -24px) rotate(4deg);
+  }
+}
+@keyframes vis-login-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-login-wake {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+@keyframes vis-login-flash {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vis-login-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -46;
+  }
+}
