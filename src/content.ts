@@ -842,11 +842,8 @@ export const ui = {
   /** Tiny label on the side-quest cards that open. */
   openCard: 'Open',
   hints: {
-    notes: 'E · notes',
-    sideQuests: 'S · side quests',
     cards: '1 · 2 · open',
     card: '1 · open',
-    back: 'S · back',
     close: 'Esc · close',
   },
   notesHeading: 'Notes',

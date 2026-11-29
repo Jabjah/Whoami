@@ -3,7 +3,7 @@ import { screens, ui } from '../content';
 import { CatalogMotif } from '../art/CatalogMotif';
 import { useTween } from '../hooks/useTween';
 import { useNav } from '../nav/NavContext';
-import { SCREENS, cardsAt, lastStep } from '../nav/screens';
+import { SCREENS, cardsAt } from '../nav/screens';
 import { useWorld } from '../nav/useWorld';
 import './Hud.css';
 
@@ -17,18 +17,8 @@ export function Hud() {
   const shownLevel = useTween(level, 900);
   const cardCount = cardsAt(screenId, step).length;
   const cardHint = cardCount > 1 ? ui.hints.cards : cardCount === 1 ? ui.hints.card : '';
-  const hint =
-    screenId === 'side-quests'
-      ? `${ui.hints.cards}   ${ui.hints.back}`
-      : [
-          cardHint,
-          ui.hints.notes,
-          screenId === 'character' || screenId === 'final' || (screenId === 'chapter-3' && step === lastStep(index))
-            ? ui.hints.sideQuests
-            : '',
-        ]
-          .filter(Boolean)
-          .join('   ');
+  // The E (notes) and S (side quests) keys still work; they are listed in the H overlay only.
+  const hint = cardHint;
 
   return (
     <header className={`hud sys${screenId === 'title' ? ' is-off' : ''}`} data-no-advance>
