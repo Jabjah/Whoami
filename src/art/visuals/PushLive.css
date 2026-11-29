@@ -1,0 +1,133 @@
+/* PushLive (catalog data pushed through the marketplace APIs; the missing products come back): base = finished frame. */
+.vis-push__src,
+.vis-push__back,
+.vis-push__tick,
+.vis-push__caption {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* --- System labels */
+.vis-push__label {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 22px;
+}
+.vis-push__label--sm {
+  font-size: 20px;
+  fill: var(--vis-gold-2);
+}
+.vis-push__label--gold {
+  fill: var(--vis-gold-2);
+}
+.vis-push__key {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vis-push__rule {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-push__row-key {
+  fill: var(--vis-cyan);
+  fill-opacity: 0.85;
+}
+.vis-push__row-val {
+  fill: rgba(234, 252, 255, 0.55);
+}
+.vis-push__row-val--gold {
+  fill: var(--vis-gold);
+  fill-opacity: 0.85;
+}
+.vis-push__swatch {
+  fill: #8b4fe0;
+  stroke: var(--vis-text);
+  stroke-width: 2;
+}
+.vis-push__row-ok {
+  fill: none;
+  stroke: var(--vis-green);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- the pipe and switch */
+.vis-push__flow {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 6;
+  stroke-dasharray: 10 9;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(255, 207, 74, 0.8));
+}
+.vis-push__track {
+  fill: #2fbf71;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+}
+.vis-push__track-off {
+  fill: #4b5675;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  opacity: 0;
+}
+
+.vis-push__caption-txt {
+  font-size: 30px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-push__src {
+    animation: vis-snap-left 520ms var(--vis-pop) both;
+  }
+  .vis-push__flow {
+    animation: vis-push-flow 1500ms linear 900ms both;
+  }
+  .vis-push__track-off {
+    animation: vis-vanish-hold 760ms linear both;
+  }
+  .vis-push__knob {
+    animation: vis-push-flip 280ms var(--vis-pop) 640ms both;
+  }
+  .vis-push__back {
+    animation: vis-push-back 420ms var(--vis-pop) var(--d, 1050ms) both;
+  }
+  .vis-push__tick {
+    animation: vis-burst 360ms var(--vis-pop) var(--d, 1270ms) both;
+  }
+  .vis-push__caption {
+    animation: vis-pop 420ms var(--vis-pop) 2300ms both;
+  }
+}
+
+@keyframes vis-push-flow {
+  from {
+    stroke-dashoffset: 114;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-push-flip {
+  from {
+    transform: translateX(-30px);
+  }
+}
+@keyframes vis-push-back {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.5);
+  }
+  40% {
+    opacity: 1;
+  }
+}

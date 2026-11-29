@@ -195,16 +195,16 @@
 .lines {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 18px;
+  gap: 10px;
+  margin-top: 12px;
 }
 .lines__line {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 42px;
+  font-size: 30px;
   line-height: 1.1;
   color: var(--ink);
   animation: rise-in var(--dur-med) var(--ease-out) both;
@@ -212,8 +212,8 @@
 .lines__line::before {
   content: '';
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   background: var(--caption-bg);
   border: 4px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
@@ -302,6 +302,40 @@
   right: 30px;
   bottom: 40px;
   line-height: 0;
+}
+/* a picture with its name as a small caption underneath */
+.threat__art--captioned {
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.threat__caption {
+  padding: 6px 14px 5px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sys-warn-2);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-sm);
+}
+
+/* a small footnote chip under the sub line */
+.footnote {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 14px 3px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--caption-bg);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
 }
 
 /* ------------------------------------------------------------------ SYSTEM: "PM skills" */
@@ -749,30 +783,33 @@
   min-height: 0;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding-bottom: 56px;
+  gap: 26px;
+  padding-bottom: 50px;
 }
+/* the hub is the main picture: the 1000×440 flow at 0.68, its empty side margins trimmed */
 .figure-row__flow {
   flex: none;
-  width: 600px;
-  height: 264px;
+  width: 610px;
+  height: 300px;
 }
 .figure-row__flow .flow {
-  zoom: 0.6;
+  zoom: 0.68;
   margin-top: 0;
+  margin-left: -48px;
 }
 .panel--figure-lines .ilines {
   flex: 1 1 0;
   min-width: 0;
   margin-top: 0;
-  gap: 22px;
+  gap: 24px;
 }
 .panel--figure-lines .ilines__line {
-  font-size: 32px;
+  font-size: 30px;
+  gap: 16px;
 }
 .panel--figure-lines .ilines__icon {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
 }
 
 /* a small openable chip in the panel's bottom-right corner; the visual keeps clear of it */

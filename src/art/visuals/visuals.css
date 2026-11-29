@@ -1083,8 +1083,6 @@
 .vis-grind__sheet,
 .vis-grind__caption,
 .vis-grind__again,
-.vis-vanish__card,
-.vis-vanish__hole,
 .vis-vanish__chip-on,
 .vis-vanish__cursor,
 .vis-vanish__ripple,
@@ -1313,19 +1311,7 @@
   fill: var(--vis-caption);
   font-family: var(--vis-font-cond);
   font-weight: 800;
-  font-size: 18px;
-}
-.vis-vanish__tag-ghost {
-  fill: none;
-  stroke: #9aa3b5;
-  stroke-width: 1.5;
-  stroke-dasharray: 4 3;
-}
-.vis-vanish__tag-ghost-txt {
-  fill: #9aa3b5;
-  font-family: var(--vis-font-cond);
-  font-weight: 800;
-  font-size: 18px;
+  font-size: 20px;
 }
 .vis-vanish__swatch-missing {
   fill: #ffffff;
@@ -1344,26 +1330,6 @@
   stroke: #4b5675;
   stroke-width: 5;
   stroke-linecap: round;
-}
-.vis-vanish__card--gone {
-  opacity: 0;
-}
-.vis-vanish__hole-frame {
-  fill: rgba(31, 45, 79, 0.05);
-  stroke: #9aa3b5;
-  stroke-width: 2.5;
-  stroke-dasharray: 8 6;
-}
-.vis-vanish__hole-ring {
-  fill: none;
-  stroke: #c9ccd2;
-  stroke-width: 2.5;
-  stroke-dasharray: 5 4;
-}
-.vis-vanish__hole-q {
-  fill: #b5bccb;
-  font-family: var(--vis-font-comic);
-  font-size: 26px;
 }
 .vis-vanish__caption-txt {
   font-size: 30px;
@@ -1780,15 +1746,6 @@
   }
   .vis-vanish__ripple {
     animation: vis-vanish-ripple 500ms ease-out 520ms both;
-  }
-  .vis-vanish__card--gone {
-    animation: vis-vanish-drop 1000ms ease-in var(--d, 650ms) both;
-  }
-  .vis-vanish__hole {
-    animation: vis-fade-in 400ms ease-out var(--d, 1150ms) both;
-  }
-  .vis-vanish__caption {
-    animation: vis-pop 420ms var(--vis-pop) 1750ms both;
   }
 
   /* --- SchemaMap */

@@ -66,7 +66,8 @@ export type VisualName =
   | 'oneLogin'
   | 'launchPlan'
   | 'vantageResult'
-  | 'clusterIntro';
+  | 'clusterIntro'
+  | 'pushLive';
 
 /** Icons for large icon lines: any Icon name, plus glyphs drawn in the screen itself. */
 export type LineIconName = IconName | 'graph';
@@ -114,8 +115,10 @@ export interface Beat {
   chips?: string[];
   /** Tiny label above the chips. */
   chipsLabel?: string;
-  /** A comic caption under the panel content, e.g. "To be continued…". */
+  /** A small caption under the panel content (on a picture beat, under the picture). */
   caption?: string;
+  /** A small footnote chip under the sub line, e.g. a result. */
+  footnote?: string;
   /** The hero levels up at this beat (avatar stage + level badge, LEVEL UP burst). */
   levelUp?: LevelUp;
   /** Presenter cues, shown only in the E detail panel. 2–4 short lines. */
@@ -270,7 +273,7 @@ export const stats: Stat[] = [
     value: 85,
     sources: [
       { label: 'Cluster', screen: 'chapter-2', beat: 5 },
-      { label: 'Vantage', screen: 'chapter-3', beat: 4 },
+      { label: 'Vantage', screen: 'chapter-3', beat: 3 },
     ],
   },
   {
@@ -286,7 +289,7 @@ export const stats: Stat[] = [
     levelling: { label: 'Evals at Scale', value: 60 },
     sources: [
       { label: 'Cluster', screen: 'chapter-2', beat: 2 },
-      { label: 'Vantage', screen: 'chapter-3', beat: 4 },
+      { label: 'Vantage', screen: 'chapter-3', beat: 3 },
     ],
   },
 ];
@@ -417,7 +420,7 @@ export const screens: Record<ScreenId, Screen> = {
     beats: [
       {
         kicker: 'Chapter 1 · NPD Group',
-        headline: 'Where I learned how retail decides',
+        headline: 'Where I learned retail strategy',
         sub: 'Catalog and point-of-sale data, turned into strategy',
         notes: [
           'Market research: point-of-sale and catalog data.',
@@ -425,13 +428,13 @@ export const screens: Record<ScreenId, Screen> = {
         ],
       },
       {
-        kicker: 'Director',
-        headline: "Leading the team behind retail's biggest names",
+        kicker: 'Worked my way up',
+        headline: "Director, leading the teams behind retail's biggest names",
         figure: 'retailer-flow',
         chips: ['Amazon', 'Best Buy', 'Sephora', 'Nordstrom', 'Canadian Tire'],
         iconLines: [
-          { icon: 'retailer', text: 'How retailers work, through their catalog data' },
-          { icon: 'chart', text: 'Decisions made with data' },
+          { icon: 'retailer', text: 'How retailers leverage catalog data' },
+          { icon: 'chart', text: 'Turning point-of-sale data into strategy' },
           { icon: 'team', text: 'Leading a team' },
         ],
         cards: [
@@ -535,6 +538,17 @@ export const screens: Record<ScreenId, Screen> = {
         ],
       },
       {
+        kicker: 'The product',
+        headline: "Structured data, pushed straight into the retailer's site",
+        sub: "Through Mirakl's APIs. Switch it on, perform better.",
+        visual: 'pushLive',
+        notes: [
+          'For retailers such as Decathlon and Kingfisher.',
+          'The retailer did not have to change how their site worked.',
+          'Once on, marketplace products showed up in filters again.',
+        ],
+      },
+      {
         kicker: 'The result',
         headline: 'Acquisition talks with Mirakl',
         sub: 'Better coverage and precision across a multi-million product catalog',
@@ -612,22 +626,14 @@ export const screens: Record<ScreenId, Screen> = {
         headline: 'A high-stakes launch, run jointly with the partner',
         sub: '50,000+ campaigns and $XXXM migrated, on a tight timeline',
         visual: 'launchPlan',
+        footnote: 'Result: zero to a $XXM+ product',
+        levelUp: { stage: 3, level: 36 },
         notes: [
           "Owned the whole launch jointly with the partner, not only my own team's part, and guided what the partner's product teams prioritised, as the industry expert.",
           'Managed risk carefully while holding the timeline: multiple rounds of migration and testing.',
           'Daily partner calls and two other external integrations.',
           'Three engineering teams plus account and support.',
-        ],
-      },
-      {
-        kicker: 'The result',
-        headline: 'From zero to a $XXM+ product',
-        visual: 'vantageResult',
-        levelUp: { stage: 3, level: 36 },
-        notes: [
-          'Learned enterprise scale and integration with a large partner.',
-          'The company grew from 2X to 1XX people.',
-          'The product team grew from 1 to 8.',
+          'The result: zero to a $XXM+ product. The company grew from 2X to 1XX people; the product team from 1 to 8.',
         ],
       },
       {
@@ -649,46 +655,30 @@ export const screens: Record<ScreenId, Screen> = {
     crumb: "What's next",
     beats: [
       {
-        kicker: 'The open question',
-        headline: 'The Agent at the Gate',
-        sub: 'Shopping is moving to agents',
-        picture: 'agent-at-the-gate',
-        notes: [
-          "Shopping is moving from browsing a retailer's site to agents acting for the shopper.",
-          'The customer relationship moves with it.',
-        ],
-      },
-      {
         kicker: 'My bet',
         headline: 'Within five years, agents do most of the shopping.',
-        notes: ['Not a question of if, but how fast.'],
-      },
-      {
-        kicker: 'So',
-        headline: 'Great product data stops being table stakes.',
-        chips: ['Fresh', 'Accurate', 'Structured', 'Trusted'],
-        notes: ['Fresh, accurate, structured and trusted.', 'Everything in my story so far has been about that data.'],
-      },
-      {
-        kicker: 'One step further',
-        headline: 'Agents will use your catalog to steer buying decisions, at massive scale.',
-        notes: ['The agent reads the catalog, then recommends.', 'Every shopper, every query, at once.'],
+        picture: 'agent-at-the-gate',
+        caption: 'The Agent at the Gate',
+        notes: [
+          "Not a question of if, but how fast: shopping moves from browsing a retailer's site to agents acting for the shopper.",
+          'A fundamental shift in how people shop and how retailers sell, not a feature.',
+          'Great product data stops being table stakes: fresh, accurate, structured and trusted matter even more.',
+        ],
       },
       {
         kicker: 'Which means',
         headline: "The catalog becomes the retailer's voice.",
+        sub: 'Agents will use catalog data to steer buying decisions, at massive scale.',
         lines: [
           'Your catalog is your marketing.',
           'Your catalog is your sales engine.',
           'Your structured data is your product.',
         ],
-        notes: ['When an agent shops, the catalog is what it reads.', 'So the catalog has to carry the brand, the pitch and the product.'],
-      },
-      {
-        kicker: 'The size of it',
-        headline: 'A fundamental shift in e-commerce.',
-        sub: 'Not a feature. A change in how people shop and how retailers sell.',
-        notes: ['This is bigger than a product line.', 'It changes how retail works.'],
+        notes: [
+          'The agent reads the catalog, then recommends: every shopper, every query, at once.',
+          'So the catalog has to carry the brand, the pitch and the product, and be fresh, accurate, structured and trusted.',
+          'This changes how retail works: how people shop and how retailers sell.',
+        ],
       },
       {
         kicker: '',
@@ -765,7 +755,12 @@ export const visualText = {
     verbs: ['propose', 'check', 'rank'],
   },
   manualGrind: { steps: ['Report builder', 'Copy', 'Paste', 'Chart'], caption: 'By hand, every month' },
-  filterVanish: { filter: 'Colour: Purple', tag: 'Marketplace', caption: 'Filter on. Marketplace products vanish.' },
+  filterVanish: {
+    filter: 'Colour: Purple',
+    tag: 'Marketplace',
+    lost: 'Lost sale',
+    caption: 'Invisible products. Lost sales.',
+  },
   schemaMap: {
     from: 'Cluster catalog',
     to: 'Retailer schema',
@@ -780,7 +775,7 @@ export const visualText = {
   },
   idMismatch: { left: 'Retailer listing', right: 'Catalog entry', ids: ['UPC', 'GTIN', 'EAN', 'Model'] },
   confidenceApi: {
-    inputs: ['GTIN', 'Model number', 'Name'],
+    inputs: ['GTIN', 'Model number', 'Product name'],
     cases: [
       ['UPC + model match', '100%'],
       ['Title only', 'Not enough'],
@@ -802,6 +797,12 @@ export const visualText = {
     via: 'API',
     role: 'Head of Sales Engineering',
     output: 'Something people want',
+  },
+  pushLive: {
+    from: 'Cluster catalog',
+    via: 'Mirakl APIs',
+    to: 'Retailer site',
+    caption: 'Products back in the filter',
   },
   clusterResult: { gauges: ['Coverage', 'Precision'], partner: 'Mirakl', caption: 'Acquisition talks' },
   oneLogin: {

@@ -169,8 +169,9 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
           <h2 className="headline headline--threat">{beat.headline}</h2>
           {beat.sub && <p className="sub sub--threat">{beat.sub}</p>}
         </div>
-        <div className="threat__art">
-          <BossSilhouette id={beat.picture} size={430} />
+        <div className={`threat__art${beat.caption ? ' threat__art--captioned' : ''}`}>
+          <BossSilhouette id={beat.picture} size={beat.caption ? 390 : 430} />
+          {beat.caption && <span className="threat__caption mono">{beat.caption}</span>}
         </div>
       </section>
     );
@@ -202,6 +203,7 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
         <Kicker text={beat.kicker} />
         <h2 className="headline">{beat.headline}</h2>
         {beat.sub && <p className="sub">{beat.sub}</p>}
+        {beat.footnote && <span className="footnote">{beat.footnote}</span>}
         {beat.lines && <Lines lines={beat.lines} />}
         {beat.iconLines && !figureLines && <IconLines lines={beat.iconLines} />}
         {beat.chips && !beat.figure && <Chips chips={beat.chips} label={beat.chipsLabel} />}

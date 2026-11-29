@@ -1,0 +1,43 @@
+/* FilterVanish (filter on, marketplace cards drop out, each gap a lost sale): base = finished frame. */
+.vis-vanish__drop,
+.vis-vanish__slot,
+.vis-vanish__stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-vanish__drop {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-vanish__drop {
+    animation: vis-vanish-drop 700ms ease-in var(--d, 700ms) both;
+  }
+  .vis-vanish__slot {
+    animation: vis-fade-in 300ms ease-out var(--d, 1000ms) both;
+  }
+  .vis-vanish__stamp {
+    animation: vis-vanish-stamp 320ms var(--vis-out) var(--d, 1100ms) both;
+  }
+  .vis-vanish__caption {
+    animation: vis-pop 420ms var(--vis-pop) 2200ms both;
+  }
+}
+
+@keyframes vis-vanish-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  75% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

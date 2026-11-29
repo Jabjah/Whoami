@@ -1,5 +1,4 @@
-/* ClusterIntro (raw data through an API, turned into something people want): base = finished frame; motion only under no-preference. */
-.vis-cint__mark,
+/* ClusterIntro (raw data through an API, through the builder, into a demo people want): base = finished frame; motion only under no-preference. */
 .vis-cint__tag,
 .vis-cint__api,
 .vis-cint__row,
@@ -8,9 +7,6 @@
 .vis-cint__badge,
 .vis-cint__screen,
 .vis-cint__card,
-.vis-cint__ring,
-.vis-cint__burst,
-.vis-cint__spark,
 .vis-cint__cap {
   transform-box: fill-box;
   transform-origin: center;
@@ -25,21 +21,6 @@
 }
 
 /* --- LEFT: the raw product */
-.vis-cint__word {
-  fill: var(--vis-ink);
-  font-family: var(--vis-font-comic);
-  font-size: 68px;
-  letter-spacing: 3px;
-}
-.vis-cint__word--shadow {
-  fill: var(--vis-cyan);
-}
-.vis-cint__swash {
-  fill: none;
-  stroke: var(--vis-ink);
-  stroke-width: 5;
-  stroke-linecap: round;
-}
 .vis-cint__tag-key {
   fill: none;
   stroke: var(--vis-gold);
@@ -72,24 +53,12 @@
   stroke-width: 3;
   stroke-linejoin: round;
 }
-.vis-cint__diamond {
-  fill: var(--vis-gold);
-}
 .vis-cint__via {
   fill: var(--vis-text);
   font-family: var(--vis-font-mono);
   font-weight: 700;
   font-size: 32px;
   letter-spacing: 3px;
-}
-.vis-cint__led {
-  fill: rgba(127, 233, 255, 0.18);
-  stroke: var(--vis-cyan);
-  stroke-width: 1.5;
-}
-.vis-cint__led--on {
-  fill: var(--vis-green);
-  stroke: #e3ffe9;
 }
 .vis-cint__rule {
   fill: none;
@@ -129,12 +98,8 @@
 }
 
 /* --- MIDDLE: the builder */
-.vis-cint__arrow-hi {
-  fill: none;
-  stroke: #ffffff;
-  stroke-opacity: 0.7;
-  stroke-width: 5;
-  stroke-linecap: round;
+.vis-cint__arrow-shape {
+  fill: var(--vis-gold);
 }
 .vis-cint__arm-out {
   fill: none;
@@ -220,12 +185,6 @@
 .vis-cint__chart-bg {
   fill: #f4f6fb;
 }
-.vis-cint__grid {
-  fill: none;
-  stroke: #c8cfdc;
-  stroke-width: 1.5;
-  stroke-dasharray: 4 5;
-}
 .vis-cint__bar {
   fill: #3e6496;
   stroke: var(--vis-ink);
@@ -239,17 +198,6 @@
   stroke: var(--vis-ink);
   stroke-width: 3;
   stroke-linecap: round;
-}
-.vis-cint__trend {
-  fill: none;
-  stroke: var(--vis-ink);
-  stroke-width: 2.5;
-  stroke-dasharray: 0.02 0.018;
-  stroke-linecap: round;
-}
-.vis-cint__card-hi {
-  stroke: var(--vis-gold);
-  stroke-width: 5;
 }
 .vis-cint__prod-a {
   fill: var(--vis-coral);
@@ -278,38 +226,16 @@
 .vis-cint__star--off {
   fill: #e4e6ea;
 }
-.vis-cint__ring-shape {
-  fill: none;
-  stroke: var(--vis-gold);
-  stroke-width: 5;
-  filter: drop-shadow(0 0 4px rgba(255, 207, 74, 0.9));
-}
-.vis-cint__burst-shape {
-  fill: var(--vis-gold);
-}
-.vis-cint__up {
-  fill: none;
-  stroke: var(--vis-ink);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.vis-cint__spark-shape {
-  fill: var(--vis-gold);
-}
 .vis-cint__cap-txt {
   fill: var(--vis-ink);
   font-family: var(--vis-font-comic);
-  font-size: 32px;
-  letter-spacing: 1.5px;
+  font-size: 22px;
+  letter-spacing: 1px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .vis-cint__api {
     animation: vis-snap-left 520ms var(--vis-pop) both;
-  }
-  .vis-cint__mark {
-    animation: vis-pop 420ms var(--vis-pop) 120ms both;
   }
   .vis-cint__tag {
     animation: vis-pop 380ms var(--vis-pop) var(--d, 200ms) both;
@@ -338,26 +264,14 @@
   .vis-cint__bar {
     animation: vis-grow-y 380ms var(--vis-out) var(--d, 1450ms) both;
   }
-  .vis-cint__trend {
-    animation: vis-fade-in 400ms ease-out 1950ms both;
-  }
   .vis-cint__card {
     animation: vis-pop 380ms var(--vis-pop) var(--d, 1550ms) both;
   }
   .vis-cint__card--placed {
     animation: vis-cint-place 460ms var(--vis-out) var(--d, 1550ms) both;
   }
-  .vis-cint__ring {
-    animation: vis-pop 360ms var(--vis-pop) 2050ms both;
-  }
-  .vis-cint__burst {
-    animation: vis-burst 520ms var(--vis-pop) 2150ms both;
-  }
-  .vis-cint__spark {
-    animation: vis-burst 420ms var(--vis-pop) var(--d, 2350ms) both;
-  }
   .vis-cint__cap {
-    animation: vis-pop 420ms var(--vis-pop) 2300ms both;
+    animation: vis-fade-in 400ms ease-out 2000ms both;
   }
 }
 

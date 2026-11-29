@@ -4,36 +4,36 @@ import { cssVars, useSvgId, useVisualRun, type VisualProps } from './SlideBuilde
 import './visuals.css';
 import './ClusterIntro.css';
 
-/** LEFT: the raw product (System). */
-const API = { x: 20, y: 222, w: 316, h: 276 } as const;
-const TAG_X = [16, 190] as const;
-const TAG_W = 164;
-const TAG_Y = 96;
+/** LEFT: the raw data and the API (System). */
+const API = { x: 16, y: 150, w: 280, h: 290 } as const;
+const TAG_X = [0, 166] as const;
+const TAG_W = 158;
+const TAG_Y = 36;
 const TAG_H = 62;
 /** Where each feed pours into the API block. */
-const POUR_X = [120, 236] as const;
+const POUR_X = [96, 216] as const;
 /** JSON-like rows inside the block: indent, key width, value width, value tone. */
 const ROWS: ReadonlyArray<readonly [number, number, number, 'gold' | 'text']> = [
-  [0, 54, 120, 'text'],
-  [22, 70, 86, 'gold'],
-  [22, 46, 132, 'text'],
-  [44, 62, 70, 'gold'],
-  [22, 58, 104, 'text'],
+  [0, 50, 96, 'text'],
+  [20, 62, 70, 'gold'],
+  [20, 42, 104, 'text'],
+  [40, 56, 56, 'gold'],
+  [20, 52, 84, 'text'],
   [0, 40, 60, 'gold'],
 ];
-const PORT_Y = [292, 352, 412] as const;
+const PORT_Y = [262, 322, 382] as const;
 
 /** RIGHT: the same data, brought to life (ink). */
-const SCR = { x: 606, y: 30, w: 326, h: 368 } as const;
-const BARS = [30, 44, 38, 60, 76, 104] as const;
-const BAR_X0 = 630;
-const BAR_STEP = 34;
+const SCR = { x: 654, y: 56, w: 280, h: 340 } as const;
+const BARS = [26, 38, 34, 52, 66, 92] as const;
+const BAR_X0 = SCR.x + 34;
+const BAR_STEP = 38;
 const BAR_W = 22;
-const BASE_Y = 204;
-const CARD_X = [622, 722, 822] as const;
-const CARD_Y = 232;
-const CARD_W = 92;
-const CARD_H = 150;
+const BASE_Y = SCR.y + 164;
+const CARD_W = 80;
+const CARD_X = [SCR.x + 10, SCR.x + 100, SCR.x + 190] as const;
+const CARD_Y = SCR.y + 184;
+const CARD_H = 140;
 const CARD_TINT = ['#ffe0c7', '#cfe6ff', '#d8f3e4'] as const;
 
 function Brace({ x, y0, y1, flip }: { x: number; y0: number; y1: number; flip?: boolean }) {
@@ -47,16 +47,11 @@ function Brace({ x, y0, y1, flip }: { x: number; y0: number; y1: number; flip?: 
   );
 }
 
-function Spark({ r }: { r: number }) {
-  const k = r * 0.28;
-  return <path className="vis-cint__spark-shape vis-ink-stroke vis-ink-stroke--thin" d={`M0 ${-r} L${k} ${-k} L${r} 0 L${k} ${k} L0 ${r} L${-k} ${k} L${-r} 0 L${-k} ${-k} Z`} />;
-}
-
 /** A product picture for each demo card: a trainer, a tote, a bottle. */
 function Product({ i }: { i: number }) {
   if (i === 0) {
     return (
-      <g transform="scale(0.5) translate(-70 -46)">
+      <g transform="scale(0.44) translate(-70 -46)">
         <path d={SHOE_UPPER} className="vis-cint__prod-a vis-ink-stroke" />
         <path d={SHOE_SOLE} className="vis-paper vis-ink-stroke" />
         <path d={SHOE_DETAIL} className="vis-ink-line" />
@@ -81,63 +76,38 @@ function Product({ i }: { i: number }) {
   );
 }
 
+
 /** Cluster, the opening: raw marketplace data through an API, turned into something people want. */
 export function ClusterIntro({ active }: VisualProps) {
   const { on, run } = useVisualRun(active);
   const id = useSvgId();
-  const { product, feeds, via, role, output } = visualText.clusterIntro;
+  const { feeds, via, role, output } = visualText.clusterIntro;
   const [roleA = role, roleB = ''] = splitTwoLines(role);
-  const capW = Math.round(output.length * 13.4 + 44);
-  const lastBar = BARS.length - 1;
-  const lastX = BAR_X0 + lastBar * BAR_STEP;
-  const lastTop = BASE_Y - (BARS[lastBar] ?? 0);
+  const capW = Math.round(output.length * 10.2 + 30);
   return (
     <svg
       key={run}
       className={`vis vis-cint${on ? ' is-on' : ''}`}
       viewBox="0 0 950 520"
       role="img"
-      aria-label={`${product}: ${feeds.join(' + ')} → ${via} → ${role} → ${output}`}
+      aria-label={`${feeds.join(' + ')} → ${via} → ${role} → ${output}`}
     >
       <defs>
         <pattern id={`${id}-dots`} width="7" height="7" patternUnits="userSpaceOnUse">
           <circle cx="3.5" cy="3.5" r="1.4" className="vis-dot" />
         </pattern>
-        <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="4" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <linearGradient id={`${id}-arrow`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#7fe9ff" />
-          <stop offset="0.5" stopColor="#ffcf4a" />
-          <stop offset="1" stopColor="#ff7a59" />
-        </linearGradient>
         <clipPath id={`${id}-screen`}>
           <rect x={SCR.x} y={SCR.y} width={SCR.w} height={SCR.h} />
         </clipPath>
       </defs>
 
-      {/* ================= LEFT: powerful, but faceless */}
-      <g className="vis-cint__mark">
-        <text x="34" y="80" className="vis-cint__word vis-cint__word--shadow">
-          {product}
-        </text>
-        <text x="30" y="76" className="vis-cint__word">
-          {product}
-        </text>
-        <path className="vis-cint__swash" d="M34 88 C90 96 170 92 236 82" />
-      </g>
-
-      {/* the two raw feeds, pouring in */}
+      {/* ================= LEFT: the raw feeds, pouring into the API */}
       {feeds.map((feed, i) => {
         const x = TAG_X[i] ?? 0;
         const cx = x + TAG_W / 2;
         const px = POUR_X[i] ?? cx;
         const lines = splitTwoLines(feed);
-        const stream = `M${cx} ${TAG_Y + TAG_H} C${cx} ${TAG_Y + TAG_H + 34} ${px} ${API.y - 34} ${px} ${API.y + 2}`;
+        const stream = `M${cx} ${TAG_Y + TAG_H} C${cx} ${TAG_Y + TAG_H + 24} ${px} ${API.y - 24} ${px} ${API.y + 2}`;
         return (
           <g key={feed}>
             <path d={stream} className="vis-cint__stream" />
@@ -146,7 +116,7 @@ export function ClusterIntro({ active }: VisualProps) {
               <rect x={x} y={TAG_Y} width={TAG_W} height={TAG_H} rx="6" className="vis-sys" />
               <path className="vis-cint__tag-key" d={`M${x + 10} ${TAG_Y + 8} V${TAG_Y + TAG_H - 8}`} />
               {lines.map((ln, k) => (
-                <text key={ln} x={cx + 4} y={TAG_Y + (lines.length > 1 ? 26 + k * 25 : 38)} textAnchor="middle" className="vis-cint__feed">
+                <text key={ln} x={cx + 5} y={TAG_Y + (lines.length > 1 ? 26 + k * 25 : 38)} textAnchor="middle" className="vis-cint__feed">
                   {ln}
                 </text>
               ))}
@@ -155,28 +125,21 @@ export function ClusterIntro({ active }: VisualProps) {
         );
       })}
 
-      {/* the API block */}
       <g className="vis-cint__api">
-        <rect x={API.x} y={API.y} width={API.w} height={API.h} rx="10" className="vis-sys" filter={`url(#${id}-glow)`} />
+        <rect x={API.x} y={API.y} width={API.w} height={API.h} rx="10" className="vis-sys" />
         <path className="vis-corner" d={`M${API.x - 6} ${API.y + 20} V${API.y - 6} H${API.x + 20} M${API.x + API.w + 6} ${API.y + API.h - 20} V${API.y + API.h + 6} H${API.x + API.w - 20}`} />
         {POUR_X.map((px) => (
           <path key={px} className="vis-cint__inlet" d={`M${px - 16} ${API.y + 1} L${px} ${API.y + 14} L${px + 16} ${API.y + 1}`} />
         ))}
-        <path className="vis-cint__diamond" d={`M${API.x + 26} ${API.y + 34} l8 8 l-8 8 l-8 -8 Z`} />
-        <text x={API.x + 44} y={API.y + 54} className="vis-cint__via">
+        <text x={API.x + 26} y={API.y + 56} className="vis-cint__via">
           {via}
         </text>
-        <g className="vis-cint__leds">
-          {[0, 1, 2].map((k) => (
-            <circle key={k} cx={API.x + API.w - 70 + k * 22} cy={API.y + 40} r="6" className={k === 0 ? 'vis-cint__led vis-cint__led--on' : 'vis-cint__led'} />
-          ))}
-        </g>
-        <path className="vis-cint__rule" d={`M${API.x + 18} ${API.y + 72} H${API.x + API.w - 18}`} />
-        <Brace x={API.x + 30} y0={API.y + 90} y1={API.y + API.h - 18} />
-        <Brace x={API.x + API.w - 34} y0={API.y + 90} y1={API.y + API.h - 18} flip />
+        <path className="vis-cint__rule" d={`M${API.x + 18} ${API.y + 76} H${API.x + API.w - 18}`} />
+        <Brace x={API.x + 28} y0={API.y + 94} y1={API.y + API.h - 20} />
+        <Brace x={API.x + API.w - 30} y0={API.y + 94} y1={API.y + API.h - 20} flip />
         {ROWS.map(([ind, kw, vw, tone], k) => {
-          const y = API.y + 104 + k * 26;
-          const x = API.x + 56 + ind;
+          const y = API.y + 110 + k * 26;
+          const x = API.x + 50 + ind;
           return (
             <g key={k} className="vis-cint__row" style={cssVars({ '--d': `${420 + k * 70}ms` })}>
               <rect x={x} y={y} width={kw} height="9" rx="3" className="vis-cint__key" />
@@ -185,7 +148,6 @@ export function ClusterIntro({ active }: VisualProps) {
             </g>
           );
         })}
-        {/* endpoints */}
         {PORT_Y.map((py) => (
           <g key={py}>
             <path className="vis-cint__stub" d={`M${API.x + API.w} ${py} H${API.x + API.w + 14}`} />
@@ -195,11 +157,9 @@ export function ClusterIntro({ active }: VisualProps) {
       </g>
 
       {/* ================= MIDDLE: the builder */}
-      {/* the chunky arrow: raw in, wanted out */}
       <g className="vis-cint__arrow">
-        <path className="vis-ink-shadow" d="M354 452 L560 446 L558 428 L600 466 L560 504 L562 486 L356 490 Z" transform="translate(5 5)" />
-        <path fill={`url(#${id}-arrow)`} className="vis-ink-stroke vis-ink-stroke--heavy" d="M354 452 L560 446 L558 428 L600 466 L560 504 L562 486 L356 490 Z" />
-        <path className="vis-cint__arrow-hi" d="M370 460 L540 455" />
+        <path className="vis-ink-shadow" d="M334 470 H596 V456 L636 479 L596 502 V488 H334 Z" transform="translate(4 4)" />
+        <path className="vis-cint__arrow-shape vis-ink-stroke" d="M334 470 H596 V456 L636 479 L596 502 V488 H334 Z" />
       </g>
 
       <g className="vis-cint__fig">
@@ -207,8 +167,8 @@ export function ClusterIntro({ active }: VisualProps) {
         <path className="vis-cint__arm-out" d="M410 256 C394 268 390 286 394 298" />
         <path className="vis-cint__arm" d="M410 256 C394 268 390 286 394 298" />
         {/* right arm: sets a finished card into the screen */}
-        <path className="vis-cint__arm-out" d="M528 262 C556 294 582 316 606 324" />
-        <path className="vis-cint__arm" d="M528 262 C556 294 582 316 606 324" />
+        <path className="vis-cint__arm-out" d="M528 262 C560 296 596 320 628 326" />
+        <path className="vis-cint__arm" d="M528 262 C560 296 596 320 628 326" />
 
         {/* torso */}
         <path className="vis-cint__shirt vis-ink-stroke vis-ink-stroke--heavy" d="M400 268 C398 234 426 216 470 216 C514 216 542 234 540 268 L548 432 L392 432 Z" />
@@ -233,7 +193,7 @@ export function ClusterIntro({ active }: VisualProps) {
         {/* lanyard + badge */}
         <path className="vis-cint__lanyard" d="M454 220 L462 334 M486 220 L478 334" />
         <g className="vis-cint__badge">
-          <rect x="388" y="332" width="164" height="72" rx="8" className="vis-cint__badge-bg" filter={`url(#${id}-glow)`} />
+          <rect x="388" y="332" width="164" height="72" rx="8" className="vis-cint__badge-bg" />
           <rect x="458" y="326" width="24" height="12" rx="3" className="vis-cint__clip" />
           <text x="470" y={roleB ? 362 : 376} textAnchor="middle" className="vis-cint__role">
             {roleA}
@@ -258,19 +218,17 @@ export function ClusterIntro({ active }: VisualProps) {
 
       {/* ================= RIGHT: the same data, brought to life */}
       <g className="vis-cint__screen">
-        <rect x={SCR.x + 9} y={SCR.y + 9} width={SCR.w} height={SCR.h} className="vis-ink-shadow" />
+        <rect x={SCR.x + 8} y={SCR.y + 8} width={SCR.w} height={SCR.h} className="vis-ink-shadow" />
         <g clipPath={`url(#${id}-screen)`}>
           <rect x={SCR.x} y={SCR.y} width={SCR.w} height={SCR.h} className="vis-paper" />
-          <rect x={SCR.x} y={SCR.y} width={SCR.w} height="34" className="vis-cint__bar-top" />
-          <rect x={SCR.x} y={SCR.y} width={SCR.w} height="34" fill={`url(#${id}-dots)`} opacity="0.25" />
+          <rect x={SCR.x} y={SCR.y} width={SCR.w} height="30" className="vis-cint__bar-top" />
           {[0, 1, 2].map((k) => (
-            <circle key={k} cx={SCR.x + 18 + k * 18} cy={SCR.y + 17} r="5" className="vis-paper vis-ink-stroke vis-ink-stroke--thin" />
+            <circle key={k} cx={SCR.x + 16 + k * 16} cy={SCR.y + 15} r="4.5" className="vis-paper vis-ink-stroke vis-ink-stroke--thin" />
           ))}
-          <rect x={SCR.x + 120} y={SCR.y + 10} width="150" height="14" rx="7" className="vis-paper vis-ink-stroke vis-ink-stroke--thin" />
+          <rect x={SCR.x + 100} y={SCR.y + 8} width="140" height="14" rx="7" className="vis-paper vis-ink-stroke vis-ink-stroke--thin" />
 
           {/* the chart */}
-          <rect x={SCR.x + 12} y={SCR.y + 46} width={SCR.w - 24} height={BASE_Y - SCR.y - 34} rx="4" className="vis-cint__chart-bg" />
-          <path className="vis-cint__grid" d={`M${BAR_X0 - 8} 120 H${BAR_X0 + BARS.length * BAR_STEP} M${BAR_X0 - 8} 160 H${BAR_X0 + BARS.length * BAR_STEP}`} />
+          <rect x={SCR.x + 10} y={SCR.y + 42} width={SCR.w - 20} height={BASE_Y - SCR.y - 32} rx="4" className="vis-cint__chart-bg" />
           {BARS.map((h, k) => (
             <rect
               key={k}
@@ -278,86 +236,46 @@ export function ClusterIntro({ active }: VisualProps) {
               y={BASE_Y - h}
               width={BAR_W}
               height={h}
-              className={`vis-cint__bar${k === lastBar ? ' vis-cint__bar--hi' : ''}`}
+              className={`vis-cint__bar${k === BARS.length - 1 ? ' vis-cint__bar--hi' : ''}`}
               style={cssVars({ '--d': `${1450 + k * 70}ms` })}
             />
           ))}
-          <path className="vis-cint__axis" d={`M${BAR_X0 - 10} ${BASE_Y} H${BAR_X0 + BARS.length * BAR_STEP + 4}`} />
-          <path
-            className="vis-cint__trend"
-            pathLength={1}
-            d={`M${BAR_X0 + BAR_W / 2} ${BASE_Y - (BARS[0] ?? 0) - 16} ${BARS.map((h, k) => `L${BAR_X0 + k * BAR_STEP + BAR_W / 2} ${BASE_Y - h - 16}`).join(' ')}`}
-          />
+          <path className="vis-cint__axis" d={`M${BAR_X0 - 12} ${BASE_Y} H${BAR_X0 + BARS.length * BAR_STEP - 6}`} />
 
           {/* the product cards */}
-          {CARD_X.map((cx0, k) => {
-            const hi = k === 1;
-            return (
-              <g key={cx0} className={`vis-cint__card${k === 0 ? ' vis-cint__card--placed' : ''}`} style={cssVars({ '--d': `${1550 + k * 120}ms` })}>
-                <rect x={cx0} y={CARD_Y} width={CARD_W} height={CARD_H} rx="6" className={`vis-paper vis-ink-stroke${hi ? ' vis-cint__card-hi' : ''}`} />
-                <rect x={cx0 + 6} y={CARD_Y + 6} width={CARD_W - 12} height="64" rx="3" fill={CARD_TINT[k]} />
-                <g transform={`translate(${cx0 + CARD_W / 2} ${CARD_Y + 40})`}>
-                  <Product i={k} />
-                </g>
-                <path className="vis-cint__scrib" d={`M${cx0 + 10} ${CARD_Y + 88} h${k === 1 ? 64 : 56} M${cx0 + 10} ${CARD_Y + 104} h${k === 2 ? 30 : 42}`} />
-                <rect x={cx0 + 10} y={CARD_Y + 116} width="34" height="12" rx="3" className="vis-cint__price" />
-                {[0, 1, 2, 3, 4].map((s) => (
-                  <path
-                    key={s}
-                    className={s < (hi ? 5 : 4) ? 'vis-cint__star' : 'vis-cint__star vis-cint__star--off'}
-                    d={`M${cx0 + 14 + s * 15} ${CARD_Y + 134} l3 6 l6 1 l-4.5 4 l1 6 l-5.5 -3 l-5.5 3 l1 -6 l-4.5 -4 l6 -1 Z`}
-                  />
-                ))}
+          {CARD_X.map((cx0, k) => (
+            <g key={cx0} className={`vis-cint__card${k === 0 ? ' vis-cint__card--placed' : ''}`} style={cssVars({ '--d': `${1550 + k * 120}ms` })}>
+              <rect x={cx0} y={CARD_Y} width={CARD_W} height={CARD_H} rx="6" className="vis-paper vis-ink-stroke" />
+              <rect x={cx0 + 6} y={CARD_Y + 6} width={CARD_W - 12} height="58" rx="3" fill={CARD_TINT[k]} />
+              <g transform={`translate(${cx0 + CARD_W / 2} ${CARD_Y + 36})`}>
+                <Product i={k} />
               </g>
-            );
-          })}
-          <rect x={SCR.x} y={SCR.y} width={SCR.w} height={SCR.h} fill={`url(#${id}-dots)`} opacity="0.06" />
+              <path className="vis-cint__scrib" d={`M${cx0 + 10} ${CARD_Y + 80} h${k === 1 ? 56 : 48} M${cx0 + 10} ${CARD_Y + 95} h${k === 2 ? 28 : 38}`} />
+              <rect x={cx0 + 10} y={CARD_Y + 106} width="30" height="11" rx="3" className="vis-cint__price" />
+              {[0, 1, 2, 3, 4].map((s) => (
+                <path
+                  key={s}
+                  className={s < 4 + (k === 1 ? 1 : 0) ? 'vis-cint__star' : 'vis-cint__star vis-cint__star--off'}
+                  d={`M${cx0 + 13 + s * 13} ${CARD_Y + 122} l2.6 5.2 l5.2 0.9 l-3.9 3.5 l0.9 5.2 l-4.8 -2.6 l-4.8 2.6 l0.9 -5.2 l-3.9 -3.5 l5.2 -0.9 Z`}
+                />
+              ))}
+            </g>
+          ))}
         </g>
         <rect x={SCR.x} y={SCR.y} width={SCR.w} height={SCR.h} className="vis-cint__frame" />
       </g>
 
       {/* the right hand, setting the first card in place */}
-      <path className="vis-cint__skin vis-ink-stroke" d="M600 314 C610 306 626 308 632 318 C636 326 630 338 618 340 C606 342 596 334 596 326 C596 320 597 317 600 314 Z" />
-      <path className="vis-ink-line vis-ink-line--thin" d="M616 316 C620 320 622 326 620 332" />
+      <path className="vis-cint__skin vis-ink-stroke" d="M622 316 C632 308 648 310 654 320 C658 328 652 340 640 342 C628 344 618 336 618 328 C618 322 619 319 622 316 Z" />
+      <path className="vis-ink-line vis-ink-line--thin" d="M638 318 C642 322 644 328 642 334" />
 
-      {/* the highlighted insight */}
-      <g transform={`translate(${lastX + BAR_W / 2} ${lastTop})`}>
-        <g className="vis-cint__ring">
-          <circle r="20" className="vis-cint__ring-shape" />
-        </g>
-      </g>
-      <g transform={`translate(${SCR.x + SCR.w - 34} ${SCR.y + 78})`}>
-        <g className="vis-cint__burst">
-          <path
-            className="vis-cint__burst-shape vis-ink-stroke"
-            d="M0 -34 L9 -15 L29 -22 L19 -5 L36 5 L15 10 L20 31 L3 19 L-9 34 L-10 13 L-31 17 L-17 1 L-32 -12 L-12 -12 L-15 -32 Z"
-          />
-          <path className="vis-cint__up" d="M0 12 V-12 M-9 -3 L0 -13 L9 -3" />
-        </g>
-      </g>
-
-      {/* sparkles: people want this */}
-      {[
-        [588, 52, 0.9],
-        [940, 214, 0.8],
-        [592, 392, 0.7],
-      ].map(([x, y, s], k) => (
-        <g key={k} transform={`translate(${x} ${y}) scale(${s})`}>
-          <g className="vis-cint__spark" style={cssVars({ '--d': `${2350 + k * 110}ms` })}>
-            <Spark r={18} />
-          </g>
-        </g>
-      ))}
-
-      {/* the caption */}
-      <g transform={`translate(${SCR.x + SCR.w / 2 + 4} 452) rotate(-2)`}>
-        <g className="vis-cint__cap">
-          <rect x={-capW / 2 + 5} y="-24" width={capW} height="52" className="vis-ink-shadow" />
-          <rect x={-capW / 2} y="-29" width={capW} height="52" className="vis-caption" />
-          <text y="7" textAnchor="middle" className="vis-cint__cap-txt">
-            {output}
-          </text>
-        </g>
+      {/* the caption: a modest label under the screen */}
+      <g className="vis-cint__cap">
+        <rect x={SCR.x + SCR.w / 2 - capW / 2 + 4} y="420" width={capW} height="36" className="vis-ink-shadow" />
+        <rect x={SCR.x + SCR.w / 2 - capW / 2} y="416" width={capW} height="36" className="vis-caption" />
+        <text x={SCR.x + SCR.w / 2} y="442" textAnchor="middle" className="vis-cint__cap-txt">
+          {output}
+        </text>
       </g>
     </svg>
   );

@@ -1,0 +1,153 @@
+/* The retailer listing page + sales indicator shared by FilterVanish and PushLive. Base = finished frame. */
+.vis-shop__arrow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* --- cards */
+.vis-shop__pill {
+  fill: #9aa3b5;
+}
+.vis-shop__pill--empty {
+  fill: none;
+  stroke: #c3c8d2;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2.5;
+}
+.vis-shop__card-ok {
+  stroke: #1f9d55;
+  stroke-width: 3;
+}
+.vis-shop__tick-bg {
+  fill: #2fbf71;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+.vis-shop__tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- vacated slot */
+.vis-shop__hole {
+  fill: rgba(31, 45, 79, 0.05);
+  stroke: #9aa3b5;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+.vis-shop__ghost {
+  fill: none;
+  stroke: #b5bccb;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  stroke-linejoin: round;
+}
+.vis-shop__stamp {
+  fill: rgba(255, 255, 255, 0.88);
+  stroke: #e0203f;
+  stroke-width: 3.5;
+}
+.vis-shop__stamp-in {
+  fill: none;
+  stroke: #e0203f;
+  stroke-width: 1.5;
+}
+.vis-shop__stamp-txt {
+  fill: #e0203f;
+  font-family: var(--vis-font-comic);
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+.vis-shop__nocart {
+  fill: none;
+  stroke: #e0203f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-shop__nocart-x {
+  fill: none;
+  stroke: #e0203f;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* --- sales indicator (System) */
+.vis-shop__coin {
+  fill: var(--vis-gold);
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+.vis-shop__coin-ring {
+  fill: none;
+  stroke: #b98a14;
+  stroke-width: 2.5;
+}
+.vis-shop__ind-cart {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-shop__rule {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-shop__grid {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.16);
+  stroke-width: 1.5;
+}
+.vis-shop__step {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-shop__step--bad {
+  stroke: var(--vis-warn);
+  filter: drop-shadow(0 0 3px rgba(255, 93, 122, 0.7));
+}
+.vis-shop__step--good {
+  stroke: var(--vis-green);
+  filter: drop-shadow(0 0 3px rgba(157, 255, 180, 0.7));
+}
+.vis-shop__end--bad {
+  fill: var(--vis-warn);
+}
+.vis-shop__end--good {
+  fill: var(--vis-green);
+}
+.vis-shop__arrow-shape--bad {
+  fill: #e0203f;
+}
+.vis-shop__arrow-shape--good {
+  fill: #2fbf71;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-shop__step {
+    stroke-dasharray: 1 1;
+    animation: vis-shop-draw 300ms ease-out var(--d, 0ms) both;
+  }
+  .vis-shop__end {
+    animation: vis-fade-in 200ms ease-out var(--d, 0ms) both;
+  }
+  .vis-shop__arrow {
+    animation: vis-burst 460ms var(--vis-pop) var(--d, 2000ms) both;
+  }
+}
+
+@keyframes vis-shop-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

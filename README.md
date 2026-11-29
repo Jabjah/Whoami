@@ -30,15 +30,15 @@ One clear point per press. The warm cover background is the world; everything el
 | `character` | 2 — "PM skills": six skills on a relative scale (bars, no numbers) with footnote chips, then Evals drains to "Evals at Scale" |
 | `quests` | 1 — "What I've unlocked": four big picture tiles (0 → $XXM+, 100K+ campaigns, catalog enrichment → acquisition talks, agentic products) and two small notes |
 | `rewind` | 1 — "Let's rewind a few levels." Badge rolls 36 → 13 |
-| `chapter-1` | 3 — NPD Group: how retail decides; Director (LV 21, beat 2) with the retailer hub, three "what I learned" lines and the Insight Finder card (key 1); marketplaces |
-| `chapter-2` | 9 — Cluster: data by API, ID mismatch, match-confidence API, structured data, purples, blue vs teal, Mirakl talks (LV 29, beat 7), what I learned, commodity |
-| `chapter-3` | 5 — Vantage: Home Depot, the loop (+ "Under the hood" card, key 1), the joint launch, the result (LV 36, beat 4), building now (Strategist and Activate tiles, keys 1 and 2) |
-| `final` | 8 — "What's next": the Agent at the Gate, my bet, product data, steering decisions, the catalog's voice, the size of it, the problem (catalog tier V), "On to the next level." (LV 37 loading) |
+| `chapter-1` | 3 — NPD Group: where I learned retail strategy; Director (LV 21, beat 2) with the retailer hub as the main picture, three "what I learned" lines and the Insight Finder card (key 1); marketplaces |
+| `chapter-2` | 10 — Cluster: data by API, ID mismatch, match-confidence API, structured data, purples, blue vs teal, the product (pushed into the retailer's site through Mirakl), Mirakl talks (LV 29, beat 8), what I learned, commodity |
+| `chapter-3` | 4 — Vantage: Home Depot, the loop (+ "Under the hood" card, key 1), the joint launch (LV 36, beat 3, with a "Result" footnote chip), building now (Strategist and Activate tiles, keys 1 and 2) |
+| `final` | 4 — "What's next": my bet (with the Agent at the Gate picture), the catalog's voice (sub + three compact lines), the problem (catalog tier V), "On to the next level." (LV 37 loading) |
 | `side-quests` | 1 — four playful tiles, plus two openable chips (Strategist, Activate) |
 
-32 beats in all: 31 on the main path (30 presses from the cover to the closing beat) plus side quests.
+28 beats in all: 27 on the main path (26 presses from the cover to the closing beat) plus side quests.
 
-Level ladder: LV 36 now (cover to "What I've unlocked"), rewind to LV 13, then LV 21 (NPD Director), LV 29 (Cluster result), LV 36 (Vantage result), LV 37 loading at the end.
+Level ladder: LV 36 now (cover to "What I've unlocked"), rewind to LV 13, then LV 21 (NPD Director), LV 29 (Cluster result), LV 36 (Vantage launch), LV 37 loading at the end.
 
 ## Edit a beat
 
@@ -51,7 +51,7 @@ Each screen in `screens` is a list of beats; one beat is one press. A beat has:
 - `sub` — optional, at most about ten words
 - `visual` — optional signature visual, by component name (`slideBuilder` → `SlideBuilder` in `src/art/visuals/index.ts`; a missing one renders nothing)
 - `picture` — optional villain illustration (the picture of a threat)
-- `figure`, `motif` (catalog beside the headline), `lines` (large list lines), `iconLines` (large lines with icons), `chips`, `chipsLabel`, `caption` — optional extras
+- `figure`, `motif` (catalog beside the headline), `lines` (compact list lines), `iconLines` (large lines with icons), `chips`, `chipsLabel`, `caption` (on a `picture` beat, a small label under the picture), `footnote` (a small chip under the sub line) — optional extras
 - `cards` — openable cards (corner chip, keys 1 · 2); `cardTiles` shows them as large tiles
 - `ending: { level }` — the closing beat: headline as a comic caption, the next level loading, press start
 - `levelUp: { stage, level }` — the hero levels up at this beat and stays there

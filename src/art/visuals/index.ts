@@ -31,6 +31,7 @@ export { IdMismatch } from './IdMismatch';
 export { ConfidenceApi } from './ConfidenceApi';
 export { ClusterResult } from './ClusterResult';
 export { ClusterIntro } from './ClusterIntro';
+export { PushLive } from './PushLive';
 
 /** Keys for the chapter-beat visuals (named after their `visualText` entries). */
 export type BeatVisualKey = 'manualGrind' | 'filterVanish' | 'schemaMap' | 'platformLoop';
