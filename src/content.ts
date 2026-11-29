@@ -372,14 +372,7 @@ export const screens: Record<ScreenId, Screen> = {
           'I dig deep to build things that are technically sound and delightful.',
           'A long history with catalog and commerce data, used to advise retailers and make better decisions.',
           'AI product building is the new unlock; enterprise launches with large partners are where I proved it.',
-        ],
-      },
-      {
-        kicker: 'Still levelling',
-        headline: 'PM skills',
-        notes: [
           "I've done eval work and I know it: the match confidence work at Cluster and the Strategist insight checks.",
-          'At scale it is harder, and that is where I am growing.',
         ],
       },
     ],
