@@ -12,6 +12,7 @@ import {
   type LineIconName,
   type ScreenId,
   type Stat,
+  type Theme,
 } from '../content';
 import { AboutArt } from '../art/AboutArt';
 import { BossSilhouette } from '../art/BossSilhouette';
@@ -117,29 +118,114 @@ function CornerCards({ cards, onOpen }: { cards: Card[]; onOpen: (i: number) => 
   );
 }
 
-/** Large clickable icon tiles, side by side (click or keys 1, 2). */
-function CardTiles({ cards, onOpen }: { cards: Card[]; onOpen: (i: number) => void }) {
+interface TileBox {
+  /** Centre and size, in % of the road area. */
+  cx: number;
+  cy: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * Where each theme tile sits: up to three in one row, left to right; more wind back
+ * right to left on a second row (3 + 2 for five), so the road reads as one journey.
+ */
+function roadLayout(n: number): TileBox[] {
+  if (n <= 3) {
+    const w = n === 1 ? 40 : 29;
+    const xs = n === 1 ? [50] : n === 2 ? [27, 73] : [15.5, 50, 84.5];
+    return xs.map((cx) => ({ cx, cy: 52, w, h: 92 }));
+  }
+  const top = Math.ceil(n / 2);
+  const step = 100 / top;
+  const row1 = Array.from({ length: top }, (_, i) => step * (i + 0.5));
+  const row2Count = n - top;
+  const row2 =
+    row2Count === top - 1
+      ? row1.slice(0, -1).map((x, i) => (x + row1[i + 1]!) / 2)
+      : row1.slice(0, row2Count);
+  const w = Math.min(30, step - 4);
+  const h = 43;
+  return [
+    ...row1.map((cx) => ({ cx, cy: 3 + h / 2, w, h })),
+    ...row2.reverse().map((cx) => ({ cx, cy: 55 + h / 2, w, h })),
+  ];
+}
+
+/** The road through the tile centres: straight along a row, a wide bend down to the next row. */
+function roadPath(boxes: TileBox[]): string {
+  return boxes
+    .map((b, i) => {
+      if (i === 0) return `M${b.cx} ${b.cy}`;
+      const p = boxes[i - 1]!;
+      if (p.cy === b.cy) return `L${b.cx} ${b.cy}`;
+      const bend = p.cx > 50 ? 99 : 1;
+      return `C${bend} ${p.cy} ${bend} ${b.cy} ${b.cx} ${b.cy}`;
+    })
+    .join(' ');
+}
+
+const ROAD_FIELDS = ['teal', 'lilac', 'sunset', 'sky', 'mint'] as const;
+
+/** A roadmap beat: kicker, headline, sub, then the themes as numbered tiles joined by a road. */
+function RoadmapPanel({ beat, themes, onOpen }: { beat: Beat; themes: Theme[]; onOpen: (i: number) => void }) {
+  const boxes = roadLayout(themes.length);
+  const compact = themes.length > 3;
   return (
-    <div className="ctiles">
-      {cards.map((c, i) => (
-        <button
-          key={c.id}
-          type="button"
-          className={`ctiles__tile ctiles__tile--${i + 1}`}
-          data-no-advance
-          onClick={() => onOpen(i)}
-          style={{ animationDelay: `${i * 110}ms` }}
-        >
-          <span className="ctiles__block" aria-hidden="true">
-            <Icon name={c.icon} size={150} />
-          </span>
-          <span className="ctiles__foot">
-            <span className="ctiles__label">{c.label}</span>
-            <span className="side__chip-key mono ctiles__key">{i + 1}</span>
-          </span>
-        </button>
-      ))}
-    </div>
+    <section className={`panel panel--ink panel--tiles${beat.levelUp ? ' panel--levelup' : ''}`}>
+      <div className="panel__text">
+        <Kicker text={beat.kicker} />
+        <h2 className="headline">{beat.headline}</h2>
+        {beat.sub && <p className="sub">{beat.sub}</p>}
+      </div>
+      <div className={`road${compact ? ' road--compact' : ''}`}>
+        <svg className="road__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {(['edge', 'bed', 'dash'] as const).map((layer) => (
+            <path key={layer} className={`road__${layer}`} d={roadPath(boxes)} vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+        {themes.map((t, i) => {
+          const box = boxes[i]!;
+          const opens = Boolean(t.steps && t.steps.length > 0);
+          const style = {
+            left: `${box.cx - box.w / 2}%`,
+            top: `${box.cy - box.h / 2}%`,
+            width: `${box.w}%`,
+            height: `${box.h}%`,
+            animationDelay: `${120 + i * 110}ms`,
+            ['--field' as string]: `var(--field-${ROAD_FIELDS[i % ROAD_FIELDS.length]})`,
+            ['--tilt' as string]: `${i % 2 === 0 ? -1.2 : 1.2}deg`,
+          };
+          const inner = (
+            <>
+              <span className="road__node mono">{i + 1}</span>
+              <span className="ctiles__block road__block" aria-hidden="true">
+                <Icon name={t.icon} size={compact ? 54 : 110} />
+              </span>
+              <span className="road__title">{t.title}</span>
+              <span className="road__line">{t.line}</span>
+              {opens && <span className="road__open mono">{ui.openTheme}</span>}
+            </>
+          );
+          return opens ? (
+            <button
+              key={t.id}
+              type="button"
+              className="ctiles__tile road__tile"
+              data-no-advance
+              onClick={() => onOpen(i)}
+              style={style}
+            >
+              {inner}
+            </button>
+          ) : (
+            <div key={t.id} className="ctiles__tile road__tile is-static" data-no-advance style={style}>
+              {inner}
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -177,17 +263,7 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
     );
   }
 
-  if (beat.cardTiles && beat.cards) {
-    return (
-      <section className="panel panel--ink panel--tiles">
-        <div className="panel__text">
-          <Kicker text={beat.kicker} />
-          <h2 className="headline">{beat.headline}</h2>
-        </div>
-        <CardTiles cards={beat.cards} onOpen={onOpen} />
-      </section>
-    );
-  }
+  if (beat.themes) return <RoadmapPanel beat={beat} themes={beat.themes} onOpen={onOpen} />;
 
   const hasVisual = Boolean(beat.visual && visualComponent(beat.visual));
   const hasPicture = hasVisual || Boolean(beat.figure);

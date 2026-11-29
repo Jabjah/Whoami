@@ -1,4 +1,4 @@
-import { SCREENS, beatAt, cardsAt, isScreenId, lastStep, screenAt, screenIndex, type ScreenId } from './screens';
+import { SCREENS, beatAt, detailsAt, isScreenId, lastStep, screenAt, screenIndex, type ScreenId } from './screens';
 
 export interface NavPosition {
   index: number;
@@ -8,8 +8,10 @@ export interface NavPosition {
 export interface NavState extends NavPosition {
   /** The E panel (presenter notes for the current beat) is open. */
   notesOpen: boolean;
-  /** The openable card (see cardsAt) whose overlay is open (0-based), or null. */
+  /** The openable detail (see detailsAt) whose overlay is open (0-based), or null. */
   openCard: number | null;
+  /** The step shown inside the open detail (0-based). */
+  detailStep: number;
   hintsVisible: boolean;
   /** Where S returns to when side quests were opened with S. */
   sideReturn: NavPosition | null;
@@ -41,8 +43,10 @@ function clampStep(index: number, step: number): number {
   return Math.min(Math.max(0, Math.trunc(step)), lastStep(index));
 }
 
-function isOpen(state: NavState): boolean {
-  return state.notesOpen || state.openCard !== null;
+/** Steps in the open detail (0 when none is open). */
+function openSteps(state: NavState): number {
+  if (state.openCard === null) return 0;
+  return detailsAt(screenAt(state.index).id, state.step)[state.openCard]?.steps.length ?? 0;
 }
 
 /**
@@ -56,13 +60,27 @@ function move(state: NavState, index: number, step: number): NavState {
     step: clampStep(index, step),
     notesOpen: false,
     openCard: null,
+    detailStep: 0,
     sideReturn: index === SIDE ? state.sideReturn : null,
     skillReturn: index === TITLE ? null : state.skillReturn,
   };
 }
 
+/** Closes the top layer: the notes first (over an open detail), then the detail. */
 function close(state: NavState): NavState {
-  return isOpen(state) ? { ...state, notesOpen: false, openCard: null } : state;
+  if (state.notesOpen) return { ...state, notesOpen: false };
+  if (state.openCard !== null) return { ...state, openCard: null, detailStep: 0 };
+  return state;
+}
+
+/** Presenter notes for a position: the open detail step's notes, else the beat's. */
+export function notesAt(state: NavState): readonly string[] {
+  const id = screenAt(state.index).id;
+  if (state.openCard !== null) {
+    const step = detailsAt(id, state.step)[state.openCard]?.steps[state.detailStep];
+    if (step?.notes && step.notes.length > 0) return step.notes;
+  }
+  return beatAt(id, state.step)?.notes ?? [];
 }
 
 export function parseHash(hash: string): NavPosition | null {
@@ -81,14 +99,19 @@ export function toHash({ index, step }: NavPosition): string {
 
 export function initialState(hash: string): NavState {
   const pos = parseHash(hash) ?? { index: 0, step: 0 };
-  return { ...pos, notesOpen: false, openCard: null, hintsVisible: false, sideReturn: null, skillReturn: null };
+  return { ...pos, notesOpen: false, openCard: null, detailStep: 0, hintsVisible: false, sideReturn: null, skillReturn: null };
 }
 
 export function navReducer(state: NavState, action: NavAction): NavState {
   switch (action.type) {
     case 'next': {
-      // First press closes an open panel; the next press advances.
-      if (isOpen(state)) return close(state);
+      // Notes: first press closes them. An open detail steps forward, and its last step closes it
+      // (back to the beat, never advancing the deck).
+      if (state.notesOpen) return close(state);
+      if (state.openCard !== null) {
+        if (state.detailStep < openSteps(state) - 1) return { ...state, detailStep: state.detailStep + 1 };
+        return close(state);
+      }
       if (state.step < lastStep(state.index)) return { ...state, step: state.step + 1 };
       if (state.index === SIDE && state.sideReturn) {
         return move(state, state.sideReturn.index, state.sideReturn.step);
@@ -97,7 +120,11 @@ export function navReducer(state: NavState, action: NavAction): NavState {
       return state;
     }
     case 'prev': {
-      if (isOpen(state)) return close(state);
+      if (state.notesOpen) return close(state);
+      if (state.openCard !== null) {
+        if (state.detailStep > 0) return { ...state, detailStep: state.detailStep - 1 };
+        return close(state);
+      }
       if (state.step > 0) return { ...state, step: state.step - 1 };
       if (state.index === SIDE && state.sideReturn) {
         return move(state, state.sideReturn.index, state.sideReturn.step);
@@ -108,16 +135,16 @@ export function navReducer(state: NavState, action: NavAction): NavState {
     case 'goTo':
       return move(state, screenIndex(action.id), action.step ?? 0);
     case 'toggleNotes': {
-      if (isOpen(state)) return close(state);
-      const beat = beatAt(screenAt(state.index).id, state.step);
-      if (!beat || beat.notes.length === 0) return state;
+      // Notes sit over an open detail: E toggles them and leaves the detail where it was.
+      if (state.notesOpen) return close(state);
+      if (notesAt(state).length === 0) return state;
       return { ...state, notesOpen: true };
     }
     case 'openCard': {
-      const cards = cardsAt(screenAt(state.index).id, state.step);
-      if (action.index < 0 || action.index >= cards.length) return state;
-      if (state.openCard === action.index) return close(state);
-      return { ...state, notesOpen: false, openCard: action.index };
+      const detail = detailsAt(screenAt(state.index).id, state.step)[action.index];
+      if (!detail || detail.steps.length === 0) return state;
+      if (state.openCard === action.index && !state.notesOpen) return close(state);
+      return { ...state, notesOpen: false, openCard: action.index, detailStep: 0 };
     }
     case 'close':
       return close(state);

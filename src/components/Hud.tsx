@@ -3,7 +3,7 @@ import { screens, ui } from '../content';
 import { CatalogMotif } from '../art/CatalogMotif';
 import { useTween } from '../hooks/useTween';
 import { useNav } from '../nav/NavContext';
-import { SCREENS, cardsAt } from '../nav/screens';
+import { SCREENS, openKeysAt } from '../nav/screens';
 import { useWorld } from '../nav/useWorld';
 import './Hud.css';
 
@@ -12,11 +12,10 @@ const noFocus = (e: MouseEvent) => e.preventDefault();
 
 /** The System strip: level, screen name, progress pips, catalog motif, hint, prev/next. */
 export function Hud() {
-  const { screenId, index, step, next, prev, canReturnToSkills, returnToSkills } = useNav();
+  const { screenId, index, step, next, prev, goTo, canReturnToSkills, returnToSkills } = useNav();
   const { level, motifTier } = useWorld();
   const shownLevel = useTween(level, 900);
-  const cardCount = cardsAt(screenId, step).length;
-  const cardHint = cardCount > 1 ? ui.hints.cards : cardCount === 1 ? ui.hints.card : '';
+  const cardHint = ui.hints.open(openKeysAt(screenId, step));
   // The E (notes) and S (side quests) keys still work; they are listed in the H overlay only.
   const hint = cardHint;
 
@@ -27,11 +26,25 @@ export function Hud() {
       </span>
       <span className="hud__screen">{screens[screenId].name}</span>
       <ol className="hud__pips" aria-label={ui.progressLabel}>
-        {SCREENS.map((s, i) => (
-          <li key={s.id}>
-            <i className={`hud__pip${i < index ? ' is-done' : ''}${i === index ? ' is-on' : ''}`} />
-          </li>
-        ))}
+        {SCREENS.map((s, i) => {
+          const label = ui.jumpTo(screens[s.id].crumb || screens[s.id].name);
+          return (
+            <li key={s.id}>
+              {/* goTo moves to the screen's first beat and closes any open detail or notes; it never sets the B return. */}
+              <button
+                type="button"
+                className="hud__pip-btn"
+                onMouseDown={noFocus}
+                onClick={() => goTo(s.id, 0)}
+                aria-label={label}
+                aria-current={i === index ? 'step' : undefined}
+                title={label}
+              >
+                <i className={`hud__pip${i < index ? ' is-done' : ''}${i === index ? ' is-on' : ''}`} />
+              </button>
+            </li>
+          );
+        })}
       </ol>
       <div className="hud__cat">
         <span className="hud__cat-art">

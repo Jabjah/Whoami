@@ -55,14 +55,12 @@ export type VisualName =
   | 'matchConfidence'
   | 'filterVanish'
   | 'purpleCollapse'
-  | 'schemaMap'
   | 'platformLoop'
   | 'migrationFlow'
   | 'insightPipeline'
   | 'creativeFanOut'
   | 'idMismatch'
   | 'confidenceApi'
-  | 'clusterResult'
   | 'oneLogin'
   | 'launchPlan'
   | 'vantageResult'
@@ -104,12 +102,15 @@ export interface Beat {
   /** Large lines, each with an icon. Beside a figure, or under the headline. */
   iconLines?: IconLine[];
   /**
-   * Openable cards (keys 1, 2; click; Esc closes), shown in the shared overlay.
-   * By default a small chip in the panel's bottom-right corner; with `cardTiles` large tiles.
+   * Openable cards (keys 1, 2; click; Esc closes), shown in the shared overlay
+   * as a small chip in the panel's bottom-right corner.
    */
   cards?: Card[];
-  /** Show `cards` as large clickable icon tiles instead of a corner chip. */
-  cardTiles?: true;
+  /**
+   * A roadmap beat: the chapter's core themes as numbered tiles on a journey path.
+   * A theme with `steps` opens a detail (click or its number key) that steps through them.
+   */
+  themes?: Theme[];
   /** The closing beat: `headline` as a big comic caption, the hero's next level loading, press start. */
   ending?: { level: number };
   chips?: string[];
@@ -212,6 +213,33 @@ export interface FeaturedSideQuest {
 
 export type Card = FeaturedSideQuest;
 
+/** One step of an open detail: a headline, an optional sub, the visual shown large, optional lines. */
+export interface DetailStep {
+  headline: string;
+  sub?: string;
+  visual?: VisualName;
+  /** Short lines under the visual (at most two). */
+  lines?: string[];
+  /** Presenter cues for this step (E while the detail is open); falls back to the beat's notes. */
+  notes?: string[];
+}
+
+/** One theme on a roadmap beat: a numbered tile with an icon, a title and one short line. */
+export interface Theme {
+  id: string;
+  icon: IconName;
+  title: string;
+  /** One short line of detail on the tile. */
+  line: string;
+  /** Extra detail, opened only on request (click or number key). No steps: the tile does not open. */
+  steps?: DetailStep[];
+}
+
+/** A card as a one-step detail, with its own presenter notes. */
+function cardStep(card: Card, notes?: string[]): DetailStep {
+  return { headline: card.heading ?? card.label, visual: card.visual, lines: card.details, notes };
+}
+
 export interface SideQuest {
   id: string;
   icon: IconName;
@@ -232,7 +260,7 @@ export const profile = {
 
 /** The hero as he is now (cover, "PM skills", "What I've unlocked", "What's next"). */
 export const heroNow: LevelUp = { stage: 3, level: 36 };
-/** The hero at "Rewind" and the start of Chapter 1. */
+/** The hero at "Rewind" (Chapter 1 levels up to LV 21 on its first beat). */
 export const heroStart: LevelUp = { stage: 0, level: 13 };
 
 // ---------------------------------------------------------------- stats ("PM skills" only)
@@ -244,8 +272,8 @@ export const stats: Stat[] = [
     value: 95,
     signature: true,
     sources: [
-      { label: 'NPD', screen: 'chapter-1', beat: 1 },
-      { label: 'Cluster', screen: 'chapter-2', beat: 2 },
+      { label: 'NPD', screen: 'chapter-1', beat: 0 },
+      { label: 'Cluster', screen: 'chapter-2', beat: 0 },
     ],
   },
   {
@@ -264,7 +292,7 @@ export const stats: Stat[] = [
     value: 90,
     sources: [
       { label: 'NPD', screen: 'chapter-1', beat: 0 },
-      { label: 'Cluster', screen: 'chapter-2', beat: 4 },
+      { label: 'Cluster', screen: 'chapter-2', beat: 0 },
     ],
   },
   {
@@ -272,15 +300,15 @@ export const stats: Stat[] = [
     label: 'AI Product Building',
     value: 85,
     sources: [
-      { label: 'Cluster', screen: 'chapter-2', beat: 5 },
-      { label: 'Vantage', screen: 'chapter-3', beat: 3 },
+      { label: 'Cluster', screen: 'chapter-2', beat: 0 },
+      { label: 'Vantage', screen: 'chapter-3', beat: 0 },
     ],
   },
   {
     id: 'enterprise',
     label: 'Enterprise Launches and Partners',
     value: 85,
-    sources: [{ label: 'Vantage', screen: 'chapter-3', beat: 2 }],
+    sources: [{ label: 'Vantage', screen: 'chapter-3', beat: 0 }],
   },
   {
     id: 'evals',
@@ -288,8 +316,8 @@ export const stats: Stat[] = [
     value: 80,
     levelling: { label: 'Evals at Scale', value: 60 },
     sources: [
-      { label: 'Cluster', screen: 'chapter-2', beat: 2 },
-      { label: 'Vantage', screen: 'chapter-3', beat: 3 },
+      { label: 'Cluster', screen: 'chapter-2', beat: 0 },
+      { label: 'Vantage', screen: 'chapter-3', beat: 0 },
     ],
   },
 ];
@@ -311,7 +339,7 @@ export const achievementNotes: AchievementNote[] = [
 
 // ---------------------------------------------------------------- openable cards
 
-/** The two quieter, openable chips on side quests and on Chapter 3 "Building now" (click, or keys 1 and 2). */
+/** The two quieter, openable chips on side quests (click, or keys 1 and 2); also the steps of Chapter 3's last theme. */
 export const featuredSideQuests: FeaturedSideQuest[] = [
   {
     id: 'strategist',
@@ -412,16 +440,7 @@ export const screens: Record<ScreenId, Screen> = {
     crumb: 'Chapter 1 · NPD Group',
     beats: [
       {
-        kicker: 'Chapter 1 · NPD Group',
-        headline: 'Where I learned retail strategy',
-        sub: 'Catalog and point-of-sale data, turned into strategy',
-        notes: [
-          'Market research: point-of-sale and catalog data.',
-          'The foundation for everything after it, so I will keep it quick.',
-        ],
-      },
-      {
-        kicker: 'Worked my way up',
+        kicker: 'Where I learned retail strategy',
         headline: "Director, leading the teams behind retail's biggest names",
         figure: 'retailer-flow',
         chips: ['Amazon', 'Best Buy', 'Sephora', 'Nordstrom', 'Canadian Tire'],
@@ -442,8 +461,9 @@ export const screens: Record<ScreenId, Screen> = {
         ],
         levelUp: { stage: 1, level: 21 },
         notes: [
+          'Market research: point-of-sale and catalog data, turned into strategy. The foundation for everything after it, so I will keep it quick.',
           'Embedded on site with Best Buy Canada, learning how merchants decide: assortments, price segments, key dates, weekly and daily rhythms.',
-          'Then led the analyst team supporting the biggest names in retail.',
+          'Then worked my way up to lead the analyst team supporting the biggest names in retail.',
           'Built the Insight Finder for myself and the team (press 1). That is where I fell in love with building products.',
         ],
       },
@@ -466,112 +486,101 @@ export const screens: Record<ScreenId, Screen> = {
     crumb: 'Chapter 2 · Cluster',
     beats: [
       {
-        kicker: 'Chapter 2 · Cluster · Head of Sales Engineering',
-        headline: 'Marketplace sales and catalog data, sold by API',
-        sub: 'My job: turn it into something people want',
-        visual: 'clusterIntro',
-        notes: [
-          'Cluster sold marketplace sales data and catalog data as external APIs.',
-          'With no interface, the data had to be brought to life for each customer.',
-        ],
-      },
-      {
-        kicker: 'Problem one · Identity resolution',
-        headline: 'Same product, different IDs',
-        sub: "UPC, GTIN and EAN don't guarantee a match",
-        chips: ['Hardest case: Facebook Marketplace'],
-        visual: 'idMismatch',
-        notes: [
-          'Marketplaces liked the sales data but could not match it to their own catalog.',
-          'The same product shows up under different identifiers.',
-          'The Meta work on identity resolution for Facebook Marketplace was the hardest version, and is probably still unsolved.',
-        ],
-      },
-      {
-        kicker: 'The fix',
-        headline: 'A match-confidence API',
-        sub: 'Scores every match on how unique its signals are',
-        visual: 'confidenceApi',
-        notes: [
-          'Maps GTIN, model number and name against what the retailer provides.',
-          'A matching UPC plus model number is a certain match; a matching title alone is not (variants).',
-          'Many GTINs are not genuine, so we built a check for real ones.',
-        ],
-      },
-      {
-        kicker: 'Problem two',
-        headline: 'Retail sites run on structured catalog data',
-        sub: 'Without it, marketplace products vanish from filters',
-        visual: 'filterVanish',
-        notes: [
-          'Marketplace listings had weak or wrong structured attributes.',
-          'So site filters dropped them.',
-        ],
-      },
-      {
-        kicker: 'The fix',
-        headline: 'Standardise the mess',
-        sub: 'Eighteen purples become one',
-        visual: 'purpleCollapse',
-        notes: [
-          'Real varieties, other languages, shades, product names and misspellings.',
-          'Every one mapped from colour to colour family.',
-          'Image recognition plus AI turned free text into structured attributes. Found OpenAI before ChatGPT.',
-        ],
-      },
-      {
-        kicker: 'The insight',
-        headline: 'We say blue. They say teal.',
-        sub: "So AI mapped our catalog into each retailer's schema, and pushed it in",
-        visual: 'schemaMap',
-        notes: [
-          'Synonyms like purple and indigo are the easy case.',
-          'The harder, more interesting problem is different boundaries: our blue is their teal. That means rebuilding the mapping per retailer.',
-          "Pushed attributes in through Mirakl's APIs, for retailers such as Decathlon and Kingfisher.",
-        ],
-      },
-      {
-        kicker: 'The product',
-        headline: "Structured data, pushed straight into the retailer's site",
-        sub: "Through Mirakl's APIs. Switch it on, perform better.",
-        visual: 'pushLive',
-        notes: [
-          'For retailers such as Decathlon and Kingfisher.',
-          'The retailer did not have to change how their site worked.',
-          'Once on, marketplace products showed up in filters again.',
-        ],
-      },
-      {
-        kicker: 'The result',
-        headline: 'Acquisition talks with Mirakl',
-        sub: 'Better coverage and precision across a multi-million product catalog',
-        visual: 'clusterResult',
+        kicker: 'Chapter 2 · Cluster',
+        headline: 'My journey at Cluster',
+        sub: 'Head of Sales Engineering',
         levelUp: { stage: 2, level: 29 },
-        notes: ['On the strength of that product.', 'Several rounds of talks.', 'It did not close.'],
-      },
-      {
-        kicker: 'What I learned',
-        headline: 'What I took from Cluster',
-        iconLines: [
-          { icon: 'analysts', text: 'Identity resolution' },
-          { icon: 'graph', text: 'Building product graphs' },
-          { icon: 'engineers', text: 'Selling external APIs' },
-          { icon: 'doc', text: 'Catalog data at scale, for the biggest companies' },
+        themes: [
+          {
+            id: 'api-first',
+            icon: 'engineers',
+            title: 'API-first product',
+            line: 'Marketplace sales and catalog data, sold through partner-facing APIs.',
+            steps: [
+              {
+                headline: 'Marketplace sales and catalog data, sold by API',
+                sub: 'My job: turn it into something people want',
+                visual: 'clusterIntro',
+                notes: [
+                  'Cluster sold marketplace sales data and catalog data as external APIs.',
+                  'With no interface, the data had to be brought to life for each customer.',
+                ],
+              },
+            ],
+          },
+          {
+            id: 'identity',
+            icon: 'analysts',
+            title: 'Identity resolution',
+            line: 'Same product, different IDs. Matched with a match-confidence API.',
+            steps: [
+              {
+                headline: 'Same product, different IDs',
+                sub: "UPC, GTIN and EAN don't guarantee a match",
+                visual: 'idMismatch',
+                lines: ['Hardest case: Facebook Marketplace'],
+                notes: [
+                  'Marketplaces liked the sales data but could not match it to their own catalog.',
+                  'The same product shows up under different identifiers.',
+                  'The Meta work on identity resolution for Facebook Marketplace was the hardest version, and is probably still unsolved.',
+                ],
+              },
+              {
+                headline: 'A match-confidence API',
+                sub: 'Scores every match on how unique its signals are',
+                visual: 'confidenceApi',
+                notes: [
+                  'Maps GTIN, model number and name against what the retailer provides.',
+                  'A matching UPC plus model number is a certain match; a matching title alone is not (variants).',
+                  'Many GTINs are not genuine, so we built a check for real ones.',
+                ],
+              },
+            ],
+          },
+          {
+            id: 'enrichment',
+            icon: 'ai',
+            title: 'AI catalog enrichment',
+            line: "Messy catalog data standardised, then mapped into each retailer's catalog with machine learning.",
+            steps: [
+              {
+                headline: 'Retail sites run on structured catalog data',
+                sub: 'Without it, marketplace products vanish from filters',
+                visual: 'filterVanish',
+                notes: [
+                  'Marketplace listings had weak or wrong structured attributes.',
+                  'So site filters dropped them.',
+                ],
+              },
+              {
+                headline: 'Standardise the mess',
+                sub: 'Eighteen purples become one',
+                visual: 'purpleCollapse',
+                notes: [
+                  'Real varieties, other languages, shades, product names and misspellings.',
+                  'Every one mapped from colour to colour family.',
+                  'Image recognition plus AI turned free text into structured attributes. Found OpenAI before ChatGPT.',
+                  'Synonyms like purple and indigo are the easy case. The harder problem is different boundaries: our blue is their teal, so the mapping is rebuilt per retailer.',
+                ],
+              },
+              {
+                headline: "Structured data, pushed straight into the retailer's site",
+                sub: "Through Mirakl's APIs. Switch it on, perform better.",
+                visual: 'pushLive',
+                notes: [
+                  'For retailers such as Decathlon and Kingfisher. The retailer did not have to change how their site worked.',
+                  'Once on, marketplace products showed up in filters again: better coverage and precision across a multi-million product catalog.',
+                  'The product shipped before ChatGPT. As models improved, build versus buy changed.',
+                  'The durable value is the trusted catalog and identity resolution underneath.',
+                ],
+              },
+            ],
+          },
         ],
         notes: [
+          'Cluster sold marketplace sales and catalog data as external APIs. Three themes: press 1 to 3 to open any of them.',
           'Worked with Meta, Google, Mercado Libre and TikTok on catalog and identity problems.',
-          'All of it is the foundation for agentic shopping.',
-        ],
-      },
-      {
-        kicker: 'New opportunity',
-        headline: 'State of the art became a commodity',
-        sub: 'Trusted data under the model is what lasts',
-        picture: 'rising-models',
-        notes: [
-          'The product shipped before ChatGPT.',
-          'As models improved, build versus buy changed.',
-          'The durable value is the trusted catalog and identity resolution underneath.',
+          'Identity resolution, product graphs, selling external APIs, catalog data at scale: all of it is the foundation for agentic shopping.',
         ],
       },
     ],
@@ -583,61 +592,103 @@ export const screens: Record<ScreenId, Screen> = {
     beats: [
       {
         kicker: 'Chapter 3 · Vantage',
-        headline: 'Launch on-site retail media for Home Depot',
+        headline: 'Launching retail media for Home Depot',
         sub: 'First PM. Led product, design and project management.',
-        notes: [
-          'Vantage builds retail media programs so retailers can monetise through advertising.',
-          'Joined as the first product manager, leading product, design and project management.',
-        ],
-      },
-      {
-        kicker: 'What I owned',
-        headline: 'The whole loop, end to end',
-        visual: 'platformLoop',
-        cards: [
+        levelUp: { stage: 3, level: 36 },
+        themes: [
           {
-            id: 'one-login',
-            icon: 'company',
-            label: 'Under the hood',
-            heading: 'One login. Many systems.',
-            visual: 'oneLogin',
-            details: [
-              'SSO, account mapping and automatic account creation.',
-              'A creative tool built in by SDK, its accounts mapped behind the scenes.',
+            id: 'influence',
+            icon: 'team',
+            title: 'Leading through influence',
+            line: "Guided what the partner's product teams prioritised, as the industry expert.",
+          },
+          {
+            id: 'zero-to-product',
+            icon: 'launch',
+            title: 'Zero to a $XXM+ product',
+            line: 'Enterprise scale. Company grew 2X to 1XX people.',
+            steps: [
+              {
+                headline: 'Zero to a $XXM+ product',
+                visual: 'vantageResult',
+                notes: [
+                  'The result: zero to a $XXM+ product.',
+                  'The company grew from 2X to 1XX people; the product team from 1 to 8.',
+                ],
+              },
+            ],
+          },
+          {
+            id: 'platform',
+            icon: 'engineers',
+            title: 'Many teams, one platform',
+            line: 'Three engineering teams. Catalog in, ads out, measurement back.',
+            steps: [
+              {
+                headline: 'The whole loop, end to end',
+                visual: 'platformLoop',
+                notes: [
+                  'Product catalog and attribution pipelines in.',
+                  'A UI that must show fresh data, or customers lose trust.',
+                  'Publishing to multiple ad servers, with tight integration testing and launch checkpoints.',
+                  'Closed-loop measurement coming back as insights.',
+                ],
+              },
+              {
+                headline: 'Under the hood',
+                sub: 'One login. Many systems.',
+                visual: 'oneLogin',
+                lines: [
+                  'SSO, account mapping and automatic account creation.',
+                  'A creative tool built in by SDK, its accounts mapped behind the scenes.',
+                ],
+                notes: [
+                  'One login for the advertiser; several systems behind it.',
+                  'SSO, account mapping and automatic account creation, plus a creative tool built in by SDK.',
+                ],
+              },
+            ],
+          },
+          {
+            id: 'go-to-market',
+            icon: 'handshake',
+            title: 'Go-to-market with the partner',
+            line: '50,000+ campaigns and $XXXM migrated, on a tight timeline',
+            steps: [
+              {
+                headline: 'A high-stakes launch, run jointly with the partner',
+                sub: '50,000+ campaigns and $XXXM migrated, on a tight timeline',
+                visual: 'launchPlan',
+                notes: [
+                  "Owned the whole launch jointly with the partner, not only my own team's part, and guided what the partner's product teams prioritised, as the industry expert.",
+                  'Managed risk carefully while holding the timeline: multiple rounds of migration and testing.',
+                  'Daily partner calls and two other external integrations.',
+                  'Three engineering teams plus account and support.',
+                ],
+              },
+            ],
+          },
+          {
+            id: 'agentic',
+            icon: 'agent',
+            title: 'Agentic Insights and Activation',
+            line: 'Strategist: agentic insights. Activate: one catalog image, every format.',
+            steps: [
+              cardStep(featuredSideQuests[0]!, [
+                'Strategist: agentic insights on platform data, checked before they ship.',
+                'In the platform and to other agents through MCP.',
+              ]),
+              cardStep(featuredSideQuests[1]!, [
+                'Activate: one catalog image becomes creative in every format.',
+                'I built the working concept to show engineering how.',
+              ]),
             ],
           },
         ],
         notes: [
-          'Product catalog and attribution pipelines in.',
-          'A UI that must show fresh data, or customers lose trust.',
-          'Publishing to multiple ad servers, with tight integration testing and launch checkpoints.',
-          'Closed-loop measurement coming back as insights. Press 1 for what sits under the hood.',
-        ],
-      },
-      {
-        kicker: 'The go-to-market',
-        headline: 'A high-stakes launch, run jointly with the partner',
-        sub: '50,000+ campaigns and $XXXM migrated, on a tight timeline',
-        visual: 'launchPlan',
-        footnote: 'Result: zero to a $XXM+ product',
-        levelUp: { stage: 3, level: 36 },
-        notes: [
-          "Owned the whole launch jointly with the partner, not only my own team's part, and guided what the partner's product teams prioritised, as the industry expert.",
-          'Managed risk carefully while holding the timeline: multiple rounds of migration and testing.',
-          'Daily partner calls and two other external integrations.',
-          'Three engineering teams plus account and support.',
-          'The result: zero to a $XXM+ product. The company grew from 2X to 1XX people; the product team from 1 to 8.',
-        ],
-      },
-      {
-        kicker: 'Building now',
-        headline: 'Agentic Insights and Activation',
-        cardTiles: true,
-        cards: featuredSideQuests,
-        notes: [
-          'Strategist: agentic insights on platform data, checked before they ship. In the platform and to other agents through MCP.',
-          'Activate: one catalog image becomes creative in every format.',
-          'Press 1 or 2 to open either one.',
+          'Vantage builds retail media programs so retailers can monetise through advertising.',
+          'Joined as the first product manager, leading product, design and project management.',
+          'Five themes: press 2 to 5 to open the ones the room wants.',
         ],
       },
     ],
@@ -834,11 +885,26 @@ export const ui = {
   tiers: ['I', 'II', 'III', 'IV', 'V'],
   /** Tiny label on the side-quest cards that open. */
   openCard: 'Open',
+  /** Tiny tag on a roadmap theme tile that opens. */
+  openTheme: 'Open ▸',
   hints: {
-    cards: '1 · 2 · open',
-    card: '1 · open',
+    /** The HUD hint for the number keys that open something here, e.g. "1 · open", "1 · 2 · open", "1–3 · open". */
+    open: (keys: number[]): string => {
+      if (keys.length === 0) return '';
+      const first = keys[0]!;
+      const last = keys[keys.length - 1]!;
+      if (keys.length > 2 && last - first === keys.length - 1) return `${first}–${last} · open`;
+      return `${keys.join(' · ')} · open`;
+    },
     close: 'Esc · close',
+    /** In an open detail with more than one step. */
+    steps: '← → · step   Esc · close',
   },
+  /** The step counter in an open detail's kicker, e.g. "Identity resolution · 1/2". */
+  stepCounter: (title: string, step: number, total: number): string =>
+    total > 1 ? `${title} · ${step + 1}/${total}` : title,
+  /** Tooltip and label on each progress diamond in the HUD. */
+  jumpTo: (name: string): string => `Jump to ${name}`,
   notesHeading: 'Notes',
   buttons: {
     prev: 'Previous',
@@ -847,11 +913,11 @@ export const ui = {
   progressLabel: 'Progress',
   keyHintsTitle: 'Controls',
   keyHints: [
-    { keys: ['→', 'Space', 'Enter'], action: 'Next' },
-    { keys: ['←'], action: 'Back' },
+    { keys: ['→', 'Space', 'Enter'], action: 'Next (next step in an open theme)' },
+    { keys: ['←'], action: 'Back (previous step in an open theme)' },
     { keys: ['E', '↓'], action: 'Presenter notes' },
     { keys: ['Esc', '↑'], action: 'Close' },
-    { keys: ['1', '2'], action: 'Open a card (on beats that have one)' },
+    { keys: ['1–5'], action: 'Open a theme or card (on beats that have one)' },
     { keys: ['S'], action: 'Side quests' },
     { keys: ['B'], action: 'Back to PM skills (after a footnote jump)' },
     { keys: ['Home'], action: 'Title' },

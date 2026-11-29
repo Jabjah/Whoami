@@ -108,3 +108,51 @@
 .overlay__visual > * {
   height: 100%;
 }
+
+/* the corner of the header: step dots (a detail with steps) and the key hint */
+.overlay__corner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: none;
+}
+.overlay__dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.overlay__dot {
+  width: 13px;
+  height: 13px;
+  transform: rotate(45deg);
+  border: 2px solid var(--sys-line);
+  background: transparent;
+}
+.overlay__dot.is-done {
+  background: var(--sys-cyan);
+  border-color: var(--sys-cyan);
+}
+.overlay__dot.is-on {
+  background: var(--sys-gold);
+  border-color: var(--sys-gold-3);
+  box-shadow: 0 0 10px var(--sys-gold);
+}
+
+/* a detail step: kicker over a full-width headline, an optional sub, the visual large */
+.overlay__box.is-clickable {
+  cursor: pointer;
+}
+.overlay__box--steps .overlay__header > div:first-child {
+  display: block;
+}
+.overlay__box--steps .overlay__heading {
+  margin-top: 6px;
+  font-size: 42px;
+}
+.overlay__sub {
+  margin-top: -4px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--sys-cyan-2);
+}

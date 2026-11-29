@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
-import { initialState, navReducer, toHash, type NavState } from './navModel';
+import { initialState, navReducer, notesAt, toHash, type NavState } from './navModel';
 import { screenAt, type ScreenDef, type ScreenId } from './screens';
 
 export interface Nav {
@@ -9,6 +9,10 @@ export interface Nav {
   step: number;
   notesOpen: boolean;
   openCard: number | null;
+  /** The step shown inside the open detail (0-based). */
+  detailStep: number;
+  /** Presenter notes for what is on screen: the open detail step's, else the beat's. */
+  notes: readonly string[];
   hintsVisible: boolean;
   /** A "PM skills" footnote jump is pending its return (B). */
   canReturnToSkills: boolean;
@@ -96,6 +100,9 @@ export function NavProvider({ children }: { children: ReactNode }) {
           break;
         case '1':
         case '2':
+        case '3':
+        case '4':
+        case '5':
           dispatch({ type: 'openCard', index: Number(e.key) - 1 });
           break;
         case 's':
@@ -131,6 +138,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
       step: state.step,
       notesOpen: state.notesOpen,
       openCard: state.openCard,
+      detailStep: state.detailStep,
+      notes: notesAt(state),
       hintsVisible: state.hintsVisible,
       canReturnToSkills: state.skillReturn !== null,
       ...actions,

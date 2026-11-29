@@ -1,4 +1,4 @@
-import { featuredSideQuests, screens, type Beat, type Card, type ScreenId } from '../content';
+import { featuredSideQuests, screens, type Beat, type Card, type DetailStep, type ScreenId } from '../content';
 
 export type { ScreenId };
 
@@ -47,8 +47,40 @@ export function beatAt(id: ScreenId, step: number): Beat | undefined {
   return beats[Math.min(Math.max(0, step), beats.length - 1)];
 }
 
-/** The openable cards at a position (keys 1, 2): side quests' two chips, or the beat's own `cards`. */
-export function cardsAt(id: ScreenId, step: number): readonly Card[] {
-  if (id === 'side-quests') return featuredSideQuests;
-  return beatAt(id, step)?.cards ?? [];
+/** Something that opens in the shared overlay: one or more steps (a card is a single step). */
+export interface Detail {
+  id: string;
+  /** Title for the step counter in the kicker; a card keeps its screen name as the kicker instead. */
+  title: string;
+  /** Overrides the counter kicker (cards). */
+  kicker?: string;
+  steps: readonly DetailStep[];
+}
+
+function cardDetail(card: Card, kicker: string): Detail {
+  return {
+    id: card.id,
+    title: card.label,
+    kicker,
+    steps: [{ headline: card.heading ?? card.label, visual: card.visual, lines: card.details }],
+  };
+}
+
+/**
+ * The openable details at a position, by number key (index 0 = key 1): side quests' two chips,
+ * a roadmap beat's themes (undefined where a theme has no detail), or the beat's own `cards`.
+ */
+export function detailsAt(id: ScreenId, step: number): readonly (Detail | undefined)[] {
+  const name = screens[id].name;
+  if (id === 'side-quests') return featuredSideQuests.map((c) => cardDetail(c, name));
+  const beat = beatAt(id, step);
+  if (beat?.themes) {
+    return beat.themes.map((t) => (t.steps && t.steps.length > 0 ? { id: t.id, title: t.title, steps: t.steps } : undefined));
+  }
+  return (beat?.cards ?? []).map((c) => cardDetail(c, name));
+}
+
+/** The 1-based number keys that open something at a position. */
+export function openKeysAt(id: ScreenId, step: number): number[] {
+  return detailsAt(id, step).flatMap((d, i) => (d ? [i + 1] : []));
 }

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { screens, ui } from '../content';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useNav } from '../nav/NavContext';
-import { beatAt, cardsAt, type ScreenId } from '../nav/screens';
+import { beatAt, detailsAt, type ScreenId } from '../nav/screens';
 import { AboutPanel, AchievementsPanel, RewindPanel, SideQuestsPanel, StatsPanel, StoryPanel } from '../screens/Panels';
 import { VisualBox } from '../screens/Visual';
 import { Overlay } from './DetailPanel';
@@ -90,7 +90,9 @@ export function Content() {
   const cover = screenId === 'title';
   const { key, node } = panelFor(screenId, step, nav.showCard, nav.jumpFromSkills);
   const beat = beatAt(screenId, step);
-  const card = nav.openCard === null ? undefined : cardsAt(screenId, step)[nav.openCard];
+  const detail = nav.openCard === null ? undefined : detailsAt(screenId, step)[nav.openCard];
+  const detailStep = detail?.steps[Math.min(nav.detailStep, detail.steps.length - 1)];
+  const total = detail?.steps.length ?? 0;
 
   return (
     <main className={`content${cover ? ' is-off' : ''}`}>
@@ -110,22 +112,35 @@ export function Content() {
         <PanelSwitch shown={{ key, order: index * 100 + step, node }} />
       </div>
 
-      {nav.notesOpen && beat && (
-        <Overlay heading={beat.headline} kicker={ui.notesHeading} onClose={nav.close}>
-          <ul className="overlay__lines">
-            {beat.notes.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
+      {detail && detailStep && (
+        <Overlay
+          heading={detailStep.headline}
+          kicker={detail.kicker ?? ui.stepCounter(detail.title, nav.detailStep, total)}
+          onClose={nav.close}
+          onBoxClick={nav.next}
+          progress={total > 1 ? [nav.detailStep, total] : undefined}
+          hint={total > 1 ? ui.hints.steps : undefined}
+          wide
+        >
+          {detailStep.sub && <p className="overlay__sub">{detailStep.sub}</p>}
+          {detailStep.visual && (
+            <div className="overlay__visual-slot" key={`${detail.id}/${nav.detailStep}`}>
+              <VisualBox name={detailStep.visual} className="overlay__visual" />
+            </div>
+          )}
+          {detailStep.lines && detailStep.lines.length > 0 && (
+            <ul className="overlay__lines overlay__lines--card">
+              {detailStep.lines.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          )}
         </Overlay>
       )}
-      {card && (
-        <Overlay heading={card.heading ?? card.label} kicker={screens[screenId].name} onClose={nav.close} wide>
-          <div className="overlay__visual-slot">
-            <VisualBox name={card.visual} className="overlay__visual" />
-          </div>
-          <ul className="overlay__lines overlay__lines--card">
-            {card.details.map((line) => (
+      {nav.notesOpen && beat && (
+        <Overlay heading={detailStep?.headline ?? beat.headline} kicker={ui.notesHeading} onClose={nav.close}>
+          <ul className="overlay__lines">
+            {nav.notes.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>

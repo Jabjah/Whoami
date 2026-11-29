@@ -835,21 +835,53 @@
   font-size: 20px;
 }
 
-/* Chapter 3 "Building now": two large clickable icon tiles */
+/* ------------------------------------------------------------------ roadmap: a chapter's themes on a road */
 .panel--tiles {
-  padding: 36px 48px 44px;
-  gap: 26px;
+  padding: 32px 48px 40px;
+  gap: 20px;
+}
+.panel--tiles .panel__text {
+  gap: 10px;
 }
 .panel--tiles .headline {
-  font-size: 64px;
+  font-size: 58px;
 }
-.ctiles {
+.panel--tiles .sub {
+  font-size: 28px;
+}
+.road {
+  position: relative;
   flex: 1 1 0;
   min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px;
+  margin: 6px 4px 0;
 }
+/* the road: an ink edge, a yellow bed and a dashed centre line, behind the tiles */
+.road__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.road__svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.road__edge {
+  stroke: var(--ink);
+  stroke-width: 30px;
+}
+.road__bed {
+  stroke: var(--caption-bg);
+  stroke-width: 20px;
+}
+.road__dash {
+  stroke: var(--ink);
+  stroke-width: 3px;
+  stroke-dasharray: 12 12;
+}
+/* the tile look (as the side-quest tiles): an ink comic panel with a halftone block */
 .ctiles__tile {
   --tilt: -1.4deg;
   --field: var(--field-teal);
@@ -865,15 +897,12 @@
   cursor: pointer;
   font: inherit;
   color: var(--ink);
+  text-align: left;
   animation: tile-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
   transition: translate var(--dur-fast) var(--ease-out);
 }
 .ctiles__tile:hover {
   translate: 0 -4px;
-}
-.ctiles__tile--2 {
-  --tilt: 1.4deg;
-  --field: var(--field-lilac);
 }
 .ctiles__block {
   position: relative;
@@ -897,25 +926,91 @@
   position: relative;
   z-index: 1;
 }
-.ctiles__foot {
-  flex: none;
+.road__tile {
+  position: absolute;
+  padding: 16px 18px 16px;
+}
+.road__tile.is-static {
+  cursor: default;
+}
+.road__tile.is-static:hover {
+  translate: none;
+}
+/* the numbered stop on the road: also the tile's number key */
+.road__node {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  background: var(--sys-gold);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
 }
-.ctiles__label {
+.road__title {
   font-family: var(--font-comic);
-  font-size: 58px;
-  letter-spacing: 2px;
+  font-size: 42px;
+  letter-spacing: 1.5px;
   line-height: 1;
   text-transform: uppercase;
+  text-wrap: balance;
 }
-.ctiles__key {
-  width: 46px;
-  height: 46px;
-  font-size: 26px;
+.road__line {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #3b4766;
+}
+.road__open {
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  padding: 3px 10px 1px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--caption-bg);
   border: 3px solid var(--ink);
+}
+/* five themes: smaller tiles, the icon block beside the title */
+.road--compact .road__tile {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 16px 14px 18px;
+}
+.road--compact .road__block {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  border-width: 3px;
+}
+.road--compact .road__title {
+  font-size: 29px;
+}
+.road--compact .road__line {
+  grid-column: 1 / -1;
+  align-self: start;
+  font-size: 19px;
+}
+.road--compact .road__node {
+  top: -18px;
+  left: -18px;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
 }
 
 /* ------------------------------------------------------------------ "Rewind" */
