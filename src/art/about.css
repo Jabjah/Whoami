@@ -1,0 +1,22 @@
+/* "Who I am" drawings (src/art/AboutArt.tsx). Resting state is complete; motion is a gentle extra. */
+.art-about {
+  display: block;
+  overflow: visible;
+}
+.art-about-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-about-twinkle 2.4s ease-in-out infinite;
+}
+.art-about-dog-head {
+  transform-box: view-box;
+}
+@keyframes art-about-twinkle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-about-sparkle {
+    animation: none;
+  }
+}

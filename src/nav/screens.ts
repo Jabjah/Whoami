@@ -11,6 +11,7 @@ export interface ScreenDef {
 /** Main path, in order. Index = position in the HUD progress pips. */
 const ORDER: readonly ScreenId[] = [
   'title',
+  'about',
   'character',
   'quests',
   'rewind',

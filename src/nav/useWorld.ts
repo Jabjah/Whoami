@@ -21,7 +21,7 @@ const FINAL = screenIndex('final');
 
 /**
  * Pure derivation of the hero from a (screen, step) position.
- * Now (3 / LV 36) until the rewind, then back to the start; from there every `levelUp`
+ * Now (3 / LV 36, catalog tier 3) on the cover, "Who I am", "PM skills" and quests until the rewind, then back to the start; from there every `levelUp`
  * beat passed so far in the chapters applies, in order.
  */
 export function worldAt(screenId: ScreenId, step: number): World {

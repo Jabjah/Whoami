@@ -107,6 +107,7 @@ export interface Beat {
 
 export type ScreenId =
   | 'title'
+  | 'about'
   | 'character'
   | 'quests'
   | 'rewind'
@@ -122,6 +123,16 @@ export interface Screen {
   /** The breadcrumb line at the top of the content area. */
   crumb: string;
   beats: Beat[];
+}
+
+/** Drawings in src/art/AboutArt.tsx ("Who I am"). */
+export type AboutArtName = 'family' | 'dog' | 'cats' | 'travel' | 'games' | 'reading' | 'lifting';
+
+/** One illustrated tile on "Who I am": a drawing and a one-to-three-word label, nothing else. */
+export interface AboutTile {
+  id: string;
+  art: AboutArtName;
+  label: string;
 }
 
 export interface Stat {
@@ -170,12 +181,12 @@ export const profile = {
   classLine: 'Product Manager · Catalog, Commerce and AI',
 };
 
-/** The hero as he is now (cover, "What I bring", "What I've unlocked", "What's next"). */
+/** The hero as he is now (cover, "PM skills", "What I've unlocked", "What's next"). */
 export const heroNow: LevelUp = { stage: 3, level: 36 };
 /** The hero at "Day one". */
 export const heroStart: LevelUp = { stage: 0, level: 1 };
 
-// ---------------------------------------------------------------- stats ("What I bring" only)
+// ---------------------------------------------------------------- stats ("PM skills" only)
 
 export const stats: Stat[] = [
   { id: 'problem-solving', label: 'Problem Solving', value: 95, signature: true },
@@ -216,13 +227,25 @@ export const screens: Record<ScreenId, Screen> = {
     ],
   },
 
+  about: {
+    name: 'Who I am',
+    crumb: 'Who I am',
+    beats: [
+      {
+        kicker: 'Who I am',
+        headline: 'Off the clock',
+        notes: ['A little about me first: family, the pets, and what I do for fun.'],
+      },
+    ],
+  },
+
   character: {
-    name: 'What I bring',
-    crumb: 'What I bring',
+    name: 'PM skills',
+    crumb: 'PM skills',
     beats: [
       {
         kicker: 'Character sheet',
-        headline: 'What I bring',
+        headline: 'PM skills',
         notes: [
           'I lead with delight: I love learning and problem solving.',
           'I dig deep to build things that are technically sound and delightful.',
@@ -232,7 +255,7 @@ export const screens: Record<ScreenId, Screen> = {
       },
       {
         kicker: 'Still levelling',
-        headline: 'What I bring',
+        headline: 'PM skills',
         notes: [
           "I've done eval work and I know it: the match confidence work at Cluster and the Strategist insight checks.",
           'At scale it is harder, and that is where I am growing.',
@@ -577,6 +600,19 @@ export const screens: Record<ScreenId, Screen> = {
     ],
   },
 };
+
+// ---------------------------------------------------------------- "Who I am"
+
+/** Six things, drawn: the first three are the large top row, the rest the hobby row. */
+export const aboutTiles: AboutTile[] = [
+  { id: 'family', art: 'family', label: 'Husband and dad' },
+  { id: 'dog', art: 'dog', label: 'One mini Aussie' },
+  { id: 'cats', art: 'cats', label: 'Two cats' },
+  { id: 'travel', art: 'travel', label: 'Travel' },
+  { id: 'games', art: 'games', label: 'Video games' },
+  { id: 'reading', art: 'reading', label: 'Reading' },
+  { id: 'lifting', art: 'lifting', label: 'Weightlifting' },
+];
 
 // ---------------------------------------------------------------- side quests
 

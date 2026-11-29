@@ -304,7 +304,7 @@
   line-height: 0;
 }
 
-/* ------------------------------------------------------------------ SYSTEM: "What I bring" */
+/* ------------------------------------------------------------------ SYSTEM: "PM skills" */
 .panel--sys {
   padding: 44px 64px 50px;
   background: var(--sys-bg-solid);
@@ -681,4 +681,112 @@
 .side__chip::before,
 .side__chip::after {
   display: none;
+}
+
+/* ------------------------------------------------------------------ "Who I am": a warm comic grid */
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 14px 10px 4px;
+}
+.about__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.about__title {
+  font-family: var(--font-comic);
+  font-weight: 400;
+  font-size: 64px;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--ink);
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 #ff7a59;
+  transform: rotate(-1.5deg);
+}
+/* top row: three big tiles (family, dog, cats); bottom row: four hobby tiles */
+.about__grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 26px 26px;
+}
+.about__tile {
+  --tilt: -1.4deg;
+  --field: var(--field-sunset);
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 12px 12px 8px;
+  background: var(--page);
+  border: var(--panel-border);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(var(--tilt));
+  animation: about-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.about__tile--family,
+.about__tile--dog,
+.about__tile--cats {
+  grid-column: span 4;
+}
+.about__tile--family { --tilt: -1.6deg; --field: var(--field-sunset); }
+.about__tile--dog { --tilt: 1.2deg; --field: var(--field-teal); }
+.about__tile--cats { --tilt: -1deg; --field: var(--field-lilac); }
+.about__tile--travel { --tilt: 1.4deg; --field: var(--field-sky); }
+.about__tile--games { --tilt: -1.2deg; --field: var(--field-mint); }
+.about__tile--reading { --tilt: 1.6deg; --field: var(--field-sunset); }
+.about__tile--lifting { --tilt: -1.5deg; --field: var(--field-teal); }
+@keyframes about-pop {
+  from {
+    opacity: 0;
+    transform: rotate(var(--tilt)) scale(0.82);
+  }
+}
+.about__art {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: block;
+  background: var(--field);
+  border: 4px solid var(--ink);
+  overflow: hidden;
+  line-height: 0;
+}
+.about__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--halftone);
+  pointer-events: none;
+  opacity: 0.7;
+}
+.about__art > svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+.about__label {
+  flex: none;
+  font-family: var(--font-comic);
+  font-size: 32px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  padding-top: 2px;
+  text-align: center;
+  color: var(--ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.about__tile--family .about__label,
+.about__tile--dog .about__label,
+.about__tile--cats .about__label {
+  font-size: 38px;
 }

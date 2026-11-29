@@ -1,4 +1,5 @@
-import { achievements, featuredSideQuests, sideQuests, stats, ui, type Beat, type Stat } from '../content';
+import { aboutTiles, achievements, featuredSideQuests, sideQuests, stats, ui, type Beat, type Stat } from '../content';
+import { AboutArt } from '../art/AboutArt';
 import { BossSilhouette } from '../art/BossSilhouette';
 import { CatalogMotif } from '../art/CatalogMotif';
 import { Icon } from '../art/Icon';
@@ -130,7 +131,7 @@ function StatRow({ stat, lit }: { stat: Stat; lit: boolean }) {
   );
 }
 
-/** "What I bring": six stats, shown once, all at full strength; on the second beat the evals row drains. */
+/** "PM skills": six stats, shown once, all at full strength; on the second beat the evals row drains. */
 export function StatsPanel({ beat, evalsLit }: { beat: Beat; evalsLit: boolean }) {
   return (
     <section className="panel panel--sys sys stats">
@@ -140,6 +141,28 @@ export function StatsPanel({ beat, evalsLit }: { beat: Beat; evalsLit: boolean }
           <StatRow key={s.id} stat={s} lit={evalsLit} />
         ))}
       </ol>
+    </section>
+  );
+}
+
+/** "Who I am": a friendly comic grid of small drawings, each with a short label. */
+export function AboutPanel({ beat }: { beat: Beat }) {
+  return (
+    <section className="panel panel--bare about">
+      <header className="about__head">
+        <Kicker text={beat.kicker} />
+        <h2 className="about__title">{beat.headline}</h2>
+      </header>
+      <ul className="about__grid">
+        {aboutTiles.map((t, i) => (
+          <li key={t.id} className={`about__tile about__tile--${t.id}`} style={{ animationDelay: `${80 + i * 90}ms` }}>
+            <span className={`about__art about__art--${t.id}`} aria-hidden="true">
+              <AboutArt name={t.art} />
+            </span>
+            <span className="about__label">{t.label}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

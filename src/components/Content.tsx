@@ -3,7 +3,7 @@ import { featuredSideQuests, screens, ui } from '../content';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useNav } from '../nav/NavContext';
 import { beatAt, type ScreenId } from '../nav/screens';
-import { AchievementsPanel, RewindPanel, SideQuestsPanel, StatsPanel, StoryPanel } from '../screens/Panels';
+import { AboutPanel, AchievementsPanel, RewindPanel, SideQuestsPanel, StatsPanel, StoryPanel } from '../screens/Panels';
 import { VisualBox } from '../screens/Visual';
 import { Overlay } from './DetailPanel';
 import './Content.css';
@@ -21,6 +21,8 @@ function panelFor(screenId: ScreenId, step: number, onOpen: (i: number) => void)
   const beat = beatAt(screenId, step);
   if (!beat || screenId === 'title') return { key: 'title', node: null };
   switch (screenId) {
+    case 'about':
+      return { key: 'about', node: <AboutPanel beat={beat} /> };
     case 'character':
       return { key: 'character', node: <StatsPanel beat={beat} evalsLit={step >= 1} /> };
     case 'quests':
