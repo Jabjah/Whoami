@@ -1,0 +1,19 @@
+.quests {
+  justify-content: center;
+}
+
+.quests__wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 260px;
+  gap: 28px;
+}
+
+.quests__wall > li {
+  display: flex;
+}
+
+.quests__wall .badge {
+  flex: 1;
+  font-size: var(--fs-md);
+}

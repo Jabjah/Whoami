@@ -1,0 +1,143 @@
+/* Placeholder art styles. Fills come only from tokens.css. */
+
+/* ---------- Avatar */
+.avatar {
+  display: block;
+  overflow: visible;
+}
+.avatar__aura {
+  fill: var(--art-aura);
+  opacity: 0.18;
+}
+.avatar__cape {
+  fill: var(--art-outfit-2);
+}
+.avatar__body {
+  fill: var(--art-outfit);
+  stroke: var(--art-line);
+  stroke-width: 3;
+}
+.avatar__legs {
+  fill: var(--art-outfit-2);
+  stroke: var(--art-line);
+  stroke-width: 3;
+}
+.avatar__belt {
+  fill: var(--art-gear);
+}
+.avatar__badge {
+  fill: var(--art-aura);
+  stroke: var(--art-line);
+  stroke-width: 2;
+}
+.avatar__skin {
+  fill: var(--art-skin);
+  stroke: var(--art-line);
+  stroke-width: 3;
+}
+.avatar__hair {
+  fill: var(--art-hair);
+}
+.avatar__eye {
+  fill: var(--art-line);
+}
+.avatar__glasses {
+  fill: none;
+  stroke: var(--art-line);
+  stroke-width: 3;
+}
+.avatar__headset {
+  fill: none;
+  stroke: var(--art-gear);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.avatar__star {
+  fill: var(--art-aura);
+  stroke: var(--art-line);
+  stroke-width: 2;
+}
+.avatar__item {
+  fill: var(--art-card);
+  stroke: var(--art-line);
+  stroke-width: 3;
+}
+.avatar__crystal {
+  fill: var(--art-crystal);
+  stroke: var(--art-line);
+  stroke-width: 3;
+}
+
+/* ---------- Catalog motif */
+.catalog-motif {
+  display: block;
+  overflow: visible;
+}
+.catalog-motif__cards {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.catalog-motif__card {
+  fill: var(--art-card);
+  stroke: var(--art-line);
+  stroke-width: 2;
+}
+.catalog-motif__img {
+  fill: var(--art-crystal);
+}
+.catalog-motif__line {
+  fill: var(--art-card-ink);
+}
+.catalog-motif__glow {
+  fill: var(--art-aura);
+  opacity: 0.2;
+}
+.catalog-motif__crystal {
+  fill: var(--art-crystal);
+  stroke: var(--art-line);
+  stroke-width: 2;
+}
+
+/* ---------- Boss */
+.boss {
+  display: block;
+  overflow: visible;
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.boss__body {
+  fill: var(--art-boss);
+}
+.boss__detail {
+  fill: var(--art-boss);
+  opacity: 0.6;
+  stroke: var(--art-boss);
+}
+.boss__eye {
+  fill: var(--art-boss-eye);
+}
+.boss--defeated {
+  opacity: 0.55;
+  transform: rotate(-6deg) translateY(8px);
+}
+.boss--defeated .boss__body,
+.boss--defeated .boss__detail {
+  fill: var(--art-boss-defeated);
+  stroke: var(--art-boss-defeated);
+}
+.boss--defeated .boss__eye {
+  fill: var(--art-line);
+}
+.boss__x line {
+  stroke: var(--color-text);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+/* ---------- Icon */
+.icon {
+  display: block;
+  fill: none;
+  stroke: var(--art-icon);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

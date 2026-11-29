@@ -1,0 +1,809 @@
+<!-- fonts: Cinzel:wght@600;700;800 | Manrope:wght@500;600;700;800 -->
+<style>
+.s5 {
+  --s5-ivory: #f5eddb;
+  --s5-ivory2: #ebdfc3;
+  --s5-ink: #1b1813;
+  --s5-ink2: #4a3f2c;
+  --s5-gold: #d9b25a;
+  --s5-gold2: #f3dc95;
+  --s5-golddk: #8a6420;
+  --s5-emerald: #0f5c4a;
+  --s5-emerald2: #1d8a6e;
+  --s5-violet: #3b2a78;
+  --s5-violet2: #5b46b0;
+  --s5-crimson: #b3202f;
+  --s5-holo: linear-gradient(100deg, #f0cf78 0%, #ffe9a8 16%, #9fe6cf 34%, #9fb6ff 52%, #d4a8ff 68%, #ffb6c8 84%, #f0cf78 100%);
+  width: 1600px;
+  height: 900px;
+  position: relative;
+  overflow: hidden;
+  color: var(--s5-ivory);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.016) 0 2px, rgba(255,255,255,0) 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,0.10) 0 1px, rgba(0,0,0,0) 1px 4px),
+    radial-gradient(ellipse 70% 65% at 50% 45%, #2d333c 0%, #1b1f25 62%, #111317 100%);
+  box-sizing: border-box;
+}
+.s5 *, .s5 *::before, .s5 *::after { box-sizing: border-box; }
+.s5 .s5-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 85% 80% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.45) 100%);
+}
+
+/* ---------- HUD ---------- */
+.s5 .s5-hud {
+  position: absolute; left: 40px; top: 20px; width: 1520px; height: 64px;
+  display: flex; align-items: center; gap: 26px;
+  padding: 0 20px 0 10px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+  border: 1px solid rgba(217,178,90,0.28);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.s5 .s5-lv {
+  display: flex; align-items: baseline; gap: 8px;
+  height: 46px; padding: 0 18px; border-radius: 12px;
+  align-items: center;
+  background: linear-gradient(135deg, #7a5a1a 0%, #f3dc95 32%, #c99a3a 52%, #fff1c0 70%, #9c7426 100%);
+  color: var(--s5-ink);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 0 0 2px rgba(60,40,8,0.45);
+}
+.s5 .s5-lv-k { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.08em; }
+.s5 .s5-lv-v { font-family: "Cinzel", serif; font-weight: 800; font-size: 30px; line-height: 1; }
+.s5 .s5-hud-label { font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #cfc3a6; text-transform: uppercase; }
+.s5 .s5-pips { display: flex; gap: 8px; align-items: center; }
+.s5 .s5-pip {
+  width: 26px; height: 36px; border-radius: 5px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 2px, rgba(255,255,255,0) 2px 6px),
+    linear-gradient(160deg, #4a3a8c, #241a52);
+  border: 2px solid rgba(217,178,90,0.45);
+  opacity: 0.55;
+}
+.s5 .s5-pip-done {
+  opacity: 1;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 2px, rgba(255,255,255,0) 2px 6px),
+    linear-gradient(160deg, #1d8a6e, #0b3b30);
+  border-color: var(--s5-gold);
+}
+.s5 .s5-pip-on {
+  opacity: 1; width: 30px; height: 42px; transform: translateY(-2px);
+  background:
+    linear-gradient(160deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 50%),
+    var(--s5-holo);
+  border: 2px solid #fff1c0;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.5), 0 0 16px rgba(243,220,149,0.65);
+}
+.s5 .s5-hud-spacer { flex: 1; }
+.s5 .s5-hud-title { font-family: "Cinzel", serif; font-weight: 700; font-size: 24px; color: var(--s5-gold2); letter-spacing: 0.06em; }
+.s5 .s5-hud-cat { display: flex; align-items: center; gap: 10px; }
+.s5 .s5-hud-cat svg { width: 62px; height: 46px; display: block; }
+.s5 .s5-hud-cat span { font-size: 20px; font-weight: 700; color: #e6dcc3; }
+
+/* ---------- shared card bits ---------- */
+.s5 .s5-sheen { position: relative; }
+.s5 .s5-sheen::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,0.30) 48%, rgba(255,255,255,0.08) 53%, rgba(255,255,255,0) 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  mix-blend-mode: soft-light;
+}
+.s5 .s5-tilt { transition: transform 0.6s cubic-bezier(.2,.7,.2,1), box-shadow 0.6s ease; }
+
+/* ---------- HERO CARD ---------- */
+.s5 .s5-hero {
+  position: absolute; left: 46px; top: 106px; width: 474px; height: 760px;
+  padding: 12px; border-radius: 24px;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 40%),
+    conic-gradient(from 210deg at 50% 50%, #e8c66a, #fff0b8, #9fe6cf, #9fb6ff, #d4a8ff, #ffb6c8, #fff0b8, #e8c66a);
+  transform: rotate(-1.2deg);
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.25) inset,
+    0 0 0 1px rgba(60,40,8,0.6),
+    0 18px 30px rgba(0,0,0,0.45),
+    0 40px 80px rgba(0,0,0,0.45);
+}
+.s5 .s5-hero:hover { transform: perspective(1600px) rotateY(6deg) rotateX(2deg) rotate(-1.2deg); }
+.s5 .s5-face {
+  position: relative; height: 100%; border-radius: 14px;
+  background: linear-gradient(180deg, #f8f1df 0%, #efe3c6 100%);
+  border: 2px solid #8a6420;
+  box-shadow: inset 0 0 0 4px #f8f1df, inset 0 0 0 6px rgba(217,178,90,0.8);
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.s5 .s5-nameplate {
+  height: 70px; flex: none; border-radius: 10px;
+  display: flex; align-items: center; padding: 0 64px 0 20px;
+  background: linear-gradient(180deg, #13705a 0%, #0a3b31 100%);
+  border: 2px solid var(--s5-gold);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 3px 6px rgba(0,0,0,0.25);
+}
+.s5 .s5-name { font-family: "Cinzel", serif; font-weight: 700; font-size: 30px; color: #fbf3df; letter-spacing: 0.02em; white-space: nowrap; text-shadow: 0 2px 0 rgba(0,0,0,0.35); }
+.s5 .s5-art {
+  flex: 1; min-height: 0; border-radius: 8px; overflow: hidden;
+  border: 2px solid var(--s5-ink);
+  box-shadow: 0 0 0 2px var(--s5-gold), inset 0 0 30px rgba(0,0,0,0.5);
+}
+.s5 .s5-art svg { width: 100%; height: 100%; display: block; }
+.s5 .s5-typeline {
+  height: 84px; flex: none; border-radius: 10px;
+  padding: 0 18px;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  background: linear-gradient(180deg, #e9dcbc, #dccba2);
+  border: 2px solid #b8934a;
+  color: var(--s5-ink);
+}
+.s5 .s5-type-a { font-weight: 800; font-size: 24px; line-height: 1.15; }
+.s5 .s5-type-a b { color: var(--s5-golddk); font-weight: 800; }
+.s5 .s5-type-b { font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--s5-ink2); }
+.s5 .s5-hero-foot {
+  height: 40px; flex: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6px;
+}
+.s5 .s5-rarity { font-family: "Cinzel", serif; font-weight: 800; font-size: 21px; color: var(--s5-violet); letter-spacing: 0.08em; }
+.s5 .s5-rarity-gem { display: inline-block; width: 14px; height: 14px; margin-right: 10px; transform: rotate(45deg); background: var(--s5-holo); border: 2px solid var(--s5-violet); }
+.s5 .s5-foot-r { font-weight: 800; font-size: 20px; color: var(--s5-ink2); }
+.s5 .s5-gem {
+  position: absolute; right: -16px; top: -18px; width: 104px; height: 112px;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.55));
+}
+.s5 .s5-gem-out, .s5 .s5-gem-in {
+  position: absolute; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.s5 .s5-gem-out { inset: 0; background: linear-gradient(135deg, #6e4f14, #fff1c0 35%, #c99a3a 55%, #fff1c0 75%, #8a6420); }
+.s5 .s5-gem-in {
+  inset: 7px; background: radial-gradient(circle at 40% 30%, #fff4cc 0%, #e8c066 45%, #a77a24 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--s5-ink);
+}
+.s5 .s5-gem-k { font-weight: 800; font-size: 20px; line-height: 1; letter-spacing: 0.1em; }
+.s5 .s5-gem-v { font-family: "Cinzel", serif; font-weight: 800; font-size: 40px; line-height: 1; }
+
+/* ---------- STAT BLOCK ---------- */
+.s5 .s5-stats {
+  position: absolute; left: 548px; top: 106px; width: 526px; height: 760px;
+  padding: 10px; border-radius: 22px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 2px, rgba(255,255,255,0) 2px 7px),
+    linear-gradient(160deg, #5040a0, #241a52);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 16px 30px rgba(0,0,0,0.45), 0 36px 70px rgba(0,0,0,0.35);
+}
+.s5 .s5-stats-face {
+  height: 100%; border-radius: 14px; padding: 18px 22px 18px;
+  background: linear-gradient(180deg, #f8f1df, #efe3c6);
+  border: 2px solid #8a6420;
+  box-shadow: inset 0 0 0 4px #f8f1df, inset 0 0 0 6px rgba(217,178,90,0.7);
+  color: var(--s5-ink);
+  display: flex; flex-direction: column;
+}
+.s5 .s5-stats-head {
+  height: 48px; flex: none; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2px solid var(--s5-gold); position: relative; margin-bottom: 12px;
+}
+.s5 .s5-stats-head::after {
+  content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px;
+  transform: translateX(-50%) rotate(45deg); background: var(--s5-gold); border: 2px solid #f8f1df;
+}
+.s5 .s5-stats-title { font-family: "Cinzel", serif; font-weight: 700; font-size: 30px; color: var(--s5-violet); }
+.s5 .s5-stats-sub { font-weight: 800; font-size: 20px; color: var(--s5-ink2); letter-spacing: 0.06em; text-transform: uppercase; }
+.s5 .s5-rows { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0 2px; }
+.s5 .s5-row { position: relative; }
+.s5 .s5-rowtop { display: flex; align-items: center; gap: 10px; height: 30px; }
+.s5 .s5-label { font-weight: 700; font-size: 21px; line-height: 1; white-space: nowrap; }
+.s5 .s5-val { margin-left: auto; font-weight: 800; font-size: 26px; line-height: 1; min-width: 40px; text-align: right; }
+.s5 .s5-tag {
+  font-weight: 800; font-size: 20px; line-height: 1; padding: 4px 10px 5px; border-radius: 999px; white-space: nowrap;
+}
+.s5 .s5-track {
+  position: relative; height: 14px; margin-top: 8px; border-radius: 7px;
+  background: linear-gradient(180deg, #d4c49c, #e4d6b2);
+  box-shadow: inset 0 2px 3px rgba(60,40,8,0.35), 0 1px 0 rgba(255,255,255,0.7);
+}
+.s5 .s5-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; overflow: hidden;
+  width: calc(var(--v) * 1%);
+  background: linear-gradient(180deg, #2aa383 0%, #0f5c4a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.s5 .s5-gemcap {
+  position: absolute; top: -5px; left: calc(var(--v) * 1% - 12px); width: 24px; height: 24px;
+  transform: rotate(45deg); border-radius: 4px;
+  background: linear-gradient(135deg, #fff1c0, #d9b25a 50%, #8a6420);
+  border: 2px solid #4a330c;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+}
+.s5 .s5-ticks {
+  position: absolute; inset: 0; border-radius: 7px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 calc(10% - 2px), rgba(60,40,8,0.22) calc(10% - 2px) 10%);
+}
+/* signature */
+.s5 .s5-sig {
+  margin: 0 -12px; padding: 6px 12px 8px; border-radius: 12px;
+  background: linear-gradient(90deg, rgba(217,178,90,0.30), rgba(217,178,90,0.08));
+  box-shadow: inset 0 0 0 2px rgba(176,132,48,0.75);
+}
+.s5 .s5-sig .s5-label { font-weight: 800; font-size: 22px; }
+.s5 .s5-sig .s5-val { font-size: 30px; color: #6e4c0e; }
+.s5 .s5-sig .s5-fill { background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0) 60%), var(--s5-holo); }
+.s5 .s5-sig .s5-gemcap { background: var(--s5-holo); border-color: #1b1813; box-shadow: 0 0 10px rgba(255,230,160,0.9); width: 26px; height: 26px; top: -6px; left: calc(var(--v) * 1% - 13px); }
+.s5 .s5-tag-sig { background: var(--s5-ink); color: var(--s5-gold2); letter-spacing: 0.06em; }
+.s5 .s5-star { display: inline-block; width: 12px; height: 12px; margin-right: 6px; transform: rotate(45deg) translateY(-1px); background: var(--s5-gold2); }
+/* levelling */
+.s5 .s5-lvlup .s5-fill { background: linear-gradient(180deg, #7a63d6 0%, #3b2a78 100%); }
+.s5 .s5-lvlup .s5-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 70%);
+  background-size: 250% 100%; background-position: 50% 0;
+}
+.s5 .s5-ghost {
+  position: absolute; top: 0; bottom: 0; left: 60%; width: 9%; border-radius: 0 7px 7px 0;
+  border: 2px dashed #5b46b0; border-left: none;
+  background: rgba(91,70,176,0.15);
+}
+.s5 .s5-tag-lvl { background: var(--s5-violet); color: #fff; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 6px; }
+.s5 .s5-arrow { display: inline-block; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 10px solid var(--s5-gold2); }
+.s5 .s5-tag-self { border: 2px solid var(--s5-emerald); color: var(--s5-emerald); font-style: italic; font-weight: 700; padding: 3px 10px 4px; }
+.s5 .s5-low .s5-fill { background: linear-gradient(180deg, #5e7a8c 0%, #34495a 100%); }
+
+/* ---------- CATALOG ---------- */
+.s5 .s5-catalog {
+  position: absolute; left: 1100px; top: 106px; width: 460px; height: 470px;
+  border-radius: 22px; padding: 16px 18px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 2px, rgba(255,255,255,0) 2px 5px),
+    radial-gradient(ellipse at 50% 35%, #17644f 0%, #0b3a30 70%, #082a23 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 16px 30px rgba(0,0,0,0.45), inset 0 0 40px rgba(0,0,0,0.35);
+  display: flex; flex-direction: column;
+}
+.s5 .s5-catalog::before {
+  content: ""; position: absolute; inset: 7px; border-radius: 16px; pointer-events: none;
+  border: 1.5px solid rgba(217,178,90,0.55);
+}
+.s5 .s5-cat-head { height: 36px; flex: none; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.s5 .s5-cat-title { font-family: "Cinzel", serif; font-weight: 700; font-size: 25px; color: var(--s5-gold2); }
+.s5 .s5-tierpill {
+  font-weight: 800; font-size: 20px; color: var(--s5-ink); padding: 4px 14px 5px; border-radius: 999px;
+  background: linear-gradient(135deg, #c99a3a, #fff1c0 50%, #c99a3a);
+}
+.s5 .s5-cat-svg { width: 424px; height: 286px; display: block; flex: none; margin-top: 4px; }
+.s5 .s5-strip { display: flex; gap: 8px; margin-top: 6px; flex: 1; }
+.s5 .s5-tier {
+  flex: 1; border-radius: 12px; padding: 6px 4px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: rgba(0,0,0,0.25); border: 1.5px solid rgba(217,178,90,0.3);
+}
+.s5 .s5-tier svg { width: 70px; height: 52px; display: block; }
+.s5 .s5-tier span { font-family: "Cinzel", serif; font-weight: 700; font-size: 20px; color: #bfb398; line-height: 1.1; }
+.s5 .s5-tier-on { background: rgba(217,178,90,0.16); border: 2px solid var(--s5-gold2); box-shadow: 0 0 14px rgba(243,220,149,0.35); }
+.s5 .s5-tier-on span { color: var(--s5-gold2); }
+
+/* ---------- BOSS ---------- */
+.s5 .s5-boss {
+  position: absolute; left: 1108px; top: 598px; width: 218px; height: 266px;
+  padding: 8px; border-radius: 20px;
+  background: linear-gradient(135deg, #4a0810 0%, #c8293a 30%, #ff8a7a 46%, #8e1422 58%, #2e050c 100%);
+  transform: rotate(3.5deg);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.7), 0 16px 28px rgba(0,0,0,0.55), 0 0 40px rgba(179,32,47,0.25);
+}
+.s5 .s5-boss:hover { transform: perspective(1200px) rotateY(-7deg) rotate(3.5deg); }
+.s5 .s5-boss-face {
+  height: 100%; border-radius: 13px; padding: 9px 10px 10px;
+  background: radial-gradient(ellipse at 50% 30%, #2a0c14, #0d0709 75%);
+  border: 1.5px solid rgba(255,138,122,0.55);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.s5 .s5-boss-top { display: flex; justify-content: space-between; align-items: center; height: 28px; flex: none; }
+.s5 .s5-boss-tag { font-weight: 800; font-size: 20px; letter-spacing: 0.14em; color: #ffd6d0; background: #7a0f1c; padding: 2px 10px 3px; border-radius: 6px; line-height: 1.1; }
+.s5 .s5-skull { width: 22px; height: 22px; transform: rotate(45deg); background: #ff3b4a; box-shadow: 0 0 10px #ff3b4a; border: 2px solid #2e050c; }
+.s5 .s5-boss svg { width: 100%; height: 118px; display: block; flex: none; }
+.s5 .s5-boss-name {
+  flex: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(180deg, #8e1422, #4a0810);
+  border: 1.5px solid #ff8a7a;
+  font-family: "Cinzel", serif; font-weight: 700; font-size: 21px; line-height: 1.15; color: #fff3ec;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.5);
+}
+
+/* ---------- TROPHY ---------- */
+.s5 .s5-trophy {
+  position: absolute; left: 1352px; top: 600px; width: 204px; height: 264px;
+  padding: 8px; border-radius: 20px;
+  background: linear-gradient(135deg, #6e4f14 0%, #f3dc95 28%, #c99a3a 48%, #fff1c0 64%, #9c7426 100%);
+  transform: rotate(-2deg);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 16px 28px rgba(0,0,0,0.5);
+}
+.s5 .s5-trophy:hover { transform: perspective(1200px) rotateY(7deg) rotate(-2deg); }
+.s5 .s5-trophy-face {
+  height: 100%; border-radius: 13px; padding: 10px 8px;
+  background: radial-gradient(ellipse at 50% 30%, #3a2c6e, #1a1434 80%);
+  border: 1.5px solid rgba(255,241,192,0.6);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.s5 .s5-trophy-tag { font-weight: 800; font-size: 20px; letter-spacing: 0.04em; color: var(--s5-gold2); line-height: 1.2; }
+.s5 .s5-trophy svg { width: 96px; height: 96px; display: block; flex: none; }
+.s5 .s5-trophy-txt { font-weight: 800; font-size: 20px; line-height: 1.22; text-align: center; color: #fbf3df; }
+.s5 .s5-trophy-txt b { color: var(--s5-gold2); font-weight: 800; }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .s5 .s5-sheen::after { animation: s5-sweep 8s ease-in-out infinite; }
+  .s5 .s5-boss.s5-sheen::after { animation-delay: 3s; }
+  .s5 .s5-trophy.s5-sheen::after { animation-delay: 5s; }
+  .s5 .s5-lvlup .s5-fill::after { animation: s5-xp 2.4s linear infinite; }
+  .s5 .s5-arrow { animation: s5-pulse 1.4s ease-in-out infinite; }
+  .s5 .s5-ghost { animation: s5-ghost 1.8s ease-in-out infinite; }
+  .s5 .s5-twinkle { animation: s5-twinkle 3.2s ease-in-out infinite; }
+  .s5 .s5-twinkle-b { animation: s5-twinkle 3.2s ease-in-out 1.6s infinite; }
+  .s5 .s5-pip-on { animation: s5-glow 2.6s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s5 .s5-sheen::after, .s5 .s5-lvlup .s5-fill::after, .s5 .s5-arrow, .s5 .s5-ghost,
+  .s5 .s5-twinkle, .s5 .s5-twinkle-b, .s5 .s5-pip-on { animation: none !important; }
+  .s5 .s5-tilt { transition: none !important; }
+}
+@keyframes s5-sweep {
+  0% { background-position: 130% 0; }
+  45% { background-position: -30% 0; }
+  100% { background-position: -30% 0; }
+}
+@keyframes s5-xp {
+  0% { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+@keyframes s5-pulse {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes s5-ghost {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes s5-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes s5-glow {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(0,0,0,0.5), 0 0 12px rgba(243,220,149,0.45); }
+  50% { box-shadow: 0 0 0 2px rgba(0,0,0,0.5), 0 0 22px rgba(243,220,149,0.9); }
+}
+</style>
+<section class="s5">
+  <div class="s5-vignette"></div>
+
+  <!-- HUD -->
+  <div class="s5-hud">
+    <div class="s5-lv"><span class="s5-lv-k">LV</span><span class="s5-lv-v">36</span></div>
+    <span class="s5-hud-label">Chapter</span>
+    <div class="s5-pips">
+      <div class="s5-pip s5-pip-done"></div>
+      <div class="s5-pip s5-pip-on"></div>
+      <div class="s5-pip"></div>
+      <div class="s5-pip"></div>
+      <div class="s5-pip"></div>
+      <div class="s5-pip"></div>
+      <div class="s5-pip"></div>
+      <div class="s5-pip"></div>
+      <div class="s5-pip"></div>
+    </div>
+    <div class="s5-hud-spacer"></div>
+    <span class="s5-hud-title">Character Sheet</span>
+    <div class="s5-hud-cat">
+      <svg viewBox="0 0 70 52" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="15,8 35,5 55,8" fill="none" stroke="#f3dc95" stroke-width="1.5"/>
+        <g transform="translate(13 32) rotate(-14)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+        <g transform="translate(24 29) rotate(-7)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#3b2a78"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+        <g transform="translate(35 28)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+        <g transform="translate(46 29) rotate(7)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#3b2a78"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+        <g transform="translate(57 32) rotate(14)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+        <polyline points="15,8 17,30 27,30 37,30 47,30 55,31 55,8" fill="none" stroke="#f3dc95" stroke-width="1.5"/>
+        <circle cx="15" cy="8" r="2.5" fill="#fff1c0"/>
+        <circle cx="35" cy="5" r="3" fill="#fff1c0"/>
+        <circle cx="55" cy="8" r="2.5" fill="#fff1c0"/>
+      </svg>
+      <span>Catalog V</span>
+    </div>
+  </div>
+
+  <!-- HERO CARD -->
+  <div class="s5-hero s5-sheen s5-tilt">
+    <div class="s5-face">
+      <div class="s5-nameplate"><span class="s5-name">Brian Jolliffe</span></div>
+      <div class="s5-art">
+        <svg viewBox="0 0 420 476" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="s5-artbg" cx="50%" cy="22%" r="85%">
+              <stop offset="0%" stop-color="#5b48b0"/>
+              <stop offset="45%" stop-color="#26305e"/>
+              <stop offset="100%" stop-color="#0b2a25"/>
+            </radialGradient>
+            <linearGradient id="s5-cape" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a2a86"/>
+              <stop offset="100%" stop-color="#120c2e"/>
+            </linearGradient>
+            <linearGradient id="s5-tunic" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1d8a6e"/>
+              <stop offset="100%" stop-color="#0a3b31"/>
+            </linearGradient>
+            <linearGradient id="s5-goldg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff1c0"/>
+              <stop offset="50%" stop-color="#e2b65a"/>
+              <stop offset="100%" stop-color="#9c7426"/>
+            </linearGradient>
+            <radialGradient id="s5-glowg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.9"/>
+              <stop offset="45%" stop-color="#f3dc95" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#f3dc95" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="s5-holoart" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe9a8"/>
+              <stop offset="30%" stop-color="#9fe6cf"/>
+              <stop offset="55%" stop-color="#9fb6ff"/>
+              <stop offset="80%" stop-color="#d4a8ff"/>
+              <stop offset="100%" stop-color="#ffb6c8"/>
+            </linearGradient>
+            <pattern id="s5-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M0 6 L6 0" fill="none" stroke="#000000" stroke-opacity="0.28" stroke-width="1"/>
+            </pattern>
+            <pattern id="s5-lines" width="6" height="5" patternUnits="userSpaceOnUse">
+              <path d="M0 2.5 L6 2.5" fill="none" stroke="#f3dc95" stroke-opacity="0.07" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="420" height="476" fill="url(#s5-artbg)"/>
+          <rect x="0" y="0" width="420" height="476" fill="url(#s5-lines)"/>
+          <g fill="none" stroke="#f3dc95">
+            <circle cx="210" cy="96" r="62" fill="none" stroke-opacity="0.45" stroke-width="1.5"/>
+            <circle cx="210" cy="96" r="92" fill="none" stroke-opacity="0.30" stroke-width="1.2"/>
+            <circle cx="210" cy="96" r="126" fill="none" stroke-opacity="0.22" stroke-width="1"/>
+            <circle cx="210" cy="96" r="164" fill="none" stroke-opacity="0.15" stroke-width="1"/>
+            <circle cx="210" cy="96" r="206" fill="none" stroke-opacity="0.10" stroke-width="1"/>
+            <circle cx="210" cy="96" r="252" fill="none" stroke-opacity="0.07" stroke-width="1"/>
+          </g>
+          <!-- ground of stacked card edges -->
+          <ellipse cx="210" cy="462" rx="190" ry="34" fill="#061d18"/>
+          <ellipse cx="210" cy="452" rx="160" ry="22" fill="none" stroke="#d9b25a" stroke-opacity="0.5" stroke-width="1.5"/>
+          <ellipse cx="210" cy="444" rx="130" ry="16" fill="none" stroke="#d9b25a" stroke-opacity="0.35" stroke-width="1.5"/>
+          <!-- cape -->
+          <polygon points="168,236 252,236 340,470 80,470" fill="url(#s5-cape)"/>
+          <polygon points="168,236 252,236 340,470 80,470" fill="url(#s5-hatch)"/>
+          <polyline points="80,470 168,236 252,236 340,470" fill="none" stroke="#d9b25a" stroke-width="2.5"/>
+          <!-- tunic -->
+          <polygon points="210,214 156,470 264,470" fill="url(#s5-tunic)"/>
+          <polygon points="210,214 156,470 264,470" fill="url(#s5-hatch)"/>
+          <polyline points="156,470 210,214 264,470" fill="none" stroke="#f3dc95" stroke-opacity="0.7" stroke-width="1.5"/>
+          <rect x="186" y="330" width="48" height="12" fill="url(#s5-goldg)"/>
+          <polygon points="210,326 218,336 210,346 202,336" fill="#0f5c4a" stroke="#fff1c0" stroke-width="1.5"/>
+          <polygon points="210,262 222,278 210,294 198,278" fill="url(#s5-goldg)"/>
+          <!-- arms raised -->
+          <polygon points="160,244 182,238 198,128 184,122" fill="#1d1446" stroke="#d9b25a" stroke-width="2"/>
+          <polygon points="260,244 238,238 222,128 236,122" fill="#1d1446" stroke="#d9b25a" stroke-width="2"/>
+          <!-- pauldrons -->
+          <polygon points="150,258 160,234 210,218 260,234 270,258 210,248" fill="#241a5a" stroke="#d9b25a" stroke-width="2.5"/>
+          <polygon points="160,234 210,218 260,234 210,240" fill="url(#s5-goldg)" fill-opacity="0.55"/>
+          <!-- hood and head -->
+          <polygon points="210,164 240,184 238,224 182,224 180,184" fill="#2a1d6a" stroke="#d9b25a" stroke-width="2"/>
+          <circle cx="210" cy="198" r="21" fill="#f1e3c2"/>
+          <rect x="194" y="194" width="32" height="6" rx="3" fill="#0f5c4a"/>
+          <!-- crystal of stacked cards -->
+          <circle cx="210" cy="84" r="96" fill="url(#s5-glowg)"/>
+          <g transform="translate(210 84) rotate(-20)"><rect x="-31" y="-42" width="62" height="84" rx="8" fill="#3b2a78" stroke="#f3dc95" stroke-width="2"/></g>
+          <g transform="translate(210 84) rotate(-7)"><rect x="-31" y="-42" width="62" height="84" rx="8" fill="#0f5c4a" stroke="#f3dc95" stroke-width="2"/></g>
+          <g transform="translate(210 84) rotate(7)"><rect x="-31" y="-42" width="62" height="84" rx="8" fill="#5b46b0" stroke="#f3dc95" stroke-width="2"/></g>
+          <g transform="translate(210 84) rotate(0)">
+            <rect x="-31" y="-42" width="62" height="84" rx="8" fill="#f8f1df" stroke="#d9b25a" stroke-width="2.5"/>
+            <rect x="-24" y="-35" width="48" height="30" rx="4" fill="url(#s5-holoart)"/>
+            <polygon points="0,-30 9,-20 0,-10 -9,-20" fill="#ffffff" fill-opacity="0.8"/>
+            <rect x="-24" y="2" width="32" height="5" rx="2.5" fill="#c9b68a"/>
+            <circle cx="18" cy="4.5" r="4" fill="#d9b25a"/>
+            <rect x="-24" y="14" width="32" height="5" rx="2.5" fill="#c9b68a"/>
+            <circle cx="18" cy="16.5" r="4" fill="#d9b25a"/>
+            <rect x="-24" y="26" width="24" height="5" rx="2.5" fill="#c9b68a"/>
+            <circle cx="18" cy="28.5" r="4" fill="#d9b25a"/>
+          </g>
+          <polygon points="210,8 274,84 210,160 146,84" fill="#ffffff" fill-opacity="0.06" stroke="#fff1c0" stroke-width="2"/>
+          <polyline points="146,84 210,60 274,84" fill="none" stroke="#fff1c0" stroke-opacity="0.6" stroke-width="1.2"/>
+          <polyline points="210,8 210,60" fill="none" stroke="#fff1c0" stroke-opacity="0.6" stroke-width="1.2"/>
+          <!-- hands -->
+          <circle cx="191" cy="124" r="10" fill="url(#s5-goldg)" stroke="#4a330c" stroke-width="1.5"/>
+          <circle cx="229" cy="124" r="10" fill="url(#s5-goldg)" stroke="#4a330c" stroke-width="1.5"/>
+          <!-- sparks -->
+          <polygon points="104,52 108,64 120,68 108,72 104,84 100,72 88,68 100,64" fill="#fff1c0"/>
+          <polygon points="318,40 321,49 330,52 321,55 318,64 315,55 306,52 315,49" fill="#fff1c0"/>
+          <polygon points="330,140 332,146 338,148 332,150 330,156 328,150 322,148 328,146" fill="#9fe6cf"/>
+          <polygon points="86,150 88,156 94,158 88,160 86,166 84,160 78,158 84,156" fill="#d4a8ff"/>
+        </svg>
+      </div>
+      <div class="s5-typeline">
+        <span class="s5-type-a">Product Manager <b>·</b></span>
+        <span class="s5-type-b">Catalog, Commerce and AI</span>
+      </div>
+      <div class="s5-hero-foot">
+        <span class="s5-rarity"><span class="s5-rarity-gem"></span>LEGENDARY</span>
+        <span class="s5-foot-r">Hero · 36 / 36</span>
+      </div>
+    </div>
+    <div class="s5-gem">
+      <div class="s5-gem-out"></div>
+      <div class="s5-gem-in"><span class="s5-gem-k">LV</span><span class="s5-gem-v">36</span></div>
+    </div>
+  </div>
+
+  <!-- STAT BLOCK -->
+  <div class="s5-stats s5-tilt">
+    <div class="s5-stats-face">
+      <div class="s5-stats-head">
+        <span class="s5-stats-title">Attributes</span>
+        <span class="s5-stats-sub">Power</span>
+      </div>
+      <div class="s5-rows">
+        <div class="s5-row s5-sig" style="--v:95">
+          <div class="s5-rowtop"><span class="s5-label">Problem Solving</span><span class="s5-tag s5-tag-sig"><span class="s5-star"></span>SIGNATURE</span><span class="s5-val">95</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row s5-sig" style="--v:95">
+          <div class="s5-rowtop"><span class="s5-label">Curiosity</span><span class="s5-tag s5-tag-sig"><span class="s5-star"></span>SIGNATURE</span><span class="s5-val">95</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row" style="--v:90">
+          <div class="s5-rowtop"><span class="s5-label">Catalog and Commerce Data</span><span class="s5-val">90</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row" style="--v:88">
+          <div class="s5-rowtop"><span class="s5-label">Product Sense</span><span class="s5-val">88</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row" style="--v:88">
+          <div class="s5-rowtop"><span class="s5-label">Data-Driven Decisions</span><span class="s5-val">88</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row" style="--v:85">
+          <div class="s5-rowtop"><span class="s5-label">AI Product Building</span><span class="s5-val">85</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row" style="--v:75">
+          <div class="s5-rowtop"><span class="s5-label">Partner and Stakeholder Leadership</span><span class="s5-val">75</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row" style="--v:72">
+          <div class="s5-rowtop"><span class="s5-label">Go-to-Market</span><span class="s5-val">72</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row s5-lvlup" style="--v:60">
+          <div class="s5-rowtop"><span class="s5-label">Evals at Scale</span><span class="s5-tag s5-tag-lvl"><span class="s5-arrow"></span>LEVELLING UP</span><span class="s5-val">60</span></div>
+          <div class="s5-track"><div class="s5-ghost"></div><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+        <div class="s5-row s5-low" style="--v:40">
+          <div class="s5-rowtop"><span class="s5-label">Software Engineering</span><span class="s5-tag s5-tag-self">self-taught</span><span class="s5-val">40</span></div>
+          <div class="s5-track"><div class="s5-fill"></div><div class="s5-ticks"></div><div class="s5-gemcap"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATALOG MOTIF -->
+  <div class="s5-catalog">
+    <div class="s5-cat-head">
+      <span class="s5-cat-title">Product Catalog</span>
+      <span class="s5-tierpill">Tier V</span>
+    </div>
+    <svg class="s5-cat-svg" viewBox="-10 0 440 296" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="s5-cardshadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+        </filter>
+        <filter id="s5-softglow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="s5-cardface" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fbf5e6"/>
+          <stop offset="100%" stop-color="#ece0c2"/>
+        </linearGradient>
+        <linearGradient id="s5-holocat" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffe9a8"/>
+          <stop offset="35%" stop-color="#9fe6cf"/>
+          <stop offset="65%" stop-color="#9fb6ff"/>
+          <stop offset="100%" stop-color="#d4a8ff"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="210" cy="268" rx="200" ry="20" fill="#000000" fill-opacity="0.25"/>
+      <g filter="url(#s5-cardshadow)">
+        <g transform="translate(46 178) rotate(-12)">
+          <rect x="-39" y="-60" width="78" height="120" rx="9" fill="url(#s5-cardface)" stroke="#b8934a" stroke-width="2"/>
+          <rect x="-34" y="-55" width="68" height="110" rx="6" fill="none" stroke="#d9c79a" stroke-width="1"/>
+          <rect x="-31" y="-50" width="62" height="40" rx="4" fill="#0f5c4a"/>
+          <circle cx="0" cy="-30" r="11" fill="#f5eddb" fill-opacity="0.85"/>
+          <rect x="-31" y="1" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="4" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="19" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="22" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="37" width="36" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="40" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(128 160) rotate(-6)">
+          <rect x="-39" y="-60" width="78" height="120" rx="9" fill="url(#s5-cardface)" stroke="#b8934a" stroke-width="2"/>
+          <rect x="-34" y="-55" width="68" height="110" rx="6" fill="none" stroke="#d9c79a" stroke-width="1"/>
+          <rect x="-31" y="-50" width="62" height="40" rx="4" fill="#3b2a78"/>
+          <polygon points="0,-44 13,-22 -13,-22" fill="#f5eddb" fill-opacity="0.85"/>
+          <rect x="-31" y="1" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="4" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="19" width="40" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="22" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="37" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="40" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(292 160) rotate(6)">
+          <rect x="-39" y="-60" width="78" height="120" rx="9" fill="url(#s5-cardface)" stroke="#b8934a" stroke-width="2"/>
+          <rect x="-34" y="-55" width="68" height="110" rx="6" fill="none" stroke="#d9c79a" stroke-width="1"/>
+          <rect x="-31" y="-50" width="62" height="40" rx="4" fill="#3b2a78"/>
+          <rect x="-11" y="-41" width="22" height="22" rx="3" fill="#f5eddb" fill-opacity="0.85"/>
+          <rect x="-31" y="1" width="40" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="4" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="19" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="22" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="37" width="40" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="40" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(374 178) rotate(12)">
+          <rect x="-39" y="-60" width="78" height="120" rx="9" fill="url(#s5-cardface)" stroke="#b8934a" stroke-width="2"/>
+          <rect x="-34" y="-55" width="68" height="110" rx="6" fill="none" stroke="#d9c79a" stroke-width="1"/>
+          <rect x="-31" y="-50" width="62" height="40" rx="4" fill="#0f5c4a"/>
+          <polygon points="0,-44 11,-30 0,-16 -11,-30" fill="#f5eddb" fill-opacity="0.85"/>
+          <rect x="-31" y="1" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="4" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="19" width="36" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="22" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="37" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="40" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(210 152)">
+          <rect x="-39" y="-60" width="78" height="120" rx="9" fill="url(#s5-cardface)" stroke="#d9b25a" stroke-width="2.5"/>
+          <rect x="-34" y="-55" width="68" height="110" rx="6" fill="none" stroke="#d9c79a" stroke-width="1"/>
+          <rect x="-31" y="-50" width="62" height="40" rx="4" fill="url(#s5-holocat)"/>
+          <polygon points="0,-46 4,-34 16,-30 4,-26 0,-14 -4,-26 -16,-30 -4,-34" fill="#ffffff" fill-opacity="0.9"/>
+          <rect x="-31" y="1" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="4" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="19" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="22" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+          <rect x="-31" y="37" width="46" height="6" rx="3" fill="#cdbb8f"/><circle cx="28" cy="40" r="5" fill="#d9b25a" stroke="#7a5a1a" stroke-width="1.2"/>
+        </g>
+      </g>
+      <!-- constellation linking attribute rows -->
+      <g filter="url(#s5-softglow)">
+        <polyline points="52,58 140,34 226,22 312,40 392,70" fill="none" stroke="#f3dc95" stroke-width="2"/>
+        <g fill="none" stroke="#f3dc95" stroke-width="1.5" stroke-dasharray="3 5" stroke-opacity="0.75">
+          <line x1="52" y1="58" x2="74.2" y2="176.1" fill="none"/>
+          <line x1="140" y1="34" x2="156.3" y2="161.1" fill="none"/>
+          <line x1="226" y1="22" x2="238" y2="156" fill="none"/>
+          <line x1="312" y1="40" x2="319.5" y2="166.9" fill="none"/>
+          <line x1="392" y1="70" x2="400.6" y2="187.7" fill="none"/>
+        </g>
+        <polyline points="74.2,176.1 156.3,161.1 238,174 319.5,166.9 396.8,205.3" fill="none" stroke="#fff1c0" stroke-width="2.2"/>
+        <polyline points="81.7,211.3 160.1,196.9 238,192 315.7,202.7 393.1,222.9" fill="none" stroke="#fff1c0" stroke-width="2.2"/>
+        <polyline points="238,156 238,192" fill="none" stroke="#fff1c0" stroke-width="2.2"/>
+        <polyline points="78,193.7 156.3,161.1" fill="none" stroke="#fff1c0" stroke-opacity="0.7" stroke-width="1.5"/>
+        <polyline points="317.6,184.8 393.1,222.9" fill="none" stroke="#fff1c0" stroke-opacity="0.7" stroke-width="1.5"/>
+      </g>
+      <g fill="#fffbe8">
+        <circle cx="74.2" cy="176.1" r="3.5" fill="#fffbe8"/><circle cx="156.3" cy="161.1" r="3.5" fill="#fffbe8"/><circle cx="238" cy="174" r="3.5" fill="#fffbe8"/><circle cx="319.5" cy="166.9" r="3.5" fill="#fffbe8"/><circle cx="396.8" cy="205.3" r="3.5" fill="#fffbe8"/>
+        <circle cx="81.7" cy="211.3" r="3.5" fill="#fffbe8"/><circle cx="160.1" cy="196.9" r="3.5" fill="#fffbe8"/><circle cx="238" cy="192" r="3.5" fill="#fffbe8"/><circle cx="315.7" cy="202.7" r="3.5" fill="#fffbe8"/><circle cx="393.1" cy="222.9" r="3.5" fill="#fffbe8"/>
+        <circle cx="238" cy="156" r="3.5" fill="#fffbe8"/>
+      </g>
+      <g class="s5-twinkle">
+        <polygon points="52,48 55,55 62,58 55,61 52,68 49,61 42,58 49,55" fill="#fff1c0"/>
+        <polygon points="226,8 230,18 240,22 230,26 226,36 222,26 212,22 222,18" fill="#ffffff"/>
+        <polygon points="392,60 395,67 402,70 395,73 392,80 389,73 382,70 389,67" fill="#fff1c0"/>
+      </g>
+      <g class="s5-twinkle-b">
+        <polygon points="140,25 143,31 149,34 143,37 140,43 137,37 131,34 137,31" fill="#d4a8ff"/>
+        <polygon points="312,31 315,37 321,40 315,43 312,49 309,43 303,40 309,37" fill="#9fe6cf"/>
+      </g>
+    </svg>
+    <div class="s5-strip">
+      <div class="s5-tier">
+        <svg viewBox="0 0 70 52" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(35 28)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+        </svg>
+        <span>I</span>
+      </div>
+      <div class="s5-tier">
+        <svg viewBox="0 0 70 52" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(29 29) rotate(-8)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(41 29) rotate(8)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#3b2a78"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+        </svg>
+        <span>II</span>
+      </div>
+      <div class="s5-tier">
+        <svg viewBox="0 0 70 52" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(23 30) rotate(-10)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(35 27)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#3b2a78"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(47 30) rotate(10)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <polyline points="26,31 37,28 50,32" fill="none" stroke="#f3dc95" stroke-width="1.5"/>
+        </svg>
+        <span>III</span>
+      </div>
+      <div class="s5-tier">
+        <svg viewBox="0 0 70 52" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(18 31) rotate(-12)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(29 28) rotate(-4)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#3b2a78"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(41 28) rotate(4)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(52 31) rotate(12)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#3b2a78"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <polyline points="21,32 31,29 43,29 55,33" fill="none" stroke="#f3dc95" stroke-width="1.5"/>
+          <polyline points="35,7 31,29" fill="none" stroke="#f3dc95" stroke-width="1"/>
+          <circle cx="35" cy="7" r="2.5" fill="#fff1c0"/>
+        </svg>
+        <span>IV</span>
+      </div>
+      <div class="s5-tier s5-tier-on">
+        <svg viewBox="0 0 70 52" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="15,8 35,5 55,8" fill="none" stroke="#f3dc95" stroke-width="1.5"/>
+          <g transform="translate(13 32) rotate(-14)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(24 29) rotate(-7)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#3b2a78"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(35 28)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#d4a8ff"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(46 29) rotate(7)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#3b2a78"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <g transform="translate(57 32) rotate(14)"><rect x="-7" y="-10" width="14" height="20" rx="2.5" fill="#f5eddb"/><rect x="-5" y="-8" width="10" height="7" rx="1" fill="#0f5c4a"/><rect x="-5" y="1" width="10" height="2" fill="#b9a77a"/><rect x="-5" y="5" width="7" height="2" fill="#b9a77a"/></g>
+          <polyline points="15,8 17,30 27,30 37,30 47,30 55,31 55,8" fill="none" stroke="#f3dc95" stroke-width="1.5"/>
+          <polyline points="35,5 37,30" fill="none" stroke="#f3dc95" stroke-width="1"/>
+          <circle cx="15" cy="8" r="2.5" fill="#fff1c0"/>
+          <circle cx="35" cy="5" r="3" fill="#ffffff"/>
+          <circle cx="55" cy="8" r="2.5" fill="#fff1c0"/>
+        </svg>
+        <span>V</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOSS CARD -->
+  <div class="s5-boss s5-sheen s5-tilt">
+    <div class="s5-boss-face">
+      <div class="s5-boss-top"><span class="s5-boss-tag">BOSS</span><span class="s5-skull"></span></div>
+      <svg viewBox="0 0 180 124" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="s5-bossglow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff3b4a" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#ff3b4a" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="s5-blur" x="-50%" y="-200%" width="200%" height="500%">
+            <feGaussianBlur stdDeviation="2.5"/>
+          </filter>
+        </defs>
+        <ellipse cx="90" cy="64" rx="86" ry="60" fill="url(#s5-bossglow)"/>
+        <path d="M18 124 L18 50 Q90 -8 162 50 L162 124 Z" fill="#2a0a12" stroke="#7a1622" stroke-width="2"/>
+        <rect x="30" y="40" width="4" height="84" fill="#4a0f1a"/>
+        <rect x="46" y="28" width="4" height="96" fill="#4a0f1a"/>
+        <rect x="130" y="28" width="4" height="96" fill="#4a0f1a"/>
+        <rect x="146" y="40" width="4" height="84" fill="#4a0f1a"/>
+        <polygon points="40,80 12,96 14,105 44,92" fill="#050304" stroke="#b3202f" stroke-width="1.5"/>
+        <polygon points="140,80 168,96 166,105 136,92" fill="#050304" stroke="#b3202f" stroke-width="1.5"/>
+        <polygon points="52,62 28,46 40,74" fill="#050304" stroke="#b3202f" stroke-width="1.5"/>
+        <polygon points="128,62 152,46 140,74" fill="#050304" stroke="#b3202f" stroke-width="1.5"/>
+        <polygon points="90,8 118,30 128,62 146,72 140,124 40,124 34,72 52,62 62,30" fill="#050304" stroke="#b3202f" stroke-width="1.8"/>
+        <polygon points="90,18 108,32 104,54 76,54 72,32" fill="#14080c" stroke="#5a0d17" stroke-width="1"/>
+        <rect x="74" y="36" width="32" height="6" rx="3" fill="#ff3b4a" filter="url(#s5-blur)"/>
+        <rect x="76" y="37" width="28" height="4" rx="2" fill="#ffb3b8"/>
+        <polyline points="90,98 90,124" fill="none" stroke="#b3202f" stroke-opacity="0.7" stroke-width="1.5"/>
+        <polyline points="76,92 64,108 64,124" fill="none" stroke="#b3202f" stroke-opacity="0.6" stroke-width="1.5"/>
+        <polyline points="104,92 116,108 116,124" fill="none" stroke="#b3202f" stroke-opacity="0.6" stroke-width="1.5"/>
+        <polygon points="90,76 99,87 90,98 81,87" fill="#b3202f"/>
+        <polygon points="90,81 95,87 90,93 85,87" fill="#ff7a84"/>
+      </svg>
+      <div class="s5-boss-name">The Agent<br/>at the Gate</div>
+    </div>
+  </div>
+
+  <!-- TROPHY -->
+  <div class="s5-trophy s5-sheen s5-tilt">
+    <div class="s5-trophy-face">
+      <span class="s5-trophy-tag">ACHIEVEMENT</span>
+      <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s5-medal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff1c0"/>
+            <stop offset="45%" stop-color="#e2b65a"/>
+            <stop offset="100%" stop-color="#8a6420"/>
+          </linearGradient>
+        </defs>
+        <polygon points="34,70 24,94 35,89 41,96 47,78" fill="#0f5c4a" stroke="#f3dc95" stroke-width="1"/>
+        <polygon points="62,70 72,94 61,89 55,96 49,78" fill="#3b2a78" stroke="#f3dc95" stroke-width="1"/>
+        <circle cx="48" cy="44" r="40" fill="url(#s5-medal)" stroke="#4a330c" stroke-width="1.5"/>
+        <circle cx="48" cy="44" r="31" fill="#2a1f4a" stroke="#fff1c0" stroke-width="1.5"/>
+        <circle cx="48" cy="8" r="2" fill="#fff8de"/><circle cx="66" cy="12.8" r="2" fill="#fff8de"/><circle cx="79.2" cy="26" r="2" fill="#fff8de"/><circle cx="84" cy="44" r="2" fill="#fff8de"/><circle cx="79.2" cy="62" r="2" fill="#fff8de"/><circle cx="66" cy="75.2" r="2" fill="#fff8de"/><circle cx="48" cy="80" r="2" fill="#fff8de"/><circle cx="30" cy="75.2" r="2" fill="#fff8de"/><circle cx="16.8" cy="62" r="2" fill="#fff8de"/><circle cx="12" cy="44" r="2" fill="#fff8de"/><circle cx="16.8" cy="26" r="2" fill="#fff8de"/><circle cx="30" cy="12.8" r="2" fill="#fff8de"/>
+        <polygon points="48,22 53.9,37.9 70.8,38.6 57.5,49.1 62.1,65.4 48,56 33.9,65.4 38.5,49.1 25.2,38.6 42.1,37.9" fill="url(#s5-medal)" stroke="#fff1c0" stroke-width="1"/>
+      </svg>
+      <div class="s5-trophy-txt">Launched a<br/><b>$XXM+</b> product<br/>from zero</div>
+    </div>
+  </div>
+</section>

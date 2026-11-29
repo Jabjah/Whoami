@@ -1,0 +1,43 @@
+/* Shared screen frame: the area below the HUD, above the nav controls. */
+.screen {
+  position: absolute;
+  inset: 100px 0 0 0;
+  padding: 36px 64px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: screen-in var(--dur-med) var(--ease-out);
+}
+
+.screen--full {
+  inset: 0;
+  padding: 64px;
+}
+
+.screen__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-dim);
+}
+
+.screen__hint {
+  position: absolute;
+  left: 64px;
+  bottom: 30px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text-dim);
+}
+
+.screen__step {
+  animation: screen-in var(--dur-med) var(--ease-out);
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

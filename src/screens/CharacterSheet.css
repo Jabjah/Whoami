@@ -1,0 +1,30 @@
+.character {
+  flex-direction: row;
+  align-items: center;
+  gap: 64px;
+}
+
+.character__hero {
+  flex: none;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.character__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-lg);
+}
+
+.character__class {
+  font-size: var(--fs-xs);
+  color: var(--color-text-dim);
+}
+
+.character__stats {
+  flex: 1;
+}

@@ -1,0 +1,268 @@
+.chapter {
+  gap: 24px;
+}
+
+.chapter__header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.chapter__company {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--chapter-accent);
+}
+
+.chapter__role {
+  font-size: var(--fs-sm);
+  color: var(--color-text-dim);
+}
+
+.chapter__role--promoted {
+  padding: 4px 14px;
+  border: var(--border-width) solid var(--chapter-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+
+.chapter__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 48px;
+}
+
+.chapter__hero {
+  flex: none;
+  width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chapter__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chapter__label {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-lg);
+  line-height: 1.15;
+}
+
+/* ---------- step 0: scene */
+.chapter__scene {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.chapter__card .panel__title {
+  color: var(--chapter-accent);
+}
+
+/* ---------- step 1: quest complete + party */
+.chapter__quest {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chapter__visuals {
+  display: grid;
+  gap: 32px;
+  margin-top: 8px;
+}
+.chapter__visuals--n1 {
+  grid-template-columns: minmax(0, 500px);
+  justify-content: center;
+}
+.chapter__visuals--n2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chapter__visual {
+  min-width: 0;
+}
+
+.chapter__party {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.chapter__party-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---------- chapter 3 step 1: three beats (full width) */
+.chapter__beats-step {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chapter__beats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.chapter__beats > li {
+  display: flex;
+}
+
+.chapter__beat {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.chapter__beat:hover,
+.chapter__beat.is-open {
+  border-color: var(--chapter-accent);
+}
+
+.chapter__beat-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--chapter-accent);
+  color: var(--color-accent-contrast);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+
+.chapter__beat-label {
+  min-height: 2.3em;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-md);
+  line-height: 1.15;
+}
+
+.chapter__beat-visual {
+  display: block;
+  width: 100%;
+}
+
+.chapter__beat-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-tag-bg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- step 2: boss */
+.chapter__boss {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+
+.chapter__boss-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chapter__boss-name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-xl);
+  line-height: 1.05;
+}
+
+/* ---------- step 3: level up */
+.chapter__levelup {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chapter__levelup-top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.chapter__levelup-outcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chapter__levelup-outcome .chapter__label {
+  font-size: var(--fs-md);
+}
+
+.chapter__levelup-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 24px;
+  border: var(--border-width) solid var(--chapter-accent);
+  border-radius: var(--radius-md);
+  animation: chapter-pop var(--dur-med) var(--ease-out);
+}
+
+.chapter__levelup-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-md);
+  color: var(--chapter-accent);
+  text-transform: uppercase;
+}
+
+.chapter__levelup-levels {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.chapter__skills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chapter__skills .badge--chip {
+  padding: 6px 14px;
+  font-size: var(--fs-xs);
+}
+
+@keyframes chapter-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}

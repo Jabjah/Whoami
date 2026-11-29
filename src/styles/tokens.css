@@ -1,0 +1,86 @@
+/*
+ * Theme tokens. EVERY theme-dependent value (colour, font, radius, border,
+ * shadow, type scale, motion timing, art fills) lives here and only here.
+ * A re-skin = replace these values + swap the components in src/art/.
+ *
+ * Current values are a neutral placeholder: dark background, light text, one accent.
+ */
+:root {
+  /* Surfaces and text */
+  --color-bg: #101218;
+  --color-letterbox: #000000;
+  --color-surface: #1a1d26;
+  --color-surface-2: #242835;
+  --color-border: #3a3f50;
+  --color-text: #f2f3f7;
+  --color-text-dim: #a4a9ba;
+  --color-scrim: rgba(6, 7, 10, 0.78);
+
+  /* Accent (one) and per-chapter accents (placeholders: all derive from the accent) */
+  --color-accent: #f5c542;
+  --color-accent-contrast: #15161c;
+  --color-accent-1: var(--color-accent);
+  --color-accent-2: var(--color-accent);
+  --color-accent-3: var(--color-accent);
+
+  /* Stat bars */
+  --color-stat-track: #2b2f3c;
+  --color-stat-fill: #c9ccd6;
+  --color-stat-fill-top: var(--color-accent);
+  --color-stat-fill-unlocked: var(--color-accent);
+  --color-xp-shimmer: rgba(255, 255, 255, 0.55);
+  --color-tag-bg: #2f3444;
+  --color-tag-text: var(--color-text);
+
+  /* Typography (system stacks only: no external font requests) */
+  --font-display: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --fw-display: 800;
+  --fw-body: 500;
+  --letter-display: 0.01em;
+
+  /* Type scale (logical px on the 1600x900 stage; nothing under 20) */
+  --fs-xs: 20px;
+  --fs-sm: 24px;
+  --fs-md: 30px;
+  --fs-lg: 40px;
+  --fs-xl: 56px;
+  --fs-xxl: 88px;
+  --fs-hero: 120px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --border-width: 2px;
+  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.45);
+
+  /* Motion (short; zeroed under prefers-reduced-motion in global.css) */
+  --dur-fast: 150ms;
+  --dur-med: 350ms;
+  --dur-slow: 700ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Art placeholder fills (illustrators replace src/art/* and these) */
+  --art-line: #0b0c10;
+  --art-skin: #e8b996;
+  --art-hair: #5a3d2b;
+  --art-outfit: #4a6fa5;
+  --art-outfit-2: #2e4a75;
+  --art-gear: #c9ccd6;
+  --art-aura: var(--color-accent);
+  --art-card: #e9ecf3;
+  --art-card-ink: #3a3f50;
+  --art-crystal: var(--color-accent);
+  --art-boss: #6b2f3a;
+  --art-boss-eye: #ffdf5e;
+  --art-boss-defeated: #4a4d57;
+  --art-icon: var(--color-text);
+  --art-icon-accent: var(--color-accent);
+  --art-flow: var(--color-accent);
+  --art-purple-1: #6a3d9a;
+  --art-purple-2: #8e5cc4;
+  --art-purple-3: #b18ae0;
+  --art-good: #5ccf8f;
+}

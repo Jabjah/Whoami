@@ -1,0 +1,78 @@
+.final {
+  justify-content: center;
+}
+
+.final__pov {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+}
+
+.final__boss {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.final__caption {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.final__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.final__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-lg);
+  line-height: 1.15;
+}
+
+.final__qualities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.final__qualities li {
+  padding: 6px 16px;
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.final__next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.final__continued {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-xxl);
+  line-height: 1;
+}
+
+.final__sub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+}

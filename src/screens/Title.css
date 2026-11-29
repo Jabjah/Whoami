@@ -1,0 +1,41 @@
+.title {
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.title__art {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.title__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-hero);
+  letter-spacing: var(--letter-display);
+  line-height: 1;
+}
+
+.title__class {
+  font-size: var(--fs-md);
+  color: var(--color-text-dim);
+}
+
+.title__start {
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  animation: title-blink 1.2s steps(2, jump-none) infinite;
+}
+
+@keyframes title-blink {
+  50% {
+    opacity: 0.2;
+  }
+}

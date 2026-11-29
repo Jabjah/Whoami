@@ -1,0 +1,173 @@
+/* Signature visuals. Placeholder styling; every colour/font comes from tokens.css. */
+
+.vis {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.vis__paper {
+  fill: var(--art-card);
+  stroke: var(--art-line);
+  stroke-width: 2;
+}
+.vis__ink-line {
+  fill: none;
+  stroke: var(--art-card-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis__accent {
+  fill: var(--art-flow);
+}
+.vis__box {
+  fill: var(--color-surface-2);
+  stroke: var(--art-flow);
+  stroke-width: 3;
+}
+.vis__box--dim {
+  stroke: var(--color-border);
+}
+.vis__arrow {
+  fill: none;
+  stroke: var(--color-text-dim);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis__label {
+  fill: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+.vis__label--small {
+  font-size: 20px;
+}
+.vis__label--dim {
+  fill: var(--color-text-dim);
+}
+
+/* ---------- SlideBuilder */
+.vis-slide__csv {
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
+}
+.vis-slide.is-on .vis-slide__csv {
+  transform: translateX(40px);
+  opacity: 0.45;
+}
+.vis-slide__out {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity var(--dur-med) var(--ease-out) 300ms, transform var(--dur-med) var(--ease-out) 300ms;
+}
+.vis-slide.is-on .vis-slide__out {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- PurpleCollapse */
+.vis-purple__word {
+  fill: var(--art-purple-3);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
+}
+.vis-purple.is-on .vis-purple__word {
+  transform: translate(var(--dx), var(--dy)) scale(0.2);
+  opacity: 0;
+}
+.vis-purple__family {
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out) 650ms;
+}
+.vis-purple.is-on .vis-purple__family {
+  opacity: 1;
+}
+.vis-purple__swatch {
+  stroke: var(--art-line);
+  stroke-width: 2;
+}
+.vis-purple__swatch--1 {
+  fill: var(--art-purple-1);
+}
+.vis-purple__swatch--2 {
+  fill: var(--art-purple-2);
+}
+.vis-purple__swatch--3 {
+  fill: var(--art-purple-3);
+}
+
+/* ---------- MatchConfidence */
+.vis-match__link {
+  fill: none;
+  stroke: var(--art-good);
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+}
+.vis-match.is-on .vis-match__link {
+  stroke-dashoffset: 0;
+}
+.vis-match__chip {
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out) 500ms;
+}
+.vis-match.is-on .vis-match__chip {
+  opacity: 1;
+}
+.vis-match__chip rect {
+  fill: var(--art-good);
+}
+.vis-match__score {
+  fill: var(--art-line);
+}
+
+/* ---------- MigrationFlow */
+.vis-migrate__dot {
+  fill: var(--art-flow);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.vis-migrate.is-on .vis-migrate__dot {
+  transform: translateX(250px);
+}
+
+/* ---------- InsightPipeline */
+.vis-pipeline__stage {
+  opacity: 0.35;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+.vis-pipeline.is-on .vis-pipeline__stage {
+  opacity: 1;
+}
+.vis-pipeline__node {
+  fill: var(--color-surface-2);
+  stroke: var(--art-flow);
+  stroke-width: 4;
+}
+.vis-pipeline__glyph {
+  fill: var(--art-flow);
+}
+.vis-pipeline__mark {
+  fill: none;
+  stroke: var(--art-good);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- CreativeFanOut */
+.vis-fan__frame {
+  transform: translate(var(--dx), var(--dy)) scale(0.6);
+  opacity: 0;
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+}
+.vis-fan.is-on .vis-fan__frame {
+  transform: none;
+  opacity: 1;
+}
+.vis-fan__ratio {
+  fill: var(--art-line);
+}

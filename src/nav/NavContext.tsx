@@ -1,0 +1,138 @@
+import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
+import { initialState, navReducer, toHash, type NavState } from './navModel';
+import { screenAt, type ScreenDef, type ScreenId } from './screens';
+
+export interface Nav {
+  screenId: ScreenId;
+  screen: ScreenDef;
+  index: number;
+  step: number;
+  expanded: boolean;
+  expandedBeat: number | null;
+  hintsVisible: boolean;
+  next: () => void;
+  prev: () => void;
+  goTo: (id: ScreenId, step?: number) => void;
+  toggleExpand: () => void;
+  openBeat: (index: number) => void;
+  collapse: () => void;
+  toggleSide: () => void;
+  toggleHints: () => void;
+}
+
+const NavContext = createContext<Nav | null>(null);
+
+function isTypingTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+  );
+}
+
+export function NavProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(navReducer, window.location.hash, initialState);
+
+  const actions = useMemo(
+    () => ({
+      next: () => dispatch({ type: 'next' }),
+      prev: () => dispatch({ type: 'prev' }),
+      goTo: (id: ScreenId, step?: number) => dispatch({ type: 'goTo', id, step }),
+      toggleExpand: () => dispatch({ type: 'toggleExpand' }),
+      openBeat: (index: number) => dispatch({ type: 'openBeat', index }),
+      collapse: () => dispatch({ type: 'collapse' }),
+      toggleSide: () => dispatch({ type: 'toggleSide' }),
+      toggleHints: () => dispatch({ type: 'toggleHints' }),
+    }),
+    [],
+  );
+
+  // Keep the hash in sync with the position (replace, so history is not flooded).
+  useEffect(() => {
+    const hash = toHash(state);
+    if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
+  }, [state.index, state.step]);
+
+  // Manual hash edits / pasted deep links.
+  useEffect(() => {
+    const onHash = () => dispatch({ type: 'fromHash', hash: window.location.hash });
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Presenter keyboard controls.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
+      // Let a focused button handle its own Enter / Space activation.
+      if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof HTMLButtonElement) return;
+
+      let handled = true;
+      switch (e.key) {
+        case 'ArrowRight':
+        case ' ':
+        case 'PageDown':
+        case 'Enter':
+          dispatch({ type: 'next' });
+          break;
+        case 'ArrowLeft':
+        case 'PageUp':
+          dispatch({ type: 'prev' });
+          break;
+        case 'e':
+        case 'E':
+        case 'ArrowDown':
+          dispatch({ type: 'toggleExpand' });
+          break;
+        case 'Escape':
+        case 'ArrowUp':
+          dispatch({ type: 'collapse' });
+          break;
+        case '1':
+        case '2':
+        case '3':
+          dispatch({ type: 'openBeat', index: Number(e.key) - 1 });
+          break;
+        case 's':
+        case 'S':
+          dispatch({ type: 'toggleSide' });
+          break;
+        case 'Home':
+          dispatch({ type: 'goTo', id: 'title' });
+          break;
+        case 'h':
+        case 'H':
+          dispatch({ type: 'toggleHints' });
+          break;
+        default:
+          handled = false;
+      }
+      if (handled) e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const value = useMemo<Nav>(() => {
+    const screen = screenAt(state.index);
+    return {
+      screenId: screen.id,
+      screen,
+      index: state.index,
+      step: state.step,
+      expanded: state.expanded,
+      expandedBeat: state.expandedBeat,
+      hintsVisible: state.hintsVisible,
+      ...actions,
+    };
+  }, [state, actions]);
+
+  return <NavContext.Provider value={value}>{children}</NavContext.Provider>;
+}
+
+export function useNav(): Nav {
+  const nav = useContext(NavContext);
+  if (!nav) throw new Error('useNav must be used inside <NavProvider>');
+  return nav;
+}
+
+export type { NavState };

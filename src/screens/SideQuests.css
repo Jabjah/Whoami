@@ -1,0 +1,19 @@
+.side-quests {
+  justify-content: center;
+}
+
+.side-quests__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 250px;
+  gap: 28px;
+}
+
+.side-quests__grid > li {
+  display: flex;
+}
+
+.side-quests__grid .badge {
+  flex: 1;
+  font-size: var(--fs-md);
+}

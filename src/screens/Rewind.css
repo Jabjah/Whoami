@@ -1,0 +1,45 @@
+.rewind__banner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-xl);
+  color: var(--color-accent);
+}
+
+.rewind__symbol {
+  display: inline-block;
+  animation: rewind-spin 0.6s linear infinite;
+}
+
+.rewind--drained .rewind__symbol {
+  animation: none;
+  opacity: 0.4;
+}
+
+.rewind__body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.rewind__hero {
+  flex: none;
+  width: 400px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+}
+
+.rewind__stats {
+  flex: 1;
+}
+
+@keyframes rewind-spin {
+  50% {
+    transform: translateX(-10px);
+  }
+}

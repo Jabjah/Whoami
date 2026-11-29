@@ -1,0 +1,19 @@
+.stage-frame {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-letterbox);
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  cursor: default;
+  user-select: none;
+}

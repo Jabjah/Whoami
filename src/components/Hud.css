@@ -1,0 +1,101 @@
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 40px;
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.hud__level {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 150px;
+  padding: 8px 18px;
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+}
+
+.hud__level-prefix {
+  font-size: var(--fs-xs);
+  color: var(--color-text-dim);
+}
+
+.hud__level-value {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__motif {
+  display: flex;
+  width: 72px;
+  height: 72px;
+}
+
+.hud__name {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+
+.hud__company {
+  color: var(--color-accent);
+}
+
+.hud__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud__pip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 10px;
+  transition: min-width var(--dur-med) var(--ease-out);
+}
+
+.hud__pip.is-done {
+  background: var(--color-text-dim);
+  border-color: var(--color-text-dim);
+}
+
+.hud__pip.is-current {
+  border-color: var(--color-accent);
+  padding: 0 6px;
+}
+
+.hud__ticks {
+  display: flex;
+  gap: 4px;
+}
+
+.hud__tick {
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-stat-track);
+}
+
+.hud__tick.is-on {
+  background: var(--color-accent);
+}

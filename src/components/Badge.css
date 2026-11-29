@@ -1,0 +1,47 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.badge--chip {
+  padding: 10px 18px;
+  font-size: var(--fs-sm);
+}
+
+.badge--card {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 20px;
+  font-size: var(--fs-sm);
+}
+
+.badge--accent {
+  border-color: var(--color-accent);
+}
+
+.badge__icon {
+  flex: none;
+  display: flex;
+}
+
+.badge__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.badge__label {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.badge__note {
+  font-size: var(--fs-xs);
+  color: var(--color-text-dim);
+}
