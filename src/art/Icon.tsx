@@ -1,159 +1,172 @@
-import type { ReactElement } from 'react';
-import type { IconName } from '../content';
-import './art.css';
+import type { ReactElement } from "react";
+import type { IconName } from "../content";
+import "./art.css";
 
 export interface IconProps {
   name: IconName;
   size?: number;
 }
 
-/** PLACEHOLDER ART: 48x48 line icons. Keep the props and the IconName set. */
-const PATHS: Record<IconName, ReactElement> = {
+/** System line glyphs on a 24px grid: 2px strokes, round caps, currentColor. */
+const GLYPHS: Record<IconName, ReactElement> = {
   retailer: (
     <>
-      <path d="M6 18 L10 8 H38 L42 18 Z" />
-      <path d="M9 18 V40 H39 V18" />
-      <rect x="20" y="28" width="8" height="12" />
+      <path d="M3.5 9 5 4h14l1.5 5" />
+      <path d="M3.5 9a2.75 2.75 0 0 0 5.5 0 2.75 2.75 0 0 0 5.5 0 2.75 2.75 0 0 0 5.5 0" />
+      <path d="M5 11.5V20h14v-8.5" />
+      <path d="M10 20v-5h4v5" />
     </>
   ),
   analysts: (
     <>
-      <circle cx="16" cy="16" r="6" />
-      <circle cx="32" cy="16" r="6" />
-      <path d="M6 38 Q16 24 26 38 M22 38 Q32 24 42 38" />
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5" />
+      <path d="M8 12.5v-1.5M10.5 12.5v-4M13 12.5V10" />
     </>
   ),
   engineers: (
     <>
-      <path d="M16 14 L6 24 L16 34" />
-      <path d="M32 14 L42 24 L32 34" />
-      <path d="M27 10 L21 38" />
+      <path d="m8 7-5 5 5 5" />
+      <path d="m16 7 5 5-5 5" />
+      <path d="m14 4-4 16" />
     </>
   ),
   sales: (
     <>
-      <circle cx="24" cy="24" r="17" />
-      <path d="M7 24 H41 M24 7 Q14 24 24 41 M24 7 Q34 24 24 41" />
+      <path d="M3 3h8.5l9.5 9.5-8.5 8.5L3 11.5Z" />
+      <circle cx="7.5" cy="7.5" r="1.5" />
     </>
   ),
   company: (
     <>
-      <rect x="10" y="8" width="20" height="32" />
-      <rect x="30" y="18" width="10" height="22" />
-      <path d="M15 14 H25 M15 21 H25 M15 28 H25" />
+      <path d="M4 21V5l9-2v18" />
+      <path d="M13 9h7v12" />
+      <path d="M2 21h20" />
+      <path d="M7.5 8h2M7.5 12h2M7.5 16h2M16.5 13h.01M16.5 17h.01" />
     </>
   ),
-  'product-team': (
+  "product-team": (
     <>
-      <circle cx="24" cy="13" r="6" />
-      <circle cx="11" cy="22" r="5" />
-      <circle cx="37" cy="22" r="5" />
-      <path d="M12 40 Q24 22 36 40" />
+      <circle cx="12" cy="7" r="3" />
+      <path d="M6.5 20a5.5 5.5 0 0 1 11 0" />
+      <circle cx="4.5" cy="10" r="2" />
+      <circle cx="19.5" cy="10" r="2" />
+      <path d="M1.5 18a3.5 3.5 0 0 1 3.5-3.5M22.5 18a3.5 3.5 0 0 0-3.5-3.5" />
     </>
   ),
   launch: (
     <>
-      <path d="M24 4 Q36 14 32 32 H16 Q12 14 24 4 Z" />
-      <circle cx="24" cy="18" r="4" />
-      <path d="M18 36 L16 44 M24 36 V44 M30 36 L32 44" />
+      <path d="M12 2.5c3.4 2.4 5 6.3 4.5 11.5h-9C7 8.8 8.6 4.9 12 2.5Z" />
+      <circle cx="12" cy="9" r="1.8" />
+      <path d="M7.6 12.5 4.5 15.5v2.5h3M16.4 12.5l3.1 3v2.5h-3" />
+      <path d="M12 17v4.5" />
     </>
   ),
   migrate: (
     <>
-      <rect x="4" y="14" width="14" height="20" />
-      <rect x="30" y="14" width="14" height="20" />
-      <path d="M18 24 H30 M25 19 L30 24 L25 29" />
+      <rect x="2.5" y="6" width="6.5" height="12" rx="1.5" />
+      <rect
+        x="15"
+        y="6"
+        width="6.5"
+        height="12"
+        rx="1.5"
+        strokeDasharray="2 2.6"
+      />
+      <path d="M9.5 12h5M12.5 9.5l2.5 2.5-2.5 2.5" />
     </>
   ),
   ai: (
     <>
-      <rect x="12" y="12" width="24" height="24" rx="4" />
-      <path d="M18 4 V12 M30 4 V12 M18 36 V44 M30 36 V44 M4 18 H12 M4 30 H12 M36 18 H44 M36 30 H44" />
-      <circle cx="24" cy="24" r="5" />
+      <path d="m11 3.5 1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L4 10.5l5.1-1.9Z" />
+      <path d="M19 15v5M16.5 17.5h5" />
     </>
   ),
   handshake: (
     <>
-      <path d="M4 22 L14 14 L24 20 L34 14 L44 22" />
-      <path d="M14 26 L22 34 Q24 36 26 34 L34 26" />
+      <path d="M2 10.5 5.5 7M22 10.5 18.5 7" />
+      <path d="M5.5 7 9 6.5l3 2 3-2 3.5.5 1.5 6-6 5.5a1.6 1.6 0 0 1-2.3 0L4 13Z" />
+      <path d="m12 8.5-3.2 3.2a1.4 1.4 0 0 0 2 2L13.5 11" />
+      <path d="m13.5 11 3.5 3.5M9.5 15.5l1.5 1.5" />
     </>
   ),
   chart: (
     <>
-      <path d="M6 42 H42" />
-      <rect x="10" y="26" width="7" height="16" />
-      <rect x="21" y="16" width="7" height="26" />
-      <rect x="32" y="8" width="7" height="34" />
+      <path d="M3.5 3.5V20.5H20.5" />
+      <path d="M8 16.5v-4M12 16.5V9M16 16.5V6" />
     </>
   ),
   team: (
     <>
-      <circle cx="12" cy="18" r="5" />
-      <circle cx="24" cy="14" r="6" />
-      <circle cx="36" cy="18" r="5" />
-      <path d="M4 38 Q12 26 18 34 Q24 22 30 34 Q36 26 44 38" />
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20.5a6.5 6.5 0 0 1 13 0" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M17.5 14a4.5 4.5 0 0 1 4 4.5" />
     </>
   ),
   agent: (
     <>
-      <rect x="10" y="14" width="28" height="22" rx="6" />
-      <circle cx="19" cy="25" r="3" />
-      <circle cx="29" cy="25" r="3" />
-      <path d="M24 14 V6 M20 6 H28 M16 36 V42 M32 36 V42" />
+      <rect x="5" y="8" width="14" height="11" rx="3" />
+      <path d="M12 8V5" />
+      <circle cx="12" cy="3.5" r="1" />
+      <path d="M9.5 13v1.5M14.5 13v1.5" />
+      <path d="M2.5 12.5v3M21.5 12.5v3" />
     </>
   ),
   web: (
     <>
-      <rect x="4" y="8" width="40" height="32" rx="3" />
-      <path d="M4 16 H44" />
-      <circle cx="9" cy="12" r="1.5" />
-      <circle cx="14" cy="12" r="1.5" />
+      <rect x="3" y="4.5" width="18" height="15" rx="2" />
+      <path d="M3 9h18" />
+      <path d="M6 6.75h.01M8.5 6.75h.01" />
     </>
   ),
   game: (
     <>
-      <rect x="4" y="14" width="40" height="22" rx="10" />
-      <path d="M14 21 V29 M10 25 H18" />
-      <circle cx="31" cy="22" r="2" />
-      <circle cx="36" cy="27" r="2" />
+      <path d="M7 7h10a5 5 0 0 1 4.8 6.4l-1.2 4a2.5 2.5 0 0 1-4.3.9L14 16h-4l-2.3 2.3a2.5 2.5 0 0 1-4.3-.9l-1.2-4A5 5 0 0 1 7 7Z" />
+      <path d="M7.5 10v4M5.5 12h4" />
+      <path d="M15.5 11h.01M17.5 13h.01" />
     </>
   ),
   app: (
     <>
-      <rect x="12" y="4" width="24" height="40" rx="4" />
-      <rect x="16" y="10" width="16" height="12" />
-      <path d="M16 28 H32 M16 33 H26" />
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+      <path d="M10.5 18.5h3" />
     </>
   ),
-  skill: (
-    <>
-      <path d="M24 4 L28 18 L42 18 L31 27 L35 42 L24 33 L13 42 L17 27 L6 18 L20 18 Z" />
-    </>
-  ),
+  skill: <path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z" />,
   video: (
     <>
-      <rect x="4" y="12" width="30" height="24" rx="3" />
-      <path d="M34 20 L44 14 V34 L34 28" />
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M10 9.5v5l4.5-2.5Z" />
     </>
   ),
   doc: (
     <>
-      <path d="M10 4 H30 L38 12 V44 H10 Z" />
-      <path d="M30 4 V12 H38 M16 22 H32 M16 29 H32 M16 36 H26" />
+      <path d="M6 3h8l4 4v14H6Z" />
+      <path d="M14 3v4h4" />
+      <path d="M9 11.5h6M9 15h6M9 18.5h3" />
     </>
   ),
   star: (
-    <>
-      <circle cx="24" cy="24" r="18" />
-      <path d="M24 12 L27 21 L36 21 L29 27 L32 36 L24 30 L16 36 L19 27 L12 21 L21 21 Z" />
-    </>
+    <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" />
   ),
 };
 
 export function Icon({ name, size = 48 }: IconProps) {
   return (
-    <svg className={`icon icon--${name}`} width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      {PATHS[name]}
+    <svg
+      className={`art-icon art-icon--${name}`}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {GLYPHS[name]}
     </svg>
   );
 }

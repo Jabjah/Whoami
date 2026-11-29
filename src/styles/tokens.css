@@ -1,43 +1,85 @@
 /*
- * Theme tokens. EVERY theme-dependent value (colour, font, radius, border,
- * shadow, type scale, motion timing, art fills) lives here and only here.
- * A re-skin = replace these values + swap the components in src/art/.
- *
- * Current values are a neutral placeholder: dark background, light text, one accent.
+ * Theme tokens: "The System Comic".
+ * Two visual languages, kept separate:
+ *   INK    — the story world: white page, thick ink-navy panel borders, flat bright
+ *            colour fields, halftone, yellow narration captions, Bangers titles.
+ *   SYSTEM — the game data: translucent navy panels with luminous cyan keylines,
+ *            diamond icons, monospaced tabular numerals; gold = legendary/loot,
+ *            cyan = notifications, coral = boss alerts.
+ * Every theme-dependent value lives here. Fonts are bundled (imported in main.tsx).
  */
 :root {
-  /* Surfaces and text */
-  --color-bg: #101218;
-  --color-letterbox: #000000;
-  --color-surface: #1a1d26;
-  --color-surface-2: #242835;
-  --color-border: #3a3f50;
-  --color-text: #f2f3f7;
-  --color-text-dim: #a4a9ba;
-  --color-scrim: rgba(6, 7, 10, 0.78);
+  /* ---------------------------------------------------------- INK (story world) */
+  --ink: #111111;
+  --ink-navy: #1f2d4f;
+  --page: #ffffff;
+  --gutter: 18px;
+  --panel-border: 5px solid var(--ink);
+  --caption-bg: #ffe14d;
+  --caption-shadow: 4px 4px 0 var(--ink);
+  --stamp: #e8243f;
 
-  /* Accent (one) and per-chapter accents (placeholders: all derive from the accent) */
-  --color-accent: #f5c542;
-  --color-accent-contrast: #15161c;
-  --color-accent-1: var(--color-accent);
-  --color-accent-2: var(--color-accent);
-  --color-accent-3: var(--color-accent);
+  /* Flat colour fields for comic panels */
+  --field-sunset: linear-gradient(168deg, #ff7a59 0%, #ff9a4f 45%, #ffc648 80%, #ffd84a 100%);
+  --field-teal: linear-gradient(160deg, #1fb5b0 0%, #44d1c0 55%, #a8f0d8 100%);
+  --field-sky: linear-gradient(165deg, #3a8ee8 0%, #62b4f5 55%, #bfe6ff 100%);
+  --field-lilac: linear-gradient(160deg, #7f6be0 0%, #a48cf0 55%, #e3d8ff 100%);
+  --field-mint: linear-gradient(160deg, #5ccf8f 0%, #9be6b5 60%, #e2fbe9 100%);
+  --field-night: linear-gradient(180deg, #2b1a5c 0%, #5a1f5e 100%);
+  --field-cream: #fff4d8;
+  --halftone: radial-gradient(circle, rgba(11, 19, 40, 0.22) 1.4px, transparent 1.6px) 0 0 / 7px 7px;
+  --halftone-light: radial-gradient(circle, rgba(255, 255, 255, 0.24) 2px, transparent 2.2px) 0 0 / 12px 12px;
 
-  /* Stat bars */
-  --color-stat-track: #2b2f3c;
-  --color-stat-fill: #c9ccd6;
-  --color-stat-fill-top: var(--color-accent);
-  --color-stat-fill-unlocked: var(--color-accent);
-  --color-xp-shimmer: rgba(255, 255, 255, 0.55);
-  --color-tag-bg: #2f3444;
-  --color-tag-text: var(--color-text);
+  /* Chapter accents (one flat field per chapter) */
+  --color-accent-1: #ff7a59;
+  --color-accent-2: #1fb5b0;
+  --color-accent-3: #3a8ee8;
 
-  /* Typography (system stacks only: no external font requests) */
-  --font-display: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-  --fw-display: 800;
-  --fw-body: 500;
+  /* ---------------------------------------------------------- SYSTEM (game data) */
+  --sys-bg: rgba(8, 18, 42, 0.9);
+  --sys-bg-solid: #0b1530;
+  --sys-text: #eafcff;
+  --sys-cyan: #7fe9ff;
+  --sys-cyan-2: #c9f7ff;
+  --sys-cyan-deep: #3cc7ef;
+  --sys-gold: #ffcf4a;
+  --sys-gold-2: #ffe9a3;
+  --sys-gold-3: #fff3c4;
+  --sys-warn: #ff5d7a;
+  --sys-warn-2: #ffc2cd;
+  --sys-green: #9dffb4;
+  --sys-lilac: #b9c7ff;
+  --sys-track: rgba(127, 233, 255, 0.16);
+  --sys-line: rgba(127, 233, 255, 0.45);
+  --sys-glow-cyan: 0 0 0 1px rgba(127, 233, 255, 0.25), 0 0 18px rgba(127, 233, 255, 0.45),
+    inset 0 0 26px rgba(127, 233, 255, 0.14);
+  --sys-glow-gold: 0 0 0 1px rgba(255, 207, 74, 0.3), 0 0 22px rgba(255, 207, 74, 0.5),
+    inset 0 0 30px rgba(255, 207, 74, 0.12);
+  --sys-glow-warn: 0 0 0 1px rgba(255, 93, 122, 0.3), 0 0 18px rgba(255, 93, 122, 0.55),
+    inset 0 0 24px rgba(255, 93, 122, 0.14);
+  --sys-lv: linear-gradient(180deg, #ffe36b, #ffb547);
+  --sys-bar: linear-gradient(90deg, #3cc7ef, #7fe9ff);
+  --sys-bar-gold: linear-gradient(90deg, #ffb547, #ffcf4a, #fff3c4);
+
+  /* ---------------------------------------------------------- legacy names (used by src/art) */
+  --color-bg: var(--page);
+  --color-letterbox: #0b0f1c;
+  --color-surface: var(--sys-bg-solid);
+  --color-surface-2: #102a4c;
+  --color-border: rgba(127, 233, 255, 0.5);
+  --color-text: var(--ink);
+  --color-text-dim: #3b4766;
+  --color-scrim: rgba(8, 14, 30, 0.55);
+  --color-accent: var(--sys-gold);
+  --color-accent-contrast: var(--ink);
+
+  /* Typography (bundled via @fontsource; see main.tsx) */
+  --font-comic: 'Bangers', 'Impact', sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Barlow', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --fw-display: 700;
+  --fw-body: 600;
   --letter-display: 0.01em;
 
   /* Type scale (logical px on the 1600x900 stage; nothing under 20) */
@@ -50,37 +92,38 @@
   --fs-hero: 120px;
 
   /* Shape */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
   --border-width: 2px;
-  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.35);
 
   /* Motion (short; zeroed under prefers-reduced-motion in global.css) */
   --dur-fast: 150ms;
   --dur-med: 350ms;
+  --dur-sheet: 420ms;
   --dur-slow: 700ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Art placeholder fills (illustrators replace src/art/* and these) */
-  --art-line: #0b0c10;
-  --art-skin: #e8b996;
-  --art-hair: #5a3d2b;
-  --art-outfit: #4a6fa5;
-  --art-outfit-2: #2e4a75;
-  --art-gear: #c9ccd6;
-  --art-aura: var(--color-accent);
-  --art-card: #e9ecf3;
-  --art-card-ink: #3a3f50;
-  --art-crystal: var(--color-accent);
-  --art-boss: #6b2f3a;
-  --art-boss-eye: #ffdf5e;
+  /* Art fills (src/art/* reads these) */
+  --art-line: var(--ink);
+  --art-skin: #f0c19c;
+  --art-hair: #5a3a24;
+  --art-outfit: #22335a;
+  --art-outfit-2: #141f3a;
+  --art-gear: #bcd8f0;
+  --art-aura: var(--sys-cyan);
+  --art-card: #e9f4ff;
+  --art-card-ink: #1f2d4f;
+  --art-crystal: var(--sys-gold);
+  --art-boss: #0a0714;
+  --art-boss-eye: #ff3b6b;
   --art-boss-defeated: #4a4d57;
-  --art-icon: var(--color-text);
-  --art-icon-accent: var(--color-accent);
-  --art-flow: var(--color-accent);
+  --art-icon: var(--ink);
+  --art-icon-accent: #ff7a59;
+  --art-flow: var(--sys-cyan);
   --art-purple-1: #6a3d9a;
   --art-purple-2: #8e5cc4;
   --art-purple-3: #b18ae0;
-  --art-good: #5ccf8f;
+  --art-good: var(--sys-green);
 }

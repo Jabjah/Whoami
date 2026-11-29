@@ -1,34 +1,37 @@
 import { ui } from '../content';
-import { Avatar } from '../art/Avatar';
 import { CatalogMotif } from '../art/CatalogMotif';
-import { StatPanel } from '../components/StatPanel';
+import { Caption } from '../components/Comic';
 import { useNav } from '../nav/NavContext';
-import { useWorld } from '../nav/useWorld';
-import './Screen.css';
+import './story.css';
 import './Rewind.css';
 
-/** Step 0: the current sheet with a rewind banner. Step 1: everything drains back to level 1. */
+/**
+ * Step 0: the full sheet now, "Rewind". Step 1: everything drains to level 1, "Years earlier…".
+ * Step 2: the sheet docks to the rail; a comic panel opens the story at level 1.
+ */
 export function Rewind() {
   const { step } = useNav();
-  const { stageIndex, motifTier } = useWorld();
-  const drained = step >= 1;
   return (
-    <div className={`screen rewind${drained ? ' rewind--drained' : ''}`}>
-      <div className="rewind__banner">
-        <span className="rewind__symbol" aria-hidden="true">
-          ◀◀
-        </span>
-        <span>{drained ? ui.rewind.subtitle : ui.rewind.title}</span>
-      </div>
-      <div className="rewind__body">
-        <div className="rewind__hero">
-          <Avatar stage={stageIndex} size={260} />
-          <CatalogMotif tier={motifTier} size={140} />
+    <>
+      {step < 2 && (
+        <div className="story story--over rewind__over">
+          <Caption className={`rewind__cap${step === 1 ? ' is-earlier' : ''}`} key={step}>
+            {step === 0 ? `◀◀ ${ui.rewind.title}` : ui.rewind.caption}
+          </Caption>
+          {step === 1 && <div className="rewind__scan" aria-hidden="true" />}
         </div>
-        <div className="rewind__stats">
-          <StatPanel stageIndex={stageIndex} compact />
+      )}
+      {step === 2 && (
+        <div className="story rewind">
+          <section className="ink-panel field-lilac is-current rewind__page">
+            <Caption className="rewind__page-cap">{ui.rewind.caption}</Caption>
+            <h1 className="comic-title rewind__title">{ui.rewind.subtitle}</h1>
+            <div className="sys sys--gold rewind__motif">
+              <CatalogMotif tier={0} size={200} />
+            </div>
+          </section>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 }

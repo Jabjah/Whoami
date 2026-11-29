@@ -1,192 +1,142 @@
-import type { CSSProperties } from 'react';
-import { ui, type Chapter as ChapterData, type StageIndex } from '../content';
-import { Avatar } from '../art/Avatar';
+import type { Chapter as ChapterData } from '../content';
+import { ui } from '../content';
 import { BossSilhouette } from '../art/BossSilhouette';
-import { VISUALS } from '../art/visuals';
-import { Badge } from '../components/Badge';
-import { Panel } from '../components/Panel';
-import { StatPanel } from '../components/StatPanel';
+import { Caption, InkPanel, PartyStrip, VisualScreen, panelState } from '../components/Comic';
 import { useNav } from '../nav/NavContext';
-import { CHAPTER_STEP } from '../nav/screens';
-import { useWorld } from '../nav/useWorld';
-import './Screen.css';
+import { chapterSteps } from '../nav/screens';
+import './story.css';
 import './Chapter.css';
 
 interface ChapterProps {
   chapter: ChapterData;
 }
 
-/** One generic layout for all three chapters; chapter 3 swaps quest-complete for its three beats. */
+/**
+ * One comic page per chapter. Panels appear one per step; earlier panels stay but dim.
+ * Chapters 1–2: setting, challenge, quest complete, boss, level up.
+ * Chapter 3: setting, challenge, three quest beats, boss, level up.
+ */
 export function Chapter({ chapter }: ChapterProps) {
   const { step } = useNav();
-  const { stageIndex } = useWorld();
-  const isLevelUp = step === CHAPTER_STEP.levelUp;
+  const steps = chapterSteps(chapter);
+  const at = (kind: string, index = 0) =>
+    steps.findIndex((s) => s.kind === kind && (s.kind !== 'beat' || s.index === index));
+  const levelUpAt = at('levelUp');
+  const isLevelUp = step >= levelUpAt;
+  const bossAt = at('boss');
   const hasBeats = Boolean(chapter.beats);
-  // Chapter 3's beat step uses the full width: it is the main act.
-  const wide = hasBeats && step === CHAPTER_STEP.quest;
-  const accentStyle = { '--chapter-accent': `var(--color-${chapter.accent})` } as CSSProperties;
+  // Chapter 3: the newest beat is large; the other two sit beside it as thumbnails.
+  const beatSteps = steps.filter((s) => s.kind === 'beat').length;
+  const revealedBeats = chapter.beats ? chapter.beats.filter((_, i) => at('beat', i) <= step).length : 0;
+  const largeBeat = Math.min(Math.max(revealedBeats - 1, 0), beatSteps - 1);
+  const thumbs = (chapter.beats ?? []).map((_, i) => i).filter((i) => i !== largeBeat);
 
   return (
-    <div className={`screen chapter chapter--${chapter.id}${wide ? ' chapter--wide' : ''}`} style={accentStyle}>
-      <header className="chapter__header">
-        <span className="screen__eyebrow">
-          {ui.chapterPrefix} {chapter.number}
-        </span>
-        <h1 className="chapter__company">{chapter.company}</h1>
-        {chapter.role && <span className="chapter__role">{chapter.role}</span>}
-        {isLevelUp && chapter.levelUpRole && (
-          <span className="chapter__role chapter__role--promoted">
-            {ui.promoted}: {chapter.levelUpRole}
-          </span>
-        )}
-      </header>
-
-      <div className="chapter__body">
-        {!wide && (
-          <div className="chapter__hero">
-            <Avatar stage={stageIndex} size={isLevelUp ? 240 : 280} />
-          </div>
-        )}
-        <div className="chapter__main screen__step" key={step}>
-          {step === CHAPTER_STEP.scene && <SceneStep chapter={chapter} />}
-          {step === CHAPTER_STEP.quest && (hasBeats ? <BeatsStep chapter={chapter} /> : <QuestStep chapter={chapter} />)}
-          {step === CHAPTER_STEP.boss && <BossStep chapter={chapter} />}
-          {isLevelUp && <LevelUpStep chapter={chapter} stageIndex={stageIndex} />}
-        </div>
-      </div>
-      <p className="screen__hint">{hasBeats && step === CHAPTER_STEP.quest ? ui.hints.beats : ui.hints.details}</p>
-    </div>
-  );
-}
-
-function SceneStep({ chapter }: ChapterProps) {
-  return (
-    <div className="chapter__scene">
-      <Panel title={ui.sections.setting} className="chapter__card">
-        <p className="chapter__label">{chapter.setting.label}</p>
-      </Panel>
-      <Panel title={ui.sections.challenge} className="chapter__card" accent>
-        <p className="chapter__label">{chapter.challenge.label}</p>
-      </Panel>
-    </div>
-  );
-}
-
-function PartyRow({ chapter }: ChapterProps) {
-  return (
-    <div className="chapter__party">
-      <span className="screen__eyebrow">{ui.sections.party}</span>
-      <ul className="chapter__party-list">
-        {chapter.party.members.map((m) => (
-          <li key={m.id}>
-            <Badge icon={m.icon} label={m.name} note={m.note} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function QuestStep({ chapter }: ChapterProps) {
-  const visuals = chapter.visuals ?? [];
-  return (
-    <div className="chapter__quest">
-      <Panel title={ui.sections.questComplete} className="chapter__card" accent>
-        <p className="chapter__label">{chapter.questComplete.label}</p>
-        <div className={`chapter__visuals chapter__visuals--n${visuals.length}`}>
-          {visuals.map((key) => {
-            const Visual = VISUALS[key];
+    <div className={`story chapter chapter--${chapter.id}${hasBeats ? ' chapter--beats' : ''}${isLevelUp ? ' is-levelup' : ''}`}>
+      <SettingPanel chapter={chapter} state={panelState(at('setting'), step)} />
+      <ChallengePanel chapter={chapter} state={panelState(at('challenge'), step)} />
+      {hasBeats ? (
+        <>
+          {chapter.beats?.map((beat, i) => {
+            const state = panelState(at('beat', i), step);
+            const slot = i === largeBeat ? 'large' : thumbs.indexOf(i) === 0 ? 'thumb-a' : 'thumb-b';
             return (
-              <div key={key} className="chapter__visual">
-                <Visual active />
-              </div>
+              <InkPanel key={beat.id} state={state} field="field-sky" className={`chapter__beat is-${slot}`}>
+                <VisualScreen visual={beat.visual} />
+                <div className="chapter__beat-side">
+                  <span className="chapter__beat-num">{beat.number}</span>
+                  <span className="balloon chapter__beat-label">{beat.label}</span>
+                  {beat.badge && <span className="chapter__loot mono">◆ {beat.badge}</span>}
+                </div>
+              </InkPanel>
             );
           })}
-        </div>
-      </Panel>
-      <PartyRow chapter={chapter} />
+          <InkPanel state={panelState(at('beat', 2), step)} field="field-mint" className="chapter__party-panel">
+            <PartyStrip members={chapter.party.members} layout="compact" />
+          </InkPanel>
+        </>
+      ) : (
+        <QuestPanel chapter={chapter} state={panelState(at('quest'), step)} />
+      )}
+      <BossPanel chapter={chapter} state={panelState(bossAt, step, isLevelUp)} levelUp={isLevelUp} />
     </div>
   );
 }
 
-function BeatsStep({ chapter }: ChapterProps) {
-  const { openBeat, expanded, expandedBeat } = useNav();
+function SettingPanel({ chapter, state }: ChapterProps & { state: ReturnType<typeof panelState> }) {
   return (
-    <div className="chapter__beats-step">
-      <ol className="chapter__beats">
-        {chapter.beats?.map((beat, i) => {
-          const Visual = VISUALS[beat.visual];
-          const open = expanded && expandedBeat === i;
-          return (
-            <li key={beat.id}>
-              <button
-                type="button"
-                className={`chapter__beat${open ? ' is-open' : ''}`}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => openBeat(i)}
-              >
-                <span className="chapter__beat-number">{beat.number}</span>
-                <span className="chapter__beat-label">{beat.label}</span>
-                <span className="chapter__beat-visual">
-                  <Visual active />
-                </span>
-                {beat.badge && <span className="chapter__beat-badge">{beat.badge}</span>}
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      <PartyRow chapter={chapter} />
-    </div>
-  );
-}
-
-function BossStep({ chapter }: ChapterProps) {
-  const { boss } = chapter;
-  return (
-    <div className="chapter__boss">
-      <BossSilhouette id={boss.id} size={380} />
-      <div className="chapter__boss-card">
-        <span className="screen__eyebrow">{ui.sections.boss}</span>
-        <h2 className="chapter__boss-name">{boss.name}</h2>
-        <p className="chapter__label">{boss.threat.label}</p>
+    <InkPanel state={state} field={`field-${chapter.accent}`} className="chapter__setting">
+      <Caption small className="chapter__cap">
+        {ui.chapterShort} {chapter.number} · {ui.levelPrefix} {chapter.levelFrom}–{chapter.levelTo}
+      </Caption>
+      {chapter.role && <span className="chapter__role mono">{chapter.role}</span>}
+      <div className="chapter__setting-body">
+        <h1 className="comic-title chapter__company">{chapter.company}</h1>
+        <span className="balloon chapter__setting-label">{chapter.setting.label}</span>
       </div>
-    </div>
+    </InkPanel>
   );
 }
 
-function LevelUpStep({ chapter, stageIndex }: ChapterProps & { stageIndex: StageIndex }) {
-  const { boss, skillsUnlocked } = chapter;
-  const outcome = boss.carriesForward ? boss.openQuestion : boss.howBeaten;
-  const statIds = skillsUnlocked.items.flatMap((s) => (s.statId ? [s.statId] : []));
-  const chips = skillsUnlocked.items.filter((s) => !s.statId);
-  const from = (stageIndex > 0 ? stageIndex - 1 : 0) as StageIndex;
+function ChallengePanel({ chapter, state }: ChapterProps & { state: ReturnType<typeof panelState> }) {
   return (
-    <div className="chapter__levelup">
-      <div className="chapter__levelup-top">
-        <BossSilhouette id={boss.id} defeated={!boss.carriesForward} size={130} />
-        <div className="chapter__levelup-outcome">
-          <span className="screen__eyebrow">
+    <InkPanel state={state} field="field-cream" className="chapter__challenge">
+      <Caption small className="chapter__cap">
+        {ui.sections.challenge}
+      </Caption>
+      <span className="chapter__burst" aria-hidden="true">
+        !
+      </span>
+      <p className="ink-text chapter__challenge-label">{chapter.challenge.label}</p>
+    </InkPanel>
+  );
+}
+
+function QuestPanel({ chapter, state }: ChapterProps & { state: ReturnType<typeof panelState> }) {
+  const visuals = chapter.visuals ?? [];
+  return (
+    <InkPanel state={state} field="field-mint" className={`chapter__quest chapter__quest--n${visuals.length}`}>
+      <div className="chapter__quest-top">
+        <div className="sys chapter__notice">
+          <span className="sys-kicker">◆ {ui.sections.questComplete}</span>
+          <p className="chapter__notice-label">{chapter.questComplete.label}</p>
+        </div>
+        <PartyStrip members={chapter.party.members} layout="inline" notes={false} />
+      </div>
+      <div className="chapter__visuals">
+        {visuals.map((key) => (
+          <VisualScreen key={key} visual={key} />
+        ))}
+      </div>
+    </InkPanel>
+  );
+}
+
+function BossPanel({
+  chapter,
+  state,
+  levelUp,
+}: ChapterProps & { state: ReturnType<typeof panelState>; levelUp: boolean }) {
+  const { boss } = chapter;
+  const beaten = levelUp && !boss.carriesForward;
+  const silhouetteSize = chapter.beats ? 150 : 330;
+  return (
+    <InkPanel state={state} field="field-night" className="chapter__boss">
+      <div className="chapter__boss-art">
+        <BossSilhouette id={boss.id} defeated={beaten} size={silhouetteSize} />
+      </div>
+      <div className="sys sys--warn chapter__boss-card">
+        <span className="sys-kicker">◆ {ui.sections.newBoss}</span>
+        <h2 className="chapter__boss-name">{boss.name}</h2>
+      </div>
+      {levelUp && (
+        <>
+          <span className={`stamp chapter__stamp${boss.carriesForward ? ' stamp--forward' : ''}`}>
             {boss.carriesForward ? ui.sections.carriesForward : ui.sections.howBeaten}
           </span>
-          <p className="chapter__label">{outcome.label}</p>
-        </div>
-        <div className="chapter__levelup-badge">
-          <span className="chapter__levelup-title">{ui.levelUp}</span>
-          <span className="chapter__levelup-levels">
-            {ui.levelPrefix} {chapter.levelFrom} → {chapter.levelTo}
-          </span>
-        </div>
-      </div>
-      {chips.length > 0 && (
-        <div className="chapter__skills">
-          <span className="screen__eyebrow">{ui.sections.skillsUnlocked}</span>
-          {chips.map((s) => (
-            <Badge key={s.label} label={s.label} accent />
-          ))}
-        </div>
+          {!boss.carriesForward && <Caption className="chapter__beaten">{boss.howBeaten.label}</Caption>}
+        </>
       )}
-      <StatPanel stageIndex={stageIndex} animateFrom={from} highlightIds={statIds} compact />
-    </div>
+    </InkPanel>
   );
 }

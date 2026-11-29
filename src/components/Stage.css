@@ -5,14 +5,17 @@
   background: var(--color-letterbox);
 }
 
+/* The comic page: white with a faint halftone. */
 .stage {
   position: absolute;
   left: 50%;
   top: 50%;
   transform-origin: center center;
   overflow: hidden;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background:
+    radial-gradient(circle, rgba(31, 45, 79, 0.07) 1.2px, transparent 1.4px) 0 0 / 9px 9px,
+    var(--page);
+  color: var(--ink);
   font-size: var(--fs-sm);
   cursor: default;
   user-select: none;

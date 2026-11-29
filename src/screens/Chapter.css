@@ -1,268 +1,309 @@
-.chapter {
-  gap: 24px;
-}
+/*
+ * One full comic page per chapter, 1252×784 beside the rail.
+ * Panels not yet revealed show as faint dashed outlines (see .ink-panel.is-hidden).
+ */
 
-.chapter__header {
-  display: flex;
-  align-items: baseline;
-  gap: 24px;
-}
+/* ------------------------------------------------------------------ layout: chapters 1–2 */
+.chapter__setting { left: 0; top: 0; width: 560px; height: 236px; }
+.chapter__challenge { left: 578px; top: 0; width: 674px; height: 236px; }
+.chapter__quest { left: 0; top: 254px; width: 820px; height: 530px; }
+.chapter__boss { left: 838px; top: 254px; width: 414px; height: 530px; }
 
-.chapter__company {
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--fs-xl);
-  line-height: 1;
-  color: var(--chapter-accent);
+/* ------------------------------------------------------------------ layout: chapter 3 (main act) */
+.chapter--beats .chapter__setting { width: 617px; height: 150px; }
+.chapter--beats .chapter__challenge { left: 635px; width: 617px; height: 150px; }
+.chapter__beat {
+  transition:
+    left var(--dur-sheet) var(--ease-out),
+    top var(--dur-sheet) var(--ease-out),
+    width var(--dur-sheet) var(--ease-out),
+    height var(--dur-sheet) var(--ease-out),
+    opacity var(--dur-med) var(--ease-out),
+    filter var(--dur-med) var(--ease-out);
 }
+.chapter__beat.is-large { left: 0; top: 168px; width: 838px; height: 434px; }
+.chapter__beat.is-thumb-a { left: 856px; top: 168px; width: 396px; height: 208px; }
+.chapter__beat.is-thumb-b { left: 856px; top: 394px; width: 396px; height: 208px; }
+.chapter__party-panel { left: 0; top: 620px; width: 484px; height: 164px; }
+/* starts at x 502 so it stays clear of the expanded sheet at the level-up */
+.chapter--beats .chapter__boss { left: 502px; top: 620px; width: 750px; height: 164px; }
 
+/* ------------------------------------------------------------------ setting */
+.chapter__cap {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+}
 .chapter__role {
-  font-size: var(--fs-sm);
-  color: var(--color-text-dim);
+  position: absolute;
+  right: 14px;
+  top: 20px;
+  z-index: 2;
+  font-size: 20px;
+  white-space: nowrap;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--ink);
+  padding: 2px 10px;
 }
-
-.chapter__role--promoted {
-  padding: 4px 14px;
-  border: var(--border-width) solid var(--chapter-accent);
-  border-radius: var(--radius-sm);
-  color: var(--color-text);
-}
-
-.chapter__body {
-  flex: 1;
-  min-height: 0;
+.chapter__setting-body {
+  position: absolute;
+  inset: 64px 24px 18px;
   display: flex;
-  gap: 48px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.chapter__company {
+  font-size: 100px;
+  color: #ffffff;
+  -webkit-text-stroke: 8px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
+}
+.chapter__setting-label {
+  font-size: 30px;
+}
+.chapter--beats .chapter__setting-body {
+  inset: 58px 20px 12px;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 18px;
+}
+.chapter--beats .chapter__company {
+  font-size: 68px;
+}
+.chapter--beats .chapter__setting-label {
+  font-size: 26px;
+  padding: 6px 14px;
 }
 
-.chapter__hero {
-  flex: none;
-  width: 280px;
+/* ------------------------------------------------------------------ challenge */
+.chapter__burst {
+  position: absolute;
+  right: 26px;
+  top: 22px;
+  width: 150px;
+  height: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-comic);
+  font-size: 96px;
+  color: var(--ink);
+  background: #ff7a59;
+  clip-path: polygon(50% 0, 61% 30%, 95% 18%, 72% 45%, 100% 62%, 68% 66%, 78% 100%, 50% 76%, 22% 100%, 32% 66%, 0 62%, 28% 45%, 5% 18%, 39% 30%);
+}
+.chapter__challenge-label {
+  position: absolute;
+  left: 24px;
+  right: 190px;
+  bottom: 24px;
+  font-size: 42px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 10px 20px;
+}
+.chapter--beats .chapter__burst {
+  width: 100px;
+  height: 100px;
+  font-size: 64px;
+  top: 12px;
+  right: 16px;
+}
+.chapter--beats .chapter__challenge-label {
+  right: 132px;
+  bottom: 14px;
+  font-size: 30px;
+  padding: 6px 16px;
 }
 
-.chapter__main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.chapter__label {
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--fs-lg);
-  line-height: 1.15;
-}
-
-/* ---------- step 0: scene */
-.chapter__scene {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.chapter__card .panel__title {
-  color: var(--chapter-accent);
-}
-
-/* ---------- step 1: quest complete + party */
+/* ------------------------------------------------------------------ quest complete */
 .chapter__quest {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 14px;
+  padding: 16px;
 }
-
+.chapter__quest-top {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+.chapter__notice {
+  flex: 1;
+  padding: 12px 16px 14px;
+}
+.chapter__quest-top .party {
+  flex: 1;
+}
+.chapter__quest-top .party__name {
+  font-size: 21px;
+}
+.chapter__notice-label {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+}
 .chapter__visuals {
-  display: grid;
-  gap: 32px;
-  margin-top: 8px;
-}
-.chapter__visuals--n1 {
-  grid-template-columns: minmax(0, 500px);
-  justify-content: center;
-}
-.chapter__visuals--n2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.chapter__visual {
-  min-width: 0;
-}
-
-.chapter__party {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 24px;
+  justify-content: center;
+  gap: 12px;
+}
+.chapter__quest--n1 .vis-screen {
+  width: 592px;
+}
+.chapter__quest--n2 .vis-screen {
+  width: 382px;
 }
 
-.chapter__party-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-/* ---------- chapter 3 step 1: three beats (full width) */
-.chapter__beats-step {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.chapter__beats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-
-.chapter__beats > li {
-  display: flex;
-}
-
+/* ------------------------------------------------------------------ chapter 3 beats */
 .chapter__beat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+}
+.chapter__beat .vis-screen {
+  width: 620px;
+  transition: width var(--dur-sheet) var(--ease-out);
+}
+.chapter__beat-side {
   flex: 1;
-  position: relative;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  padding: 24px;
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-out);
 }
-
-.chapter__beat:hover,
-.chapter__beat.is-open {
-  border-color: var(--chapter-accent);
-}
-
-.chapter__beat-number {
-  display: inline-flex;
+.chapter__beat-num {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--chapter-accent);
-  color: var(--color-accent-contrast);
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  font-weight: 800;
+  font-family: var(--font-comic);
+  font-size: 46px;
+  background: var(--caption-bg);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
-
 .chapter__beat-label {
-  min-height: 2.3em;
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--fs-md);
-  line-height: 1.15;
+  font-size: 28px;
+  padding: 8px 14px;
 }
-
-.chapter__beat-visual {
-  display: block;
-  width: 100%;
-}
-
-.chapter__beat-badge {
-  position: absolute;
-  top: 24px;
-  right: 24px;
+.chapter__loot {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sys-gold);
+  background: var(--sys-bg);
+  border: 2px solid var(--sys-gold);
+  box-shadow: var(--sys-glow-gold);
   padding: 4px 12px;
   border-radius: var(--radius-sm);
-  background: var(--color-tag-bg);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  white-space: nowrap;
 }
-
-/* ---------- step 2: boss */
-.chapter__boss {
-  display: flex;
-  align-items: center;
-  gap: 56px;
+/* thumbnails: small visual on the left, number + short label on the right */
+.chapter__beat.is-thumb-a,
+.chapter__beat.is-thumb-b {
+  gap: 12px;
+  padding: 10px 12px;
 }
-
-.chapter__boss-card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.is-thumb-a .vis-screen,
+.is-thumb-b .vis-screen {
+  width: 220px;
 }
-
-.chapter__boss-name {
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--fs-xl);
-  line-height: 1.05;
-}
-
-/* ---------- step 3: level up */
-.chapter__levelup {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.chapter__levelup-top {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.chapter__levelup-outcome {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.is-thumb-a .chapter__beat-side,
+.is-thumb-b .chapter__beat-side {
   gap: 8px;
 }
-
-.chapter__levelup-outcome .chapter__label {
-  font-size: var(--fs-md);
+.is-thumb-a .chapter__beat-num,
+.is-thumb-b .chapter__beat-num {
+  width: 44px;
+  height: 44px;
+  font-size: 32px;
+}
+.is-thumb-a .chapter__beat-label,
+.is-thumb-b .chapter__beat-label {
+  font-size: 21px;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+.is-thumb-a .chapter__loot,
+.is-thumb-b .chapter__loot {
+  display: none;
 }
 
-.chapter__levelup-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px 24px;
-  border: var(--border-width) solid var(--chapter-accent);
-  border-radius: var(--radius-md);
-  animation: chapter-pop var(--dur-med) var(--ease-out);
+.chapter__party-panel {
+  padding: 8px 10px;
+}
+.chapter__party-panel .party {
+  height: 100%;
 }
 
-.chapter__levelup-title {
+/* ------------------------------------------------------------------ boss */
+.chapter__boss-art {
+  position: absolute;
+  right: 6px;
+  bottom: 0;
+  line-height: 0;
+}
+.chapter__boss-card {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 340px;
+  padding: 12px 16px 14px;
+  z-index: 2;
+}
+.chapter__boss-name {
+  margin-top: 4px;
   font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--fs-md);
-  color: var(--chapter-accent);
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1.02;
+  color: #ffffff;
   text-transform: uppercase;
 }
-
-.chapter__levelup-levels {
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+.chapter__stamp {
+  right: 34px;
+  top: 220px;
+}
+.chapter__beaten {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 18px;
+  z-index: 3;
+  font-size: 30px;
+  text-align: center;
 }
 
-.chapter__skills {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+.chapter--beats .chapter__boss-card {
+  left: 390px;
+  top: 14px;
+  width: 340px;
+  padding: 10px 14px 12px;
 }
-
-.chapter__skills .badge--chip {
-  padding: 6px 14px;
-  font-size: var(--fs-xs);
+.chapter--beats .chapter__boss-name {
+  font-size: 30px;
 }
-
-@keyframes chapter-pop {
-  from {
-    transform: scale(0.6);
-    opacity: 0;
-  }
+.chapter--beats .chapter__boss-art {
+  left: 70px;
+  right: auto;
+}
+.chapter--beats .chapter__stamp {
+  left: 24px;
+  right: auto;
+  top: 52px;
+  font-size: 40px;
+  transform: rotate(-8deg);
 }

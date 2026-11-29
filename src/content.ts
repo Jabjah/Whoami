@@ -14,6 +14,11 @@ export interface Slot {
   label: string;
   /** Shown only in the expanded detail panel. */
   details: string[];
+  /**
+   * Stats this experience built. When the slot's comic panel appears, these rows on
+   * the docked character sheet get a glowing marker; the bars only rise at the level-up.
+   */
+  feeds?: StatId[];
 }
 
 /** 0 = start, 1 = after NPD, 2 = after Cluster, 3 = now. */
@@ -37,6 +42,8 @@ export type StatTier = 'top' | 'high' | 'mid' | 'levelling' | 'low';
 export interface Stat {
   id: StatId;
   label: string;
+  /** Compact label for the docked sheet rail (one short word). */
+  short: string;
   tier: StatTier;
   /** Small chip next to the label, e.g. "self-taught". */
   tag?: string;
@@ -185,22 +192,22 @@ export const profile = {
 export const levels: StageValues = [1, 12, 24, 36];
 
 export const stats: Stat[] = [
-  { id: 'problem-solving', label: 'Problem Solving', tier: 'top', values: [40, 65, 82, 95] },
-  { id: 'curiosity', label: 'Curiosity', tier: 'top', values: [55, 70, 85, 95] },
-  { id: 'catalog-data', label: 'Catalog and Commerce Data', tier: 'high', values: [10, 65, 85, 90] },
-  { id: 'product-sense', label: 'Product Sense', tier: 'high', values: [10, 35, 60, 88] },
-  { id: 'data-driven', label: 'Data-Driven Decisions', tier: 'high', values: [15, 65, 78, 88] },
-  { id: 'ai-product', label: 'AI Product Building', tier: 'high', values: [0, 5, 55, 85] },
+  { id: 'problem-solving', label: 'Problem Solving', short: 'Problem', tier: 'top', values: [40, 65, 82, 95] },
+  { id: 'curiosity', label: 'Curiosity', short: 'Curiosity', tier: 'top', values: [55, 70, 85, 95] },
+  { id: 'catalog-data', label: 'Catalog and Commerce Data', short: 'Catalog', tier: 'high', values: [10, 65, 85, 90] },
+  { id: 'product-sense', label: 'Product Sense', short: 'Product', tier: 'high', values: [10, 35, 60, 88] },
+  { id: 'data-driven', label: 'Data-Driven Decisions', short: 'Data', tier: 'high', values: [15, 65, 78, 88] },
+  { id: 'ai-product', label: 'AI Product Building', short: 'AI build', tier: 'high', values: [0, 5, 55, 85] },
   {
     id: 'partner-leadership',
-    label: 'Partner and Stakeholder Leadership',
+    label: 'Partner and Stakeholder Leadership', short: 'Partners',
     tier: 'mid',
     values: [10, 40, 60, 75],
   },
-  { id: 'go-to-market', label: 'Go-to-Market', tier: 'mid', values: [5, 20, 45, 72] },
+  { id: 'go-to-market', label: 'Go-to-Market', short: 'GTM', tier: 'mid', values: [5, 20, 45, 72] },
   {
     id: 'evals',
-    label: 'Evals at Scale',
+    label: 'Evals at Scale', short: 'Evals',
     tier: 'levelling',
     tag: 'levelling up',
     levelling: true,
@@ -208,7 +215,7 @@ export const stats: Stat[] = [
   },
   {
     id: 'software-engineering',
-    label: 'Software Engineering',
+    label: 'Software Engineering', short: 'Eng',
     tier: 'low',
     tag: 'self-taught',
     values: [5, 15, 25, 40],
@@ -275,6 +282,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     accent: 'accent-1',
     setting: {
       label: 'Market research',
+      feeds: ['catalog-data', 'data-driven', 'curiosity'],
       details: [
         'Learning how retailers think.',
         'How merchandising decisions get made.',
@@ -283,6 +291,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     },
     challenge: {
       label: 'Embedded with Best Buy Canada',
+      feeds: ['partner-leadership', 'problem-solving'],
       details: [
         'Embedded in-house with Best Buy Canada.',
         'The product was a basic report builder.',
@@ -291,6 +300,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     },
     questComplete: {
       label: 'Two CSVs, one finished slide',
+      feeds: ['problem-solving', 'software-engineering', 'product-sense', 'data-driven'],
       details: [
         'Built a tool: two CSVs for any category go in.',
         'It finds the key insights and exports a finished slide in one click.',
@@ -349,6 +359,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     accent: 'accent-2',
     setting: {
       label: 'Data as APIs, no interface',
+      feeds: ['go-to-market', 'partner-leadership', 'catalog-data'],
       details: [
         'Cluster sold marketplace sales data and catalog data as external APIs.',
         'No interface: the data had to be brought to life for each customer.',
@@ -358,6 +369,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     },
     challenge: {
       label: 'Messy text into structured schema',
+      feeds: ['catalog-data', 'problem-solving'],
       details: [
         'Reliably turning messy, freeform catalog data (titles, descriptions)…',
         '…into another retailer’s structured schema.',
@@ -365,6 +377,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     },
     questComplete: {
       label: 'AI catalog enrichment, 0 to 1',
+      feeds: ['ai-product', 'evals', 'curiosity', 'product-sense'],
       details: [
         'Found OpenAI before ChatGPT and trained its models to pull attributes out of freeform product text.',
         'Identity resolution, then enrichment against each retailer’s own schema.',
@@ -427,6 +440,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     accent: 'accent-3',
     setting: {
       label: 'Onsite retail media launch',
+      feeds: ['product-sense', 'partner-leadership'],
       details: [
         'Joined to lead product for the launch of a new onsite retail media program.',
         'Anchor client: Home Depot.',
@@ -434,6 +448,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     },
     challenge: {
       label: 'Replace the incumbent platform',
+      feeds: ['problem-solving', 'go-to-market'],
       details: [
         'Replace the incumbent platform for an enterprise launch.',
         'Migrate 50,000+ campaigns and $XXXM in ad spend, including the change management.',
@@ -441,6 +456,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
     },
     questComplete: {
       label: 'Three quests, one platform',
+      feeds: ['product-sense'],
       details: ['Go-to-market, Strategist and Vantage Activate.'],
       badge: '0 → $XXM+',
     },
@@ -449,6 +465,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
         id: 'go-to-market',
         number: 1,
         label: 'Enterprise launch go-to-market',
+      feeds: ['go-to-market', 'partner-leadership', 'product-sense'],
         visual: 'migration-flow',
         badge: '0 → $XXM+',
         details: [
@@ -462,6 +479,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
         id: 'strategist',
         number: 2,
         label: 'Strategist: AI media strategist',
+      feeds: ['ai-product', 'evals', 'data-driven'],
         visual: 'insight-pipeline',
         details: [
           'AI chat combined with platform data, guided by tools and context.',
@@ -473,6 +491,7 @@ export const chapters: [Chapter, Chapter, Chapter] = [
         id: 'activate',
         number: 3,
         label: 'Vantage Activate',
+      feeds: ['ai-product', 'catalog-data', 'product-sense'],
         visual: 'creative-fan-out',
         details: [
           'Retailers take 4–15 weeks to launch a complex media plan.',
@@ -595,24 +614,45 @@ export const ui = {
     'side-quests': 'Side quests',
   },
   chapterPrefix: 'Chapter',
+  /** Short chapter tag on the comic page, e.g. "CH 1". */
+  chapterShort: 'CH',
   sections: {
     setting: 'Setting',
     challenge: 'Key challenge',
     questComplete: 'Quest complete',
+    quest: 'Quest',
     party: 'Party',
     boss: 'Boss',
+    newBoss: 'New boss',
     howBeaten: 'Beaten',
     carriesForward: 'Carries forward',
     skillsUnlocked: 'Skills unlocked',
   },
+  /** Character sheet (the System panel). */
+  sheet: {
+    status: 'Status',
+    classShort: 'PM',
+    signatureTag: 'Signature',
+    catalog: 'Catalog',
+    /** Roman numerals for catalog motif tiers 0–4. */
+    tiers: ['I', 'II', 'III', 'IV', 'V'],
+  },
+  character: {
+    caption: 'Level 36. Still curious.',
+  },
+  quests: {
+    heading: 'Achievements unlocked',
+  },
   rewind: {
     title: 'Rewind',
+    caption: 'Years earlier…',
     subtitle: 'Back to level 1',
   },
   hints: {
     details: 'E · details',
-    beats: '1 · 2 · 3',
+    beats: '1 · 2 · 3 · details',
     sideQuests: 'S · side quests',
+    back: 'S · back',
     close: 'Esc · close',
   },
   buttons: {
@@ -626,7 +666,7 @@ export const ui = {
     { keys: ['←'], action: 'Back' },
     { keys: ['E', '↓'], action: 'Details' },
     { keys: ['Esc', '↑'], action: 'Close details' },
-    { keys: ['1', '2', '3'], action: 'Chapter 3 beats' },
+    { keys: ['1', '2', '3'], action: 'Chapter 3 quests' },
     { keys: ['S'], action: 'Side quests' },
     { keys: ['Home'], action: 'Title' },
     { keys: ['H'], action: 'Toggle this help' },

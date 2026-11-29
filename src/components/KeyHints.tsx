@@ -5,8 +5,8 @@ import './KeyHints.css';
 export function KeyHints({ visible }: { visible: boolean }) {
   if (!visible) return null;
   return (
-    <aside className="key-hints" data-no-advance>
-      <h2 className="key-hints__title">{ui.keyHintsTitle}</h2>
+    <aside className="key-hints sys" data-no-advance>
+      <h2 className="key-hints__title sys-kicker">◆ {ui.keyHintsTitle}</h2>
       <ul className="key-hints__list">
         {ui.keyHints.map((hint) => (
           <li key={hint.action} className="key-hints__row">

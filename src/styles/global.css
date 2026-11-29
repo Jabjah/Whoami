@@ -15,7 +15,7 @@ body,
 
 body {
   background: var(--color-letterbox);
-  color: var(--color-text);
+  color: var(--ink);
   font-family: var(--font-body);
   font-weight: var(--fw-body);
   -webkit-font-smoothing: antialiased;

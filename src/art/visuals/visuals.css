@@ -1,173 +1,1046 @@
-/* Signature visuals. Placeholder styling; every colour/font comes from tokens.css. */
+/*
+ * Signature visuals ("The System Comic").
+ * INK = brush contours, flat colour, halftone, yellow captions.
+ * SYSTEM = translucent navy, cyan keylines, gold for legendary, mono numerals.
+ *
+ * Base styles are the FINISHED frame. Keyframes run only with
+ * prefers-reduced-motion: no-preference, from the "before" pose (fill-mode both),
+ * and are paused on their first frame until the visual is `.is-on`.
+ */
 
 .vis {
+  --vis-ink: var(--ink, #111111);
+  --vis-paper: var(--page, #ffffff);
+  --vis-caption: var(--caption-bg, #ffe14d);
+  --vis-navy: var(--sys-bg, rgba(8, 18, 42, 0.92));
+  --vis-navy-2: var(--color-surface-2, #102a4c);
+  --vis-text: var(--sys-text, #eafcff);
+  --vis-cyan: var(--sys-cyan, #7fe9ff);
+  --vis-cyan-2: var(--sys-cyan-2, #c9f7ff);
+  --vis-gold: var(--sys-gold, #ffcf4a);
+  --vis-gold-2: var(--sys-gold-2, #ffe9a3);
+  --vis-warn: var(--sys-warn, #ff5d7a);
+  --vis-green: var(--sys-green, #9dffb4);
+  --vis-coral: #ff7a59;
+  --vis-font-comic: var(--font-comic, 'Bangers', 'Impact', sans-serif);
+  --vis-font-mono: var(--font-mono, 'JetBrains Mono', ui-monospace, Menlo, monospace);
+  --vis-font-cond: var(--font-display, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif);
+  --vis-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --vis-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vis-in: cubic-bezier(0.55, 0, 0.75, 0.4);
+
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
-.vis__paper {
-  fill: var(--art-card);
-  stroke: var(--art-line);
-  stroke-width: 2;
+/* Animated groups never carry a transform attribute; they pivot on their own box. */
+.vis-slide__csv,
+.vis-slide__spark,
+.vis-slide__core,
+.vis-slide__out,
+.vis-slide__insight,
+.vis-purple__tag,
+.vis-purple__chip,
+.vis-match__left,
+.vis-match__right,
+.vis-match__burst,
+.vis-match__ring,
+.vis-mig__tile,
+.vis-mig__end,
+.vis-pipe__agent,
+.vis-pipe__item,
+.vis-pipe__scan,
+.vis-fan__src,
+.vis-fan__spark,
+.vis-fan__card {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.vis__ink-line {
+.vis-slide__bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.vis-pipe__score {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+
+/* ---------------------------------------------------------------- shared INK */
+.vis-paper {
+  fill: var(--vis-paper);
+}
+.vis-nofill {
   fill: none;
-  stroke: var(--art-card-ink);
+}
+.vis-ink-fill {
+  fill: var(--vis-ink);
+}
+.vis-ink-stroke {
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.vis-ink-stroke--heavy {
+  stroke-width: 4.5;
+}
+.vis-ink-stroke--thin {
+  stroke-width: 1.5;
+}
+.vis-paper-line {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+}
+.vis-ink-line {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-ink-line--heavy {
+  stroke-width: 5;
+}
+.vis-ink-line--thin {
+  stroke-width: 1.4;
+}
+.vis-ink-shadow {
+  fill: var(--vis-ink);
+}
+.vis-dot {
+  fill: #0b1328;
+  fill-opacity: 0.35;
+}
+.vis-caption {
+  fill: var(--vis-caption);
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+}
+.vis-caption__txt {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 20px;
+  letter-spacing: 1.5px;
+}
+.vis-caption__txt--lg {
+  font-size: 26px;
+}
+.vis-caption__txt--mono {
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.vis-speed {
+  fill: none;
+  stroke: var(--vis-ink);
   stroke-width: 3;
   stroke-linecap: round;
 }
-.vis__accent {
-  fill: var(--art-flow);
+.vis-sun {
+  fill: #fff4d8;
 }
-.vis__box {
-  fill: var(--color-surface-2);
-  stroke: var(--art-flow);
-  stroke-width: 3;
+
+/* ---------------------------------------------------------------- shared SYSTEM */
+.vis-sys {
+  fill: var(--vis-navy);
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
 }
-.vis__box--dim {
-  stroke: var(--color-border);
-}
-.vis__arrow {
+.vis-sys-key {
   fill: none;
-  stroke: var(--color-text-dim);
+  stroke: var(--vis-cyan);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.vis__label {
-  fill: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 700;
-}
-.vis__label--small {
-  font-size: 20px;
-}
-.vis__label--dim {
-  fill: var(--color-text-dim);
+.vis-corner {
+  fill: none;
+  stroke: var(--vis-cyan-2);
+  stroke-width: 3.5;
 }
 
-/* ---------- SlideBuilder */
-.vis-slide__csv {
-  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
+/* ================================================================ 1. SlideBuilder */
+.vis-slide__head {
+  fill: #9dd6a8;
 }
-.vis-slide.is-on .vis-slide__csv {
-  transform: translateX(40px);
-  opacity: 0.45;
+.vis-slide__grid {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 1.6;
 }
-.vis-slide__out {
+.vis-slide__scrib {
+  fill: none;
+  stroke: #3b4766;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.vis-slide__dog {
+  fill: #dfe4ea;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.vis-slide__spark {
+  opacity: 0.9;
+}
+.vis-slide__sub {
+  fill: #9aa3b5;
+}
+.vis-slide__axis {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-slide__bar {
+  fill: #3e6496;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+  transform-origin: bottom;
+}
+.vis-slide__bar--hi {
+  fill: var(--vis-coral);
+}
+.vis-slide__pointer {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+}
+.vis-slide__star {
+  fill: var(--vis-gold);
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.vis-clock__ticks {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-clock__hand {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.vis-clock__hand--hr {
+  stroke-width: 5;
+}
+.vis-clock__min,
+.vis-clock__hr {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.vis-clock__rewind {
+  fill: none;
+  stroke: var(--vis-coral);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-clock__rewind-head {
+  fill: none;
+  stroke: var(--vis-coral);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ================================================================ 2. PurpleCollapse */
+.vis-purple__tag {
   opacity: 0;
-  transform: translateX(-20px);
-  transition: opacity var(--dur-med) var(--ease-out) 300ms, transform var(--dur-med) var(--ease-out) 300ms;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(0.1);
 }
-.vis-slide.is-on .vis-slide__out {
-  opacity: 1;
-  transform: none;
+.vis-purple__hole {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 2;
 }
-
-/* ---------- PurpleCollapse */
 .vis-purple__word {
-  fill: var(--art-purple-3);
-  font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
-  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
 }
-.vis-purple.is-on .vis-purple__word {
-  transform: translate(var(--dx), var(--dy)) scale(0.2);
-  opacity: 0;
+.vis-hand {
+  font-family: 'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 20px;
 }
-.vis-purple__family {
-  opacity: 0;
-  transition: opacity var(--dur-med) var(--ease-out) 650ms;
+.vis-cond {
+  font-family: var(--vis-font-cond);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 21px;
 }
-.vis-purple.is-on .vis-purple__family {
-  opacity: 1;
+.vis-mono {
+  font-family: var(--vis-font-mono);
+  font-size: 17px;
+}
+.vis-serif {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 19px;
+}
+.vis-purple__spoke {
+  fill: none;
+  stroke: #8b4fe0;
+  stroke-opacity: 0.35;
+  stroke-width: 2;
+  stroke-dasharray: 3 5;
+}
+.vis-purple__node {
+  fill: #8b4fe0;
+  fill-opacity: 0.55;
 }
 .vis-purple__swatch {
-  stroke: var(--art-line);
+  stroke: var(--vis-cyan-2);
   stroke-width: 2;
 }
-.vis-purple__swatch--1 {
-  fill: var(--art-purple-1);
+.vis-purple__family {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 40px;
 }
-.vis-purple__swatch--2 {
-  fill: var(--art-purple-2);
-}
-.vis-purple__swatch--3 {
-  fill: var(--art-purple-3);
+.vis-purple__pips rect {
+  fill: #c9a3ff;
 }
 
-/* ---------- MatchConfidence */
+/* ================================================================ 3. MatchConfidence */
+.vis-match__burst-shape {
+  fill: var(--vis-caption);
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.vis-match__photo {
+  fill: #f3e2c7;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+.vis-match__shoe-messy {
+  fill: #c88ac9;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.vis-match__scrib {
+  fill: none;
+  stroke: #4b5675;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-match__strike {
+  fill: none;
+  stroke: var(--vis-warn);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vis-match__redcircle {
+  fill: none;
+  stroke: var(--vis-warn);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.vis-match__plate {
+  fill: rgba(127, 233, 255, 0.08);
+  stroke: rgba(127, 233, 255, 0.5);
+  stroke-width: 1.5;
+}
+.vis-match__shoe-clean {
+  fill: #8b4fe0;
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.vis-match__shoe-clean-sole {
+  fill: var(--vis-text);
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.vis-match__shoe-clean-line {
+  fill: none;
+  stroke: var(--vis-cyan-2);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.vis-match__diamond {
+  fill: var(--vis-green);
+}
+.vis-match__row {
+  fill: #cfefff;
+}
 .vis-match__link {
   fill: none;
-  stroke: var(--art-good);
-  stroke-width: 5;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+  stroke: var(--vis-gold);
+  stroke-width: 6;
+  stroke-linecap: round;
 }
-.vis-match.is-on .vis-match__link {
-  stroke-dashoffset: 0;
-}
-.vis-match__chip {
-  opacity: 0;
-  transition: opacity var(--dur-med) var(--ease-out) 500ms;
-}
-.vis-match.is-on .vis-match__chip {
-  opacity: 1;
-}
-.vis-match__chip rect {
-  fill: var(--art-good);
-}
-.vis-match__score {
-  fill: var(--art-line);
-}
-
-/* ---------- MigrationFlow */
-.vis-migrate__dot {
-  fill: var(--art-flow);
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-.vis-migrate.is-on .vis-migrate__dot {
-  transform: translateX(250px);
-}
-
-/* ---------- InsightPipeline */
-.vis-pipeline__stage {
-  opacity: 0.35;
-  transition: opacity var(--dur-med) var(--ease-out);
-}
-.vis-pipeline.is-on .vis-pipeline__stage {
-  opacity: 1;
-}
-.vis-pipeline__node {
-  fill: var(--color-surface-2);
-  stroke: var(--art-flow);
-  stroke-width: 4;
-}
-.vis-pipeline__glyph {
-  fill: var(--art-flow);
-}
-.vis-pipeline__mark {
+.vis-match__track {
   fill: none;
-  stroke: var(--art-good);
-  stroke-width: 7;
+  stroke: rgba(127, 233, 255, 0.18);
+  stroke-width: 10;
+}
+.vis-match__arc {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--end);
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.vis-match__num {
+  fill: var(--vis-gold-2);
+  font-family: var(--vis-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 32px;
+}
+.vis-match__word {
+  fill: var(--vis-cyan);
+  font-family: var(--vis-font-mono);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* ================================================================ 4. MigrationFlow */
+.vis-mig__water {
+  fill: #3a8ee8;
+}
+.vis-mig__ground {
+  fill: #1f2d4f;
+}
+.vis-mig__old-face {
+  fill: #a7acb4;
+}
+.vis-mig__old-top {
+  fill: #c9ccd2;
+  stroke: var(--vis-ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.vis-mig__old-side {
+  fill: #6f747d;
+  stroke: var(--vis-ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.vis-mig__old-slots {
+  fill: none;
+  stroke: #6f747d;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-mig__oldcap {
+  fill: #e4e6ea;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+}
+.vis-mig__oldcap-txt {
+  fill: #3b3f46;
+  font-family: var(--vis-font-comic);
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+.vis-mig__arch {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-mig__deck {
+  fill: var(--vis-coral);
+  stroke: var(--vis-ink);
+  stroke-width: 3.5;
+}
+.vis-mig__goldkey {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vis-mig__newlabel {
+  fill: var(--vis-gold);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 22px;
+}
+.vis-mig__intake-tile {
+  stroke: rgba(8, 18, 42, 0.9);
+  stroke-width: 1.5;
+}
+.vis-mig__fan {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vis-mig__end-bars {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 3;
+  stroke-opacity: 0.6;
+  stroke-linecap: round;
+}
+.vis-mig__led {
+  fill: var(--vis-green);
+}
+
+/* ================================================================ 5. InsightPipeline */
+.vis-pipe__stage {
+  fill: var(--vis-cyan);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 24px;
+}
+.vis-pipe__stage--gold {
+  fill: var(--vis-gold);
+}
+.vis-pipe__verb {
+  fill: var(--vis-cyan-2);
+  fill-opacity: 0.75;
+  font-family: var(--vis-font-mono);
+  font-weight: 500;
+  font-size: 17px;
+}
+.vis-pipe__rule {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-pipe__chev {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.7;
+}
+.vis-pipe__guide {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.35;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+}
+.vis-pipe__head {
+  fill: var(--vis-navy-2);
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+}
+.vis-pipe__eye {
+  fill: var(--vis-cyan);
+}
+.vis-pipe__mouth,
+.vis-pipe__antenna {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.vis-pipe__led {
+  fill: var(--vis-green);
+}
+.vis-pipe__gate-frame {
+  fill: rgba(127, 233, 255, 0.06);
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+}
+.vis-pipe__gate-bars {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+}
+.vis-pipe__scan {
+  fill: none;
+  stroke: var(--vis-cyan-2);
+  stroke-width: 3;
+}
+.vis-pipe__shield {
+  fill: var(--vis-navy-2);
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.vis-pipe__tick {
+  fill: none;
+  stroke: var(--vis-green);
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.vis-pipe__slot {
+  fill: rgba(127, 233, 255, 0.05);
+  stroke: rgba(127, 233, 255, 0.4);
+  stroke-width: 1.5;
+}
+.vis-pipe__slot--gold {
+  fill: rgba(255, 207, 74, 0.12);
+  stroke: var(--vis-gold);
+  stroke-width: 2.5;
+}
+.vis-pipe__score {
+  fill: var(--vis-cyan);
+  transform-origin: left;
+}
+.vis-pipe__score--gold {
+  fill: var(--vis-gold);
+}
+.vis-pipe__pip {
+  fill: var(--vis-cyan);
+}
+.vis-pipe__pip--gold {
+  fill: var(--vis-gold);
+}
+.vis-pipe__card {
+  fill: #12305a;
+  stroke: var(--vis-cyan);
+  stroke-width: 2;
+}
+.vis-pipe__card--hot {
+  stroke: var(--vis-gold);
+  stroke-width: 2.5;
+}
+.vis-pipe__card-bars {
+  fill: none;
+  stroke: var(--vis-green);
+  stroke-width: 3.5;
+}
+.vis-pipe__card-line {
+  fill: var(--vis-text);
+}
+.vis-pipe__card-line--dim {
+  fill: var(--vis-cyan);
+  fill-opacity: 0.6;
+}
+.vis-pipe__item--fail {
+  opacity: 0.4;
+}
+.vis-pipe__ghost {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.vis-pipe__x-frame {
+  fill: rgba(255, 93, 122, 0.2);
+  stroke: var(--vis-warn);
+  stroke-width: 2.5;
+}
+.vis-pipe__x-bg {
+  fill: var(--vis-warn);
+}
+.vis-pipe__x-mark {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
 
-/* ---------- CreativeFanOut */
-.vis-fan__frame {
-  transform: translate(var(--dx), var(--dy)) scale(0.6);
-  opacity: 0;
-  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+/* ================================================================ 6. CreativeFanOut */
+.vis-fan__shade {
+  fill: var(--vis-gold);
+  stroke: var(--vis-ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
 }
-.vis-fan.is-on .vis-fan__frame {
-  transform: none;
-  opacity: 1;
+.vis-fan__shade-hi {
+  fill: none;
+  stroke: #fff3c4;
+  stroke-width: 3;
+  stroke-linecap: round;
 }
-.vis-fan__ratio {
-  fill: var(--art-line);
+.vis-fan__base {
+  fill: #1f2d4f;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.vis-fan__floor {
+  fill: #dfe4ea;
+}
+.vis-fan__leaf {
+  fill: none;
+  stroke: #2f8f5b;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.vis-fan__spark {
+  fill: var(--vis-gold);
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.vis-fan__card {
+  transform: rotate(var(--rot));
+}
+
+/* ================================================================ motion */
+@media (prefers-reduced-motion: no-preference) {
+  .vis:not(.is-on) *,
+  .vis:not(.is-on) *::before {
+    animation-play-state: paused !important;
+  }
+
+  /* --- SlideBuilder */
+  .vis-slide__csv {
+    animation: vis-slide-in 620ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-slide__speed {
+    animation: vis-fade-in-out 700ms ease-out both;
+  }
+  .vis-slide__spark {
+    animation: vis-burst 700ms var(--vis-pop) 480ms both;
+  }
+  .vis-slide__core {
+    animation: vis-shake 380ms ease-in-out 520ms both;
+  }
+  .vis-slide__out {
+    animation: vis-pop-from-left 560ms var(--vis-pop) 760ms both;
+  }
+  .vis-slide__bar {
+    animation: vis-grow-y 420ms var(--vis-out) var(--d, 900ms) both;
+  }
+  .vis-slide__insight {
+    animation: vis-pop 420ms var(--vis-pop) 1300ms both;
+  }
+  .vis-clock__min {
+    animation: vis-rewind-min 1500ms var(--vis-out) both;
+  }
+  .vis-clock__hr {
+    animation: vis-rewind-hr 1500ms var(--vis-out) both;
+  }
+
+  /* --- PurpleCollapse */
+  .vis-purple__tag {
+    animation: vis-tumble 1300ms var(--vis-in) var(--d, 400ms) both;
+  }
+  .vis-purple__spoke,
+  .vis-purple__node {
+    animation: vis-fade-in 500ms ease-out var(--d, 900ms) both;
+  }
+  .vis-purple__chip {
+    animation: vis-chip 620ms var(--vis-pop) 1350ms both;
+  }
+  .vis-purple__pips rect {
+    animation: vis-fade-in 300ms ease-out 1750ms both;
+  }
+
+  /* --- MatchConfidence */
+  .vis-match__left {
+    animation: vis-snap-left 620ms var(--vis-pop) both;
+  }
+  .vis-match__right {
+    animation: vis-snap-right 620ms var(--vis-pop) both;
+  }
+  .vis-match__burst {
+    animation: vis-burst 600ms var(--vis-pop) 420ms both;
+  }
+  .vis-match__link {
+    stroke-dasharray: 190;
+    animation: vis-draw-190 360ms ease-out 480ms both;
+  }
+  .vis-match__ring {
+    animation: vis-pop 460ms var(--vis-pop) 560ms both;
+  }
+  .vis-match__arc {
+    animation: vis-ring 900ms var(--vis-out) 650ms both;
+  }
+
+  /* --- MigrationFlow */
+  .vis-mig__tile {
+    animation: vis-stream 900ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-mig__intake {
+    animation: vis-fade-in 400ms ease-out 900ms both;
+  }
+  .vis-mig__new {
+    animation: vis-glow-up 500ms ease-out 700ms both;
+  }
+  .vis-mig__fan {
+    stroke-dasharray: 160;
+    animation: vis-draw-160 420ms ease-out 1200ms both;
+  }
+  .vis-mig__end {
+    animation: vis-pop 420ms var(--vis-pop) var(--d, 1350ms) both;
+  }
+
+  /* --- InsightPipeline */
+  .vis-pipe__agent {
+    animation: vis-pop 380ms var(--vis-pop) var(--d, 0ms) both;
+  }
+  .vis-pipe__item--pass {
+    animation: vis-pipe-pass 1700ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-pipe__item--fail {
+    animation: vis-pipe-fail 1700ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-pipe__x {
+    animation: vis-fade-in 200ms ease-out calc(var(--d, 0ms) + 1000ms) both;
+  }
+  .vis-pipe__scan {
+    animation: vis-scan 1200ms ease-in-out 500ms both;
+  }
+  .vis-pipe__score {
+    animation: vis-grow-x 420ms var(--vis-out) var(--d, 1750ms) both;
+  }
+
+  /* --- CreativeFanOut */
+  .vis-fan__src {
+    animation: vis-pop 380ms var(--vis-pop) both;
+  }
+  .vis-fan__spark {
+    animation: vis-burst 600ms var(--vis-pop) 200ms both;
+  }
+  .vis-fan__card {
+    animation: vis-deal 700ms var(--vis-pop) var(--d, 250ms) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vis,
+  .vis * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- keyframes */
+@keyframes vis-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vis-fade-in-out {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes vis-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes vis-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-20deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15) rotate(4deg);
+  }
+}
+@keyframes vis-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translate(-3px, 2px) rotate(-3deg);
+  }
+  50% {
+    transform: translate(3px, -2px) rotate(3deg);
+  }
+  75% {
+    transform: translate(-2px, 1px) rotate(-2deg);
+  }
+}
+@keyframes vis-slide-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(-8deg);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes vis-pop-from-left {
+  from {
+    opacity: 0;
+    transform: translate(-150px, 0) scale(0.25);
+  }
+}
+@keyframes vis-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes vis-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes vis-rewind-min {
+  from {
+    transform: rotate(1080deg);
+  }
+}
+@keyframes vis-rewind-hr {
+  from {
+    transform: rotate(140deg);
+  }
+}
+@keyframes vis-tumble {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--r));
+  }
+  12% {
+    transform: rotate(calc(var(--r) * -1)) translate(0, -3px);
+  }
+  24% {
+    opacity: 1;
+    transform: rotate(var(--r));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(0.1);
+  }
+}
+@keyframes vis-chip {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes vis-snap-left {
+  0% {
+    opacity: 0;
+    transform: translate(-110px, 0) rotate(-10deg);
+  }
+  20% {
+    opacity: 1;
+  }
+}
+@keyframes vis-snap-right {
+  0% {
+    opacity: 0;
+    transform: translate(110px, 0) rotate(10deg);
+  }
+  20% {
+    opacity: 1;
+  }
+}
+@keyframes vis-draw-190 {
+  from {
+    stroke-dashoffset: 190;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-draw-160 {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-ring {
+  from {
+    stroke-dashoffset: var(--c);
+  }
+}
+@keyframes vis-stream {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+}
+@keyframes vis-glow-up {
+  from {
+    opacity: 0.35;
+  }
+}
+@keyframes vis-pipe-pass {
+  0% {
+    opacity: 0;
+    transform: translate(var(--ax), var(--ay)) scale(0.5);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(var(--ax), var(--ay));
+  }
+  25% {
+    transform: translate(var(--ax), var(--ay));
+  }
+  50% {
+    transform: translate(var(--gx), var(--gy));
+  }
+  60% {
+    transform: translate(var(--gx), var(--gy));
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vis-pipe-fail {
+  0% {
+    opacity: 0;
+    transform: translate(var(--ax), var(--ay)) scale(0.5);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(var(--ax), var(--ay));
+  }
+  25% {
+    transform: translate(var(--ax), var(--ay));
+  }
+  50% {
+    transform: translate(var(--gx), var(--gy));
+  }
+  62% {
+    opacity: 1;
+    transform: translate(var(--gx), var(--gy)) rotate(-8deg);
+  }
+  100% {
+    opacity: 0.4;
+    transform: none;
+  }
+}
+@keyframes vis-scan {
+  0% {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(90px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes vis-deal {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(0deg) scale(0.35);
+  }
+  25% {
+    opacity: 1;
+  }
 }

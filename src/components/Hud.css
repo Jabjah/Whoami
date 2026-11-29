@@ -1,101 +1,138 @@
 .hud {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  height: 100px;
+  left: 16px;
+  top: 14px;
+  width: 1568px;
+  height: 72px;
+  z-index: 8;
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 0 40px;
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-surface);
-}
-
-.hud__level {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  min-width: 150px;
-  padding: 8px 18px;
-  border: var(--border-width) solid var(--color-accent);
-  border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-}
-
-.hud__level-prefix {
-  font-size: var(--fs-xs);
-  color: var(--color-text-dim);
-}
-
-.hud__level-value {
-  font-size: var(--fs-lg);
-  font-weight: 800;
-  color: var(--color-accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.hud__motif {
-  display: flex;
-  width: 72px;
-  height: 72px;
-}
-
-.hud__name {
-  flex: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--fs-md);
+  gap: 22px;
+  padding: 0 14px;
   white-space: nowrap;
 }
 
+.hud__lv {
+  width: 112px;
+  height: 52px;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.hud__name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.hud__screen {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--sys-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 .hud__company {
-  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sys-gold);
+  text-transform: uppercase;
 }
 
-.hud__progress {
+.hud__pips {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  margin-left: auto;
 }
-
+.hud__pip-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .hud__pip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  width: 20px;
   height: 20px;
-  min-width: 20px;
-  border: var(--border-width) solid var(--color-border);
-  border-radius: 10px;
-  transition: min-width var(--dur-med) var(--ease-out);
+  transform: rotate(45deg);
+  border: 2px solid rgba(127, 233, 255, 0.6);
+  background: rgba(127, 233, 255, 0.08);
 }
-
 .hud__pip.is-done {
-  background: var(--color-text-dim);
-  border-color: var(--color-text-dim);
+  background: var(--sys-cyan);
+  border-color: var(--sys-cyan);
 }
-
-.hud__pip.is-current {
-  border-color: var(--color-accent);
-  padding: 0 6px;
+.hud__pip.is-on {
+  width: 26px;
+  height: 26px;
+  background: var(--sys-gold);
+  border-color: var(--sys-gold-3);
+  box-shadow: 0 0 12px var(--sys-gold);
 }
-
 .hud__ticks {
   display: flex;
   gap: 4px;
 }
-
 .hud__tick {
-  width: 12px;
-  height: 8px;
+  width: 6px;
+  height: 18px;
   border-radius: 2px;
-  background: var(--color-stat-track);
+  background: rgba(255, 207, 74, 0.25);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.hud__tick.is-on {
+  background: var(--sys-gold);
+  box-shadow: 0 0 6px var(--sys-gold);
 }
 
-.hud__tick.is-on {
-  background: var(--color-accent);
+.hud__cat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sys-gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.hud__cat-art {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+.hud__cat-art > svg {
+  display: block;
+}
+
+.hud__hint {
+  font-size: 20px;
+  color: var(--sys-cyan);
+}
+
+.hud__nav {
+  display: flex;
+  gap: 8px;
+}
+.hud__btn {
+  width: 48px;
+  height: 44px;
+  border: 2px solid rgba(127, 233, 255, 0.6);
+  border-radius: var(--radius-sm);
+  background: rgba(127, 233, 255, 0.08);
+  color: var(--sys-cyan);
+  font-size: 20px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.hud__btn:hover:not(:disabled) {
+  background: rgba(127, 233, 255, 0.22);
+  border-color: var(--sys-cyan);
+}
+.hud__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
 }

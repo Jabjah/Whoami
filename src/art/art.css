@@ -1,4 +1,4 @@
-/* Placeholder art styles. Fills come only from tokens.css. */
+/* Art styles. Avatar block belongs to the avatar; art-* blocks to the motif, bosses and icons. */
 
 /* ---------- Avatar */
 .avatar {
@@ -68,76 +68,171 @@
   stroke-width: 3;
 }
 
-/* ---------- Catalog motif */
-.catalog-motif {
+/* ---------- Catalog motif (SYSTEM language: navy panels, cyan keylines, gold = legendary) */
+.art-cat {
   display: block;
   overflow: visible;
 }
-.catalog-motif__cards {
-  transition: transform var(--dur-slow) var(--ease-out);
+.art-cat__move,
+.art-cat__fade,
+.art-cat__ring-wrap {
+  transition:
+    transform var(--dur-slow, 700ms)
+      var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    opacity var(--dur-slow, 700ms)
+      var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
-.catalog-motif__card {
-  fill: var(--art-card);
-  stroke: var(--art-line);
-  stroke-width: 2;
-}
-.catalog-motif__img {
-  fill: var(--art-crystal);
-}
-.catalog-motif__line {
-  fill: var(--art-card-ink);
-}
-.catalog-motif__glow {
-  fill: var(--art-aura);
-  opacity: 0.2;
-}
-.catalog-motif__crystal {
-  fill: var(--art-crystal);
-  stroke: var(--art-line);
-  stroke-width: 2;
-}
-
-/* ---------- Boss */
-.boss {
-  display: block;
-  overflow: visible;
-  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
-}
-.boss__body {
-  fill: var(--art-boss);
-}
-.boss__detail {
-  fill: var(--art-boss);
-  opacity: 0.6;
-  stroke: var(--art-boss);
-}
-.boss__eye {
-  fill: var(--art-boss-eye);
-}
-.boss--defeated {
-  opacity: 0.55;
-  transform: rotate(-6deg) translateY(8px);
-}
-.boss--defeated .boss__body,
-.boss--defeated .boss__detail {
-  fill: var(--art-boss-defeated);
-  stroke: var(--art-boss-defeated);
-}
-.boss--defeated .boss__eye {
-  fill: var(--art-line);
-}
-.boss__x line {
-  stroke: var(--color-text);
-  stroke-width: 10;
-  stroke-linecap: round;
-}
-
-/* ---------- Icon */
-.icon {
-  display: block;
-  fill: none;
-  stroke: var(--art-icon);
-  stroke-width: 3;
-  stroke-linecap: round;
+.art-cat__main,
+.art-cat__mini,
+.art-cat__ghost {
   stroke-linejoin: round;
+  transition:
+    stroke var(--dur-slow, 700ms) ease,
+    stroke-width var(--dur-slow, 700ms) ease;
+}
+.art-cat__main {
+  fill: var(--art-cat-panel, #102a4c);
+  stroke: var(--art-cat-key, #7fe9ff);
+  stroke-width: 3;
+}
+.art-cat__mini {
+  fill: var(--art-cat-panel-2, #0f2240);
+  stroke: var(--art-cat-key, #7fe9ff);
+  stroke-width: 2.5;
+}
+.art-cat__ghost {
+  fill: var(--art-cat-panel-2, #0f2240);
+  stroke: var(--art-cat-key, #7fe9ff);
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+}
+.art-cat__img {
+  fill: var(--art-cat-gold, #ffcf4a);
+}
+.art-cat__img-ink {
+  fill: var(--art-cat-panel, #102a4c);
+}
+.art-cat__mini-img,
+.art-cat__bar-cy {
+  fill: var(--art-cat-key, #7fe9ff);
+}
+.art-cat__bar-hi {
+  fill: #ffffff;
+}
+.art-cat__bar {
+  fill: var(--art-cat-text, #cfefff);
+}
+.art-cat__dia {
+  fill: var(--art-cat-good, #9dffb4);
+}
+.art-cat__link {
+  fill: none;
+  stroke: var(--art-cat-key, #7fe9ff);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-opacity: 0.85;
+  transition: stroke var(--dur-slow, 700ms) ease;
+}
+.art-cat__link-node {
+  fill: var(--art-cat-key, #7fe9ff);
+  stroke: var(--art-cat-panel, #102a4c);
+  stroke-width: 1.5;
+  transition: fill var(--dur-slow, 700ms) ease;
+}
+.art-cat__orbit {
+  fill: none;
+  stroke: var(--art-cat-gold, #ffcf4a);
+  stroke-width: 2;
+  stroke-dasharray: 3 7;
+  stroke-opacity: 0.8;
+}
+.art-cat__ring-node {
+  fill: var(--art-cat-key, #7fe9ff);
+  stroke: var(--art-cat-panel, #102a4c);
+  stroke-width: 1.5;
+}
+.art-cat__ring-node--big {
+  fill: var(--art-cat-gold, #ffcf4a);
+}
+.art-cat__ring {
+  animation: art-cat-spin 60s linear infinite;
+}
+/* legendary: gold keyline on the hero card and the links */
+.art-cat--legendary .art-cat__main {
+  stroke: var(--art-cat-gold, #ffcf4a);
+  stroke-width: 4;
+}
+.art-cat--legendary .art-cat__link {
+  stroke: var(--art-cat-gold, #ffcf4a);
+}
+.art-cat--legendary .art-cat__link-node {
+  fill: var(--art-cat-gold-2, #fff3c4);
+}
+/* HUD size: fatter keylines, drop fine print */
+.art-cat--compact .art-cat__main {
+  stroke-width: 6;
+}
+.art-cat--compact .art-cat__mini {
+  stroke-width: 6;
+}
+.art-cat--compact .art-cat__ghost {
+  stroke-width: 4;
+}
+.art-cat--compact .art-cat__link {
+  stroke-width: 6;
+}
+.art-cat--compact .art-cat__orbit {
+  stroke-width: 5;
+  stroke-dasharray: none;
+}
+.art-cat--compact .art-cat__fine {
+  display: none;
+}
+@keyframes art-cat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Boss (INK language: comic villains) */
+.art-boss {
+  display: block;
+  overflow: visible;
+  transition: filter var(--dur-med, 350ms)
+    var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+.art-boss__figure {
+  transform-box: view-box;
+  transform-origin: 50% 97%;
+  transition: transform var(--dur-med, 350ms)
+    var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+.art-boss--defeated {
+  filter: saturate(0.25) brightness(0.92);
+}
+.art-boss--defeated .art-boss__figure {
+  transform: rotate(-4deg) translateY(4px) scaleY(0.97);
+}
+
+/* ---------- Icon (SYSTEM line glyphs; colour comes from currentColor) */
+.art-icon {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-cat__move,
+  .art-cat__fade,
+  .art-cat__ring-wrap,
+  .art-cat__main,
+  .art-cat__mini,
+  .art-cat__ghost,
+  .art-boss,
+  .art-boss__figure {
+    transition: none;
+  }
+  .art-cat__ring {
+    animation: none;
+  }
 }

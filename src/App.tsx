@@ -1,13 +1,13 @@
 import { chapters } from './content';
+import { CharacterSheet } from './components/CharacterSheet';
 import { DetailPanel } from './components/DetailPanel';
 import { Hud } from './components/Hud';
 import { KeyHints } from './components/KeyHints';
-import { NavControls } from './components/NavControls';
 import { Stage } from './components/Stage';
 import { NavProvider, useNav } from './nav/NavContext';
 import type { ScreenId } from './nav/screens';
-import { CharacterSheet } from './screens/CharacterSheet';
 import { Chapter } from './screens/Chapter';
+import { Character } from './screens/Character';
 import { detailsFor } from './screens/details';
 import { Final } from './screens/Final';
 import { Quests } from './screens/Quests';
@@ -20,7 +20,7 @@ function ScreenView({ id }: { id: ScreenId }) {
     case 'title':
       return <Title />;
     case 'character':
-      return <CharacterSheet />;
+      return <Character />;
     case 'quests':
       return <Quests />;
     case 'rewind':
@@ -45,9 +45,10 @@ function Shell() {
     <Stage onAdvance={nav.next}>
       {nav.screenId !== 'title' && <Hud />}
       <ScreenView key={nav.screenId} id={nav.screenId} />
+      {/* Mounted once and never unmounted: it changes mode with CSS transitions. */}
+      <CharacterSheet />
       {details && <DetailPanel heading={details.heading} sections={details.sections} onClose={nav.collapse} />}
       <KeyHints visible={nav.hintsVisible} />
-      <NavControls />
     </Stage>
   );
 }

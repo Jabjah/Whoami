@@ -1,19 +1,69 @@
-.quests {
-  justify-content: center;
+.quests__page {
+  inset: 0;
+  padding: 26px 28px;
 }
-
-.quests__wall {
+.quests__head {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 18px;
+  font-size: 24px;
+  color: var(--sys-green);
+  border-color: var(--sys-green);
+}
+.quests__count {
+  color: var(--sys-gold);
+}
+.quests__grid {
+  margin-top: 26px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 260px;
-  gap: 28px;
+  grid-auto-rows: 300px;
+  gap: 26px;
 }
-
-.quests__wall > li {
+.quests__slot {
+  border: 3px dashed rgba(17, 17, 17, 0.18);
+  border-radius: var(--radius-md);
+}
+.quests__tile {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px 18px 22px;
+  text-align: center;
+  --art-icon: var(--sys-gold);
+  --art-icon-accent: var(--sys-cyan);
 }
-
-.quests__wall .badge {
-  flex: 1;
-  font-size: var(--fs-md);
+.quests__tile.is-new {
+  animation: quest-pop 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.quests__num {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  font-size: 20px;
+  color: var(--sys-gold);
+}
+.quests__icon {
+  display: flex;
+  width: 112px;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 207, 74, 0.3), transparent 70%);
+}
+.quests__label {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+}
+@keyframes quest-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
 }
