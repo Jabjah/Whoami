@@ -589,6 +589,37 @@ export const visualText = {
   platformLoop: {
     stages: ['Catalog and attribution in', 'Fresh data in the UI', 'Publish to ad servers', 'Measurement back as insights'],
   },
+  idMismatch: { left: 'Retailer listing', right: 'Catalog entry', ids: ['UPC', 'GTIN', 'EAN', 'Model'] },
+  confidenceApi: {
+    inputs: ['GTIN', 'Model number', 'Name'],
+    cases: [
+      ['UPC + model match', '100%'],
+      ['Title only', 'Not enough'],
+    ],
+    label: 'Match confidence',
+    check: 'Real GTIN check',
+  },
+  schemaValues: {
+    caption: 'We say purple. They say indigo.',
+    pairs: [
+      ['Purple', 'Indigo'],
+      ['Knit', 'Mesh knit'],
+      ['Regular', 'True to size'],
+    ],
+  },
+  clusterResult: { gauges: ['Coverage', 'Precision'], partner: 'Mirakl', caption: 'Acquisition talks' },
+  oneLogin: {
+    user: 'Advertiser',
+    door: 'One login',
+    systems: ['SSO', 'Brand-to-advertiser mapping', 'Automatic account creation', 'Creative tool via SDK'],
+  },
+  launchPlan: {
+    rows: ['Migration rounds', 'Testing', 'Daily retailer calls', 'External integrations', 'Teams'],
+    rounds: ['Round 1', 'Round 2', 'Round 3'],
+    integrations: ['Integration 1', 'Integration 2'],
+    teams: ['Engineering x3', 'Account', 'Support'],
+  },
+  vantageResult: { from: 'Zero', to: '$XXM+', lines: ['Company 20 → 120', 'Product team 1 → 8'] },
   creativeFanOut: { ratios: ['1:1', '4:5', '9:16', '16:9'] },
 };
 
