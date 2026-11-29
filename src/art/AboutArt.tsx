@@ -84,9 +84,6 @@ function Family() {
         <path d="M 84 182 C 74 210, 72 236, 74 256" fill="none" stroke={INK} strokeWidth="21" strokeLinecap="round" />
         <path d="M 84 182 C 74 210, 72 236, 74 256" fill="none" stroke="#1f8f8a" strokeWidth="13" strokeLinecap="round" />
         <circle cx="74" cy="260" r="8" fill={skin} {...light} />
-        {/* right arm reaches for the small hand */}
-        <path d="M 152 182 C 166 206, 172 236, 174 256" fill="none" stroke={INK} strokeWidth="21" strokeLinecap="round" />
-        <path d="M 152 182 C 166 206, 172 236, 174 256" fill="none" stroke="#1f8f8a" strokeWidth="13" strokeLinecap="round" />
         <path d="M 80 262 C 76 206, 88 170, 118 166 C 148 170, 160 206, 156 262 Z" fill="#1f8f8a" {...heavy} />
         <path d="M 126 170 C 150 178, 158 214, 156 262 L 136 262 C 142 224, 140 192, 126 170 Z" fill="#136b67" />
         <path d="M 126 170 C 150 178, 158 214, 156 262 L 136 262 C 142 224, 140 192, 126 170 Z" fill={`url(#${dots})`} />
@@ -101,10 +98,29 @@ function Family() {
         />
         <path d="M 104 102 C 112 96, 124 96, 132 102" fill="none" stroke="#6b4630" strokeWidth="4" strokeLinecap="round" />
         <path d="M 100 116 C 110 110, 126 110, 138 116" fill="none" stroke="#6b4630" strokeWidth="4" strokeLinecap="round" />
+
+        {/* the baby, six months, up on dad's shoulder: back of a small round head and one little arm */}
+        <g className="art-about-baby">
+          <path d="M 136 176 C 134 158, 146 148, 162 150 C 178 152, 184 166, 180 184 C 168 190, 148 188, 136 176 Z" fill="#ffcf4a" {...heavy} strokeWidth={4} />
+          <path d="M 166 152 C 178 158, 182 170, 180 184 C 174 186, 170 186, 166 186 C 170 174, 170 162, 166 152 Z" fill="#e8a92a" />
+          {/* a little arm over the shoulder */}
+          <path d="M 146 172 C 140 180, 136 188, 134 196" fill="none" stroke={INK} strokeWidth="14" strokeLinecap="round" />
+          <path d="M 146 172 C 140 180, 136 188, 134 196" fill="none" stroke="#ffcf4a" strokeWidth="7" strokeLinecap="round" />
+          <circle cx="133" cy="199" r="5.5" fill="#f3c9a6" {...light} strokeWidth={2.4} />
+          <ellipse cx="146" cy="140" rx="4" ry="5.5" fill="#f3c9a6" {...light} strokeWidth={2.2} />
+          <circle cx="161" cy="138" r="18" fill="#f3c9a6" {...heavy} strokeWidth={4} />
+          <path d="M 168 124 C 176 130, 179 140, 177 150 C 172 154, 166 156, 160 156 C 168 146, 170 134, 168 124 Z" fill="#dca582" />
+          <path d="M 156 121 C 158 114, 166 112, 170 117 C 165 117, 162 120, 162 124" fill="none" stroke="#8a5a3a" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M 150 124 C 154 120, 160 120, 164 122" fill="none" stroke="#8a5a3a" strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+        {/* dad's arm comes up to hold the baby */}
+        <path d="M 152 186 C 170 200, 184 196, 182 182" fill="none" stroke={INK} strokeWidth="21" strokeLinecap="round" />
+        <path d="M 152 186 C 170 200, 184 196, 182 182" fill="none" stroke="#1f8f8a" strokeWidth="13" strokeLinecap="round" />
+        <circle cx="181" cy="178" r="8" fill={skin} {...light} />
       </g>
 
       {/* --- mum (right) --- */}
-      <g className="art-about-mum">
+      <g className="art-about-mum" transform="translate(-44 0)">
         <path d="M 266 252 L 264 322 C 264 328, 280 328, 280 322 L 284 262 Z" fill="#33507f" {...light} />
         <path d="M 300 252 L 304 322 C 304 328, 288 328, 288 322 L 286 262 Z" fill="#2a4068" {...light} />
         <ellipse cx="270" cy="326" rx="12" ry="6" fill={INK} />
@@ -112,8 +128,6 @@ function Family() {
         <path d="M 312 186 C 322 212, 324 236, 322 256" fill="none" stroke={INK} strokeWidth="20" strokeLinecap="round" />
         <path d="M 312 186 C 322 212, 324 236, 322 256" fill="none" stroke="#ff7a59" strokeWidth="12" strokeLinecap="round" />
         <circle cx="322" cy="260" r="7.5" fill={skin} {...light} />
-        <path d="M 256 186 C 242 210, 232 238, 226 256" fill="none" stroke={INK} strokeWidth="20" strokeLinecap="round" />
-        <path d="M 256 186 C 242 210, 232 238, 226 256" fill="none" stroke="#ff7a59" strokeWidth="12" strokeLinecap="round" />
         <path d="M 252 264 C 248 210, 258 176, 284 172 C 310 176, 320 210, 316 264 Z" fill="#ff7a59" {...heavy} />
         <path d="M 292 176 C 314 186, 320 222, 316 264 L 300 264 C 304 226, 302 196, 292 176 Z" fill="#d9573a" />
         <path d="M 292 176 C 314 186, 320 222, 316 264 L 300 264 C 304 226, 302 196, 292 176 Z" fill={`url(#${dots})`} />
@@ -129,35 +143,14 @@ function Family() {
         <path d="M 274 170 C 280 166, 290 166, 296 170" fill="none" stroke="#ffcf4a" strokeWidth="5" strokeLinecap="round" />
       </g>
 
-      {/* --- little one (middle), a hand in each --- */}
-      <g className="art-about-kid">
-        <path d="M 190 284 L 189 322 C 189 327, 201 327, 200 322 L 200 290 Z" fill="#33507f" {...light} />
-        <path d="M 212 284 L 213 322 C 213 327, 201 327, 202 322 L 202 290 Z" fill="#2a4068" {...light} />
-        <ellipse cx="193" cy="325" rx="9" ry="5" fill="#e8243f" {...light} strokeWidth={2} />
-        <ellipse cx="209" cy="325" rx="9" ry="5" fill="#e8243f" {...light} strokeWidth={2} />
-        <path d="M 186 248 C 180 254, 178 258, 176 260" fill="none" stroke={INK} strokeWidth="15" strokeLinecap="round" />
-        <path d="M 186 248 C 180 254, 178 258, 176 260" fill="none" stroke="#ffcf4a" strokeWidth="8" strokeLinecap="round" />
-        <path d="M 216 248 C 222 254, 224 258, 226 260" fill="none" stroke={INK} strokeWidth="15" strokeLinecap="round" />
-        <path d="M 216 248 C 222 254, 224 258, 226 260" fill="none" stroke="#ffcf4a" strokeWidth="8" strokeLinecap="round" />
-        <path d="M 182 292 C 180 260, 188 240, 201 238 C 214 240, 222 260, 220 292 Z" fill="#ffcf4a" {...heavy} />
-        <path d="M 206 242 C 218 250, 222 270, 220 292 L 210 292 C 212 272, 212 254, 206 242 Z" fill="#e8a92a" />
-        <ellipse cx="183" cy="216" rx="4.5" ry="6" fill={skin} {...light} strokeWidth={2.4} />
-        <ellipse cx="219" cy="216" rx="4.5" ry="6" fill={skin} {...light} strokeWidth={2.4} />
-        <path
-          d="M 184 214 C 182 196, 190 190, 201 190 C 212 190, 220 196, 218 214 C 217 226, 210 232, 201 232 C 192 232, 185 226, 184 214 Z"
-          fill="#5a3a24"
-          {...heavy}
-          strokeWidth={4.2}
-        />
-        <path d="M 198 191 C 196 182, 202 176, 208 178 C 204 182, 203 186, 204 191" fill="#5a3a24" {...light} strokeWidth={2.6} />
-      </g>
-      {/* the hands where they meet */}
-      <circle cx="175" cy="261" r="7.5" fill={skin} {...light} />
-      <circle cx="226" cy="261" r="7.5" fill={skin} {...light} />
+      {/* mum's arm around dad's back */}
+      <path d="M 214 188 C 196 214, 176 230, 150 236" fill="none" stroke={INK} strokeWidth="20" strokeLinecap="round" />
+      <path d="M 214 188 C 196 214, 176 230, 150 236" fill="none" stroke="#ff7a59" strokeWidth="12" strokeLinecap="round" />
+      <circle cx="146" cy="237" r="7.5" fill={skin} {...light} />
 
-      <Heart x={201} y={150} s={1.5} />
-      <Heart x={236} y={118} s={0.85} fill="#ffcf4a" />
-      <Heart x={168} y={122} s={0.7} fill="#ffffff" />
+      <Heart x={196} y={100} s={1.5} />
+      <Heart x={232} y={70} s={0.85} fill="#ffcf4a" />
+      <Heart x={168} y={84} s={0.7} fill="#ffffff" />
     </svg>
   );
 }
@@ -173,29 +166,32 @@ function DogEar({ tone }: { tone: string }) {
         fill={tone}
         {...heavy}
       />
-      <path d="M 122 122 C 116 104, 114 88, 116 74 C 132 80, 146 92, 158 108 Z" fill="#d98a4e" />
-      <circle cx="146" cy="74" r="5" fill="#8a96ac" />
+      <path d="M 122 122 C 116 104, 114 88, 116 74 C 132 80, 146 92, 158 108 Z" fill="#f0b277" />
+      <circle cx="146" cy="74" r="5" fill="#d9935a" />
       {/* the folded tip, flopping forward and out */}
       <path
         d="M 100 64 L 136 52 C 130 70, 112 88, 82 102 C 80 98, 84 86, 90 76 C 93 70, 96 66, 100 64 Z"
-        fill="#3a3d4c"
+        fill="#9a4f26"
         {...heavy}
         strokeWidth={4.2}
       />
-      <path d="M 104 70 C 112 66, 122 62, 130 58" fill="none" stroke="#6a7088" strokeWidth="3" strokeLinecap="round" />
+      <path d="M 92 92 C 104 84, 118 74, 128 62" fill="none" stroke="#d9935a" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M 104 70 C 112 66, 122 62, 130 58" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
     </g>
   );
 }
 
-/** A happy mini Australian shepherd: blue merle tri, white blaze and ruff, copper points. */
+/** A happy mini Australian shepherd: a brown-and-black merle, chestnut coat with black flecks, white blaze and ruff, tan points. */
 function Dog() {
   const u = useUid();
   const clip = `${u}-dog-head`;
   const chestClip = `${u}-dog-chest`;
   const dots = `${u}-dog-dots`;
-  const merle = "#aab6c9";
-  const black = "#262833";
-  const copper = "#d98a4e";
+  const merle = "#b0612f";
+  const black = "#6e3318";
+  const copper = "#f0b277";
+  const mottle = "#d9935a";
+  const fleck = "#1e1512";
   const head =
     "M 200 64 C 252 62, 292 92, 300 142 C 306 170, 314 188, 330 202 L 310 208 L 324 226 L 300 228 L 308 248 C 280 264, 240 276, 200 276 C 160 276, 120 264, 92 248 L 100 228 L 76 226 L 90 208 L 70 202 C 86 188, 94 170, 100 142 C 108 92, 148 66, 200 64 Z";
   const chest = "M 34 380 C 46 300, 98 250, 150 244 L 250 244 C 302 250, 354 300, 366 380 Z";
@@ -220,8 +216,13 @@ function Dog() {
       <g clipPath={`url(#${chestClip})`}>
         <path d="M 20 300 C 60 260, 110 262, 130 300 C 140 330, 110 360, 70 380 L 20 380 Z" fill={black} />
         <path d="M 300 262 C 330 270, 360 300, 370 340 L 330 340 C 320 310, 306 290, 290 280 Z" fill={black} />
-        <circle cx="300" cy="320" r="7" fill={black} />
-        <circle cx="318" cy="350" r="5" fill={black} />
+        <circle cx="300" cy="320" r="7" fill={mottle} />
+        <circle cx="318" cy="350" r="5" fill={mottle} />
+        <circle cx="70" cy="330" r="6" fill={mottle} />
+        <path d="M 60 306 C 74 296, 92 300, 94 314 C 84 326, 66 324, 60 306 Z" fill={fleck} />
+        <path d="M 316 292 C 330 290, 340 300, 336 312 C 326 316, 314 308, 316 292 Z" fill={fleck} />
+        <circle cx="104" cy="344" r="4.5" fill={fleck} />
+        <circle cx="338" cy="336" r="4" fill={fleck} />
         <path d="M 290 280 C 330 300, 350 340, 356 380 L 300 380 Z" fill={INK} opacity="0.16" />
       </g>
       <path d={chest} fill="none" {...heavy} />
@@ -232,7 +233,7 @@ function Dog() {
         {...heavy}
         strokeWidth={4.2}
       />
-      <path d="M 240 300 C 262 320, 272 350, 272 380 L 288 380 C 290 338, 276 298, 252 270 Z" fill="#dfe6f2" />
+      <path d="M 240 300 C 262 320, 272 350, 272 380 L 288 380 C 290 338, 276 298, 252 270 Z" fill="#f1e3d6" />
       <path d="M 150 322 C 156 330, 158 340, 156 350" fill="none" {...light} strokeWidth={2.6} />
       <path d="M 186 330 C 190 338, 192 346, 190 356" fill="none" {...light} strokeWidth={2.6} />
       <path d="M 224 326 C 222 336, 222 344, 226 352" fill="none" {...light} strokeWidth={2.6} />
@@ -249,9 +250,19 @@ function Dog() {
           {/* merle patches */}
           <path d="M 86 54 C 140 46, 176 80, 178 120 C 180 152, 166 178, 138 188 C 108 194, 78 180, 66 148 Z" fill={black} />
           <path d="M 232 66 C 274 58, 312 90, 322 132 C 304 150, 274 142, 258 122 C 244 106, 228 90, 232 66 Z" fill={black} />
-          <circle cx="276" cy="178" r="7" fill={black} />
-          <circle cx="296" cy="200" r="4.5" fill={black} />
-          <circle cx="262" cy="200" r="3.5" fill={black} />
+          <circle cx="276" cy="178" r="7" fill={mottle} />
+          <circle cx="296" cy="200" r="4.5" fill={mottle} />
+          <circle cx="262" cy="200" r="3.5" fill={mottle} />
+          <circle cx="132" cy="100" r="6" fill={mottle} />
+          <circle cx="114" cy="140" r="4" fill={mottle} />
+          <circle cx="272" cy="96" r="5" fill={mottle} />
+          {/* black merle patches and flecks mixed through the brown */}
+          <path d="M 112 86 C 128 76, 150 82, 152 98 C 146 112, 124 114, 112 86 Z" fill={fleck} />
+          <path d="M 262 118 C 278 112, 296 120, 300 136 C 288 146, 268 140, 262 118 Z" fill={fleck} />
+          <circle cx="90" cy="168" r="5" fill={fleck} />
+          <circle cx="104" cy="122" r="3.5" fill={fleck} />
+          <circle cx="288" cy="164" r="4" fill={fleck} />
+          <circle cx="250" cy="84" r="3.5" fill={fleck} />
           <path d="M 100 214 C 108 206, 118 208, 120 218 C 114 226, 104 226, 100 214 Z" fill={black} />
           {/* white blaze and muzzle */}
           <path
@@ -273,13 +284,13 @@ function Dog() {
         <path d="M 94 168 C 100 176, 102 186, 100 196" fill="none" {...light} />
         <path d="M 306 168 C 300 176, 298 186, 300 196" fill="none" {...light} />
 
-        {/* eyes: one amber, one blue */}
+        {/* eyes: warm amber */}
         <g className="art-about-dog-eyes">
-          <circle cx="158" cy="160" r="18" fill="#b8692c" {...heavy} strokeWidth={4} />
+          <circle cx="158" cy="160" r="18" fill="#d98f2e" {...heavy} strokeWidth={4} />
           <circle cx="158" cy="160" r="9.5" fill={INK} />
           <circle cx="151" cy="153" r="6.5" fill="#ffffff" />
           <circle cx="164" cy="166" r="2.6" fill="#ffffff" />
-          <circle cx="242" cy="160" r="18" fill="#5ab8ff" {...heavy} strokeWidth={4} />
+          <circle cx="242" cy="160" r="18" fill="#d98f2e" {...heavy} strokeWidth={4} />
           <circle cx="242" cy="160" r="9.5" fill={INK} />
           <circle cx="235" cy="153" r="6.5" fill="#ffffff" />
           <circle cx="248" cy="166" r="2.6" fill="#ffffff" />
