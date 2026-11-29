@@ -84,6 +84,8 @@ export interface LevelUp {
   level: number;
 }
 
+export type LogoName = 'npd' | 'cluster' | 'vantage';
+
 export interface Beat {
   /** Tiny label above the headline. */
   kicker: string;
@@ -111,6 +113,8 @@ export interface Beat {
    * A theme with `steps` opens a detail (click or its number key) that steps through them.
    */
   themes?: Theme[];
+  /** The company's logo, shown in the panel's top-right corner. */
+  logo?: LogoName;
   /** The closing beat: `headline` as a big comic caption, the hero's next level loading, press start. */
   ending?: { level: number };
   chips?: string[];
@@ -441,6 +445,7 @@ export const screens: Record<ScreenId, Screen> = {
     beats: [
       {
         kicker: 'Where I learned retail strategy',
+        logo: 'npd',
         headline: "Director, leading the teams behind retail's biggest names",
         figure: 'retailer-flow',
         chips: ['Amazon', 'Best Buy', 'Sephora', 'Nordstrom', 'Canadian Tire'],
@@ -488,6 +493,7 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'Chapter 2 · Cluster',
         headline: 'My journey at Cluster',
+        logo: 'cluster',
         sub: 'Head of Sales Engineering',
         levelUp: { stage: 2, level: 29 },
         themes: [
@@ -593,6 +599,7 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'Chapter 3 · Vantage',
         headline: 'Launching retail media for Home Depot',
+        logo: 'vantage',
         sub: 'First PM. Led product, design and project management.',
         levelUp: { stage: 3, level: 36 },
         themes: [
@@ -867,6 +874,7 @@ export const visualText = {
 // ---------------------------------------------------------------- UI strings
 
 export const ui = {
+  logoAlt: { npd: 'NPD Group, now Circana', cluster: 'Cluster', vantage: 'Vantage' },
   pressStart: 'Press start',
   /** Shown beside the next level on the closing beat. */
   loading: 'loading…',

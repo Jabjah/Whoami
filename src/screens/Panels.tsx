@@ -1,3 +1,6 @@
+import clusterLogo from '../assets/logos/cluster.png';
+import npdLogo from '../assets/logos/npd.png';
+import vantageLogo from '../assets/logos/vantage.png';
 import {
   aboutTiles,
   achievementNotes,
@@ -7,6 +10,7 @@ import {
   stats,
   ui,
   type Beat,
+  type LogoName,
   type Card,
   type IconLine,
   type LineIconName,
@@ -27,6 +31,14 @@ import './panels.css';
  * One panel per press. Every panel is a pure function of its props (never of the nav
  * state), so the outgoing panel can keep rendering while it slides away.
  */
+
+const LOGOS: Record<LogoName, string> = { npd: npdLogo, cluster: clusterLogo, vantage: vantageLogo };
+
+/** The company's logo in the panel's top-right corner. */
+function BeatLogo({ name }: { name?: LogoName }) {
+  if (!name) return null;
+  return <img className={`beat-logo beat-logo--${name}`} src={LOGOS[name]} alt={ui.logoAlt[name]} />;
+}
 
 function Kicker({ text }: { text: string }) {
   if (!text) return null;
@@ -173,6 +185,7 @@ function RoadmapPanel({ beat, themes, onOpen }: { beat: Beat; themes: Theme[]; o
   const compact = themes.length > 3;
   return (
     <section className={`panel panel--ink panel--tiles${beat.levelUp ? ' panel--levelup' : ''}`}>
+      <BeatLogo name={beat.logo} />
       <div className="panel__text">
         <Kicker text={beat.kicker} />
         <h2 className="headline">{beat.headline}</h2>
@@ -275,6 +288,7 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
         figureLines ? ' panel--figure-lines' : ''
       }${beat.cards ? ' panel--has-cards' : ''}`}
     >
+      <BeatLogo name={beat.logo} />
       <div className="panel__text">
         <Kicker text={beat.kicker} />
         <h2 className="headline">{beat.headline}</h2>

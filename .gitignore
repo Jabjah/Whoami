@@ -6,3 +6,4 @@ docs/BRIEF.md
 *.local
 docs/style-options/ROUND3_COMMON.md
 .env*
+/logos/

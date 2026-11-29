@@ -1336,3 +1336,26 @@
   font-size: 38px;
   letter-spacing: 1.5px;
 }
+
+/* ------------------------------------------------------------------ company logo, top-right of a chapter panel */
+.beat-logo {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  height: 58px;
+  width: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+.beat-logo--npd {
+  top: 18px;
+  height: 104px;
+}
+/* supplied white-on-transparent: shown in ink on the white panel */
+.beat-logo--cluster {
+  filter: brightness(0);
+  opacity: 0.9;
+}
+.beat-logo--vantage {
+  height: 54px;
+}
