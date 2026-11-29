@@ -10,6 +10,15 @@
   gap: 22px;
   padding: 0 14px;
   white-space: nowrap;
+  transition:
+    opacity 300ms var(--ease-out) 400ms,
+    transform 300ms var(--ease-out) 400ms;
+}
+.hud.is-off {
+  opacity: 0;
+  transform: translateY(-110px);
+  pointer-events: none;
+  transition-delay: 0s;
 }
 
 .hud__lv {
@@ -19,12 +28,6 @@
   flex-shrink: 0;
 }
 
-.hud__name {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  min-width: 0;
-}
 .hud__screen {
   font-family: var(--font-display);
   font-weight: 700;
@@ -33,24 +36,12 @@
   text-transform: uppercase;
   letter-spacing: 1px;
 }
-.hud__company {
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--sys-gold);
-  text-transform: uppercase;
-}
 
 .hud__pips {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-left: auto;
-}
-.hud__pip-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 .hud__pip {
   display: block;
@@ -71,22 +62,6 @@
   border-color: var(--sys-gold-3);
   box-shadow: 0 0 12px var(--sys-gold);
 }
-.hud__ticks {
-  display: flex;
-  gap: 4px;
-}
-.hud__tick {
-  width: 6px;
-  height: 18px;
-  border-radius: 2px;
-  background: rgba(255, 207, 74, 0.25);
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-.hud__tick.is-on {
-  background: var(--sys-gold);
-  box-shadow: 0 0 6px var(--sys-gold);
-}
-
 .hud__cat {
   display: flex;
   align-items: center;
@@ -107,6 +82,7 @@
 }
 
 .hud__hint {
+  white-space: pre;
   font-size: 20px;
   color: var(--sys-cyan);
 }

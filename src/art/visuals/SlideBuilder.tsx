@@ -25,9 +25,13 @@ export function useVisualRun(active: boolean): { on: boolean; run: number } {
     const outer = requestAnimationFrame(() => {
       inner = requestAnimationFrame(() => setOn(true));
     });
+    // rAF never fires in background tabs and some headless renders: start anyway,
+    // so the animation still plays through to its finished frame.
+    const fallback = window.setTimeout(() => setOn(true), 120);
     return () => {
       cancelAnimationFrame(outer);
       cancelAnimationFrame(inner);
+      window.clearTimeout(fallback);
     };
   }, [active]);
   return { on: active && on, run };

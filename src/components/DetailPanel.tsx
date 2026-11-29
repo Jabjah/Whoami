@@ -1,40 +1,29 @@
+import type { ReactNode } from 'react';
 import { ui } from '../content';
 import './DetailPanel.css';
 
-export interface DetailSection {
-  title: string;
-  lines: string[];
-}
-
-interface DetailPanelProps {
+interface OverlayProps {
+  kicker: string;
   heading: string;
-  sections: DetailSection[];
   onClose: () => void;
+  /** Taller box for a side-quest card with a visual. */
+  wide?: boolean;
+  children: ReactNode;
 }
 
-/** System panel over the story stage (the character sheet stays visible) listing the `details` lines. */
-export function DetailPanel({ heading, sections, onClose }: DetailPanelProps) {
+/** A System panel over the content area (the hero stays visible): presenter notes or a side-quest card. */
+export function Overlay({ kicker, heading, onClose, wide, children }: OverlayProps) {
   return (
-    <div className="detail-panel" data-no-advance onClick={onClose}>
-      <div className="detail-panel__box sys" onClick={(e) => e.stopPropagation()}>
-        <header className="detail-panel__header">
-          <h2 className="detail-panel__heading">
-            <i className="dia" aria-hidden="true" /> {heading}
-          </h2>
-          <span className="detail-panel__close mono">{ui.hints.close}</span>
+    <div className="overlay" data-no-advance onClick={onClose}>
+      <div className={`overlay__box sys${wide ? ' overlay__box--wide' : ''}`} onClick={(e) => e.stopPropagation()}>
+        <header className="overlay__header">
+          <div>
+            <span className="sys-kicker">◆ {kicker}</span>
+            <h2 className="overlay__heading">{heading}</h2>
+          </div>
+          <span className="overlay__close mono">{ui.hints.close}</span>
         </header>
-        <div className={`detail-panel__sections detail-panel__sections--n${Math.min(sections.length, 3)}`}>
-          {sections.map((s, i) => (
-            <section key={i} className="detail-panel__section">
-              <h3 className="detail-panel__title sys-kicker">◆ {s.title}</h3>
-              <ul className="detail-panel__lines">
-                {s.lines.map((line, j) => (
-                  <li key={j}>{line}</li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        {children}
       </div>
     </div>
   );

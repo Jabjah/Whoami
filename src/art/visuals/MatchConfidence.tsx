@@ -38,7 +38,12 @@ function useCountUp(target: number, on: boolean, delayMs: number, durMs: number)
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // rAF may never fire (background tab, headless): land on the final number regardless.
+    const fallback = window.setTimeout(() => setV(target), delayMs + durMs + 150);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(fallback);
+    };
   }, [on, target, delayMs, durMs, reduced]);
   return v;
 }

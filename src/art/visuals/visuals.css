@@ -1044,3 +1044,1045 @@
     opacity: 1;
   }
 }
+
+/* ================================================================
+ * 7–10. ManualGrind, FilterVanish, SchemaMap, PlatformLoop
+ * Same contract: base = finished frame; motion only under no-preference.
+ * ================================================================ */
+.vis-grind__station,
+.vis-grind__cursor,
+.vis-grind__flying,
+.vis-grind__page,
+.vis-grind__sheet,
+.vis-grind__caption,
+.vis-grind__again,
+.vis-vanish__card,
+.vis-vanish__hole,
+.vis-vanish__chip-on,
+.vis-vanish__cursor,
+.vis-vanish__ripple,
+.vis-vanish__caption,
+.vis-schema__left,
+.vis-schema__right,
+.vis-schema__traveller,
+.vis-schema__check,
+.vis-loop__station,
+.vis-loop__in-card,
+.vis-loop__ok,
+.vis-loop__insight,
+.vis-loop__fresh {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-grind__bar,
+.vis-loop__bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.vis-schema__value-line {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+.vis-grind__cursor,
+.vis-vanish__cursor {
+  transform-origin: 0 0;
+}
+
+/* ---------------------------------------------------------------- 7. ManualGrind */
+.vis-grind__band {
+  fill: #fff4d8;
+}
+.vis-grind__titlebar {
+  fill: #1f2d4f;
+}
+.vis-grind__field {
+  fill: #ffffff;
+  stroke: var(--vis-ink);
+  stroke-width: 1.8;
+}
+.vis-grind__scrib {
+  fill: none;
+  stroke: #9aa3b5;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-grind__btn {
+  fill: var(--vis-coral);
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+.vis-grind__btn-icon {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-grind__grid {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 1.3;
+}
+.vis-grind__cellscrib {
+  fill: none;
+  stroke: #6b7590;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.vis-grind__sel {
+  fill: rgba(58, 142, 232, 0.22);
+  stroke: #1f6fd1;
+  stroke-width: 3.5;
+  stroke-dasharray: 8 5;
+}
+.vis-grind__board {
+  fill: #c98a66;
+}
+.vis-grind__clip {
+  fill: #c9ccd2;
+}
+.vis-grind__paste-block {
+  fill: rgba(58, 142, 232, 0.22);
+  stroke: #1f6fd1;
+  stroke-width: 2.5;
+}
+.vis-grind__bar {
+  fill: #3e6496;
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+.vis-grind__loop,
+.vis-grind__loop-head {
+  fill: none;
+  stroke: var(--vis-coral);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-grind__loop {
+  stroke-dasharray: 16 11;
+}
+.vis-grind__again-arc,
+.vis-grind__again-head {
+  fill: none;
+  stroke: var(--vis-coral);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-grind__cal-band {
+  fill: var(--vis-coral);
+}
+.vis-grind__ring {
+  fill: #1f2d4f;
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+}
+.vis-grind__day {
+  fill: none;
+  stroke: #c9ccd2;
+  stroke-width: 1.2;
+}
+.vis-grind__x {
+  fill: none;
+  stroke: #e8243f;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.vis-grind__caption-txt {
+  font-size: 30px;
+}
+.vis-grind__drop {
+  fill: #7fd3f0;
+  stroke: var(--vis-ink);
+  stroke-width: 1.5;
+}
+.vis-grind__flying,
+.vis-grind__page {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- 8. FilterVanish */
+.vis-vanish__header {
+  fill: #1f2d4f;
+}
+.vis-vanish__logo {
+  fill: var(--vis-coral);
+}
+.vis-vanish__header-ink {
+  fill: #ffffff;
+}
+.vis-vanish__mag {
+  fill: none;
+  stroke: #1f2d4f;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.vis-vanish__cart {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-vanish__chip-off {
+  fill: #ffffff;
+  stroke: #6b7590;
+  stroke-width: 2;
+}
+.vis-vanish__chip-off--main {
+  stroke: var(--vis-ink);
+  stroke-width: 2.5;
+}
+.vis-vanish__chip-scrib {
+  fill: none;
+  stroke: #9aa3b5;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-vanish__box-off {
+  fill: #ffffff;
+  stroke: var(--vis-ink);
+  stroke-width: 2;
+}
+.vis-vanish__chip {
+  fill: #7b3fc4;
+  stroke: var(--vis-ink);
+  stroke-width: 3;
+}
+.vis-vanish__tick {
+  fill: none;
+  stroke: #7b3fc4;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-vanish__chip-txt {
+  fill: #ffffff;
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.3px;
+}
+.vis-vanish__chip-txt--off {
+  fill: var(--vis-ink);
+}
+.vis-vanish__chip-was {
+  opacity: 0;
+}
+.vis-vanish__ripple {
+  fill: none;
+  stroke: #7b3fc4;
+  stroke-width: 3;
+  opacity: 0;
+}
+.vis-vanish__tag {
+  fill: #1f2d4f;
+}
+.vis-vanish__tag-txt {
+  fill: var(--vis-caption);
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.4px;
+}
+.vis-vanish__tag-ghost {
+  fill: none;
+  stroke: #9aa3b5;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.vis-vanish__tag-ghost-txt {
+  fill: #9aa3b5;
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.4px;
+}
+.vis-vanish__swatch-missing {
+  fill: #ffffff;
+  stroke: var(--vis-warn);
+  stroke-width: 2;
+  stroke-dasharray: 3 2.5;
+}
+.vis-vanish__q {
+  fill: var(--vis-warn);
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 14px;
+}
+.vis-vanish__name {
+  fill: none;
+  stroke: #4b5675;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.vis-vanish__card--gone {
+  opacity: 0;
+}
+.vis-vanish__hole-frame {
+  fill: rgba(31, 45, 79, 0.05);
+  stroke: #9aa3b5;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+.vis-vanish__hole-ring {
+  fill: none;
+  stroke: #c9ccd2;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+.vis-vanish__hole-q {
+  fill: #b5bccb;
+  font-family: var(--vis-font-comic);
+  font-size: 26px;
+}
+.vis-vanish__caption-txt {
+  font-size: 22px;
+}
+
+/* ---------------------------------------------------------------- 9. SchemaMap */
+.vis-schema__chev {
+  fill: none;
+  stroke: var(--vis-cyan-deep, #3cc7ef);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-schema__diamond {
+  fill: var(--vis-gold);
+}
+.vis-schema__title {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 21px;
+}
+.vis-schema__rule {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-schema__row {
+  fill: rgba(127, 233, 255, 0.07);
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-schema__field {
+  fill: var(--vis-cyan);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 17px;
+}
+.vis-schema__chip {
+  stroke: var(--vis-cyan-2);
+  stroke-width: 2;
+}
+.vis-schema__chip--fabric {
+  fill: #1fb5b0;
+}
+.vis-schema__chip--fit {
+  fill: var(--vis-gold);
+}
+.vis-schema__fit {
+  fill: none;
+  stroke: #111111;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-schema__header {
+  fill: var(--vis-coral);
+}
+.vis-schema__rtitle {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-comic);
+  font-size: 30px;
+  letter-spacing: 1.5px;
+}
+.vis-schema__photo {
+  fill: #f3e2c7;
+}
+.vis-schema__shoe {
+  fill: #8b4fe0;
+}
+.vis-schema__scrib {
+  fill: none;
+  stroke: #4b5675;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.vis-schema__label {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-cond);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 19px;
+}
+.vis-schema__empty {
+  opacity: 0;
+  fill: none;
+  stroke: #c9ccd2;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.vis-schema__wire {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vis-schema__flow {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.012 0.098;
+}
+.vis-schema__port {
+  fill: var(--vis-cyan);
+  stroke: #0b1530;
+  stroke-width: 2;
+}
+.vis-schema__port--ink {
+  fill: var(--vis-coral);
+  stroke: var(--vis-ink);
+}
+.vis-schema__value-line {
+  fill: none;
+  stroke: var(--vis-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-schema__check-bg {
+  fill: #5ccf8f;
+}
+.vis-schema__tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------------------------------------------------------------- 10. PlatformLoop */
+.vis-loop__screen {
+  fill: var(--vis-navy, rgba(8, 18, 42, 0.92));
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+}
+.vis-loop__track {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.22);
+  stroke-width: 10;
+}
+.vis-loop__trail {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 5;
+  stroke-dasharray: 1000 1000;
+}
+.vis-loop__pulse {
+  fill: none;
+  stroke: #fff6cf;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 34 966;
+  opacity: 0;
+}
+.vis-loop__chev {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-loop__hub-ring {
+  fill: none;
+  stroke: rgba(255, 207, 74, 0.45);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+}
+.vis-loop__hub {
+  transform-box: view-box;
+  transform-origin: 400px 225px;
+}
+.vis-loop__glyph {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-loop__glyph-head {
+  fill: var(--vis-gold);
+  stroke: var(--vis-gold);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.vis-loop__hub-gem {
+  fill: var(--vis-gold-2);
+}
+.vis-loop__flash {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 4;
+  opacity: 0;
+}
+.vis-loop__pips {
+  fill: var(--vis-gold);
+}
+.vis-loop__label {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 16px;
+}
+.vis-loop__card {
+  fill: #12305a;
+  stroke: var(--vis-cyan);
+  stroke-width: 2;
+}
+.vis-loop__blob {
+  fill: #8b4fe0;
+}
+.vis-loop__line {
+  fill: var(--vis-text);
+}
+.vis-loop__line--dim {
+  fill: var(--vis-cyan);
+  fill-opacity: 0.6;
+}
+.vis-loop__line--gold {
+  fill: var(--vis-gold);
+}
+.vis-loop__arrow {
+  fill: none;
+  stroke: var(--vis-cyan-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-loop__arrow--gold {
+  stroke: var(--vis-gold);
+}
+.vis-loop__db {
+  fill: #12305a;
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+}
+.vis-loop__db-band {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.6;
+  stroke-width: 2;
+}
+.vis-loop__stream-guide {
+  fill: none;
+  stroke: rgba(255, 207, 74, 0.25);
+  stroke-width: 2;
+}
+.vis-loop__stream {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 11;
+}
+.vis-loop__rule {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.45);
+  stroke-width: 1.5;
+}
+.vis-loop__dot {
+  fill: var(--vis-cyan);
+  fill-opacity: 0.6;
+}
+.vis-loop__live {
+  fill: var(--vis-green);
+}
+.vis-loop__tile {
+  fill: rgba(127, 233, 255, 0.08);
+  stroke: rgba(127, 233, 255, 0.5);
+  stroke-width: 1.5;
+}
+.vis-loop__axis {
+  fill: none;
+  stroke: rgba(127, 233, 255, 0.5);
+  stroke-width: 2;
+}
+.vis-loop__spark {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+}
+.vis-loop__spark-tip {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-loop__fresh {
+  fill: var(--vis-gold-2);
+  stroke: var(--vis-gold);
+  stroke-width: 1.5;
+}
+.vis-loop__fan {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 2.5;
+  stroke-dasharray: 1 1;
+}
+.vis-loop__hex {
+  fill: rgba(255, 207, 74, 0.15);
+  stroke: var(--vis-gold);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.vis-loop__hex-arrow {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-loop__server {
+  fill: #12305a;
+  stroke: var(--vis-cyan);
+  stroke-width: 1.8;
+}
+.vis-loop__server-lines {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.6;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-loop__ok-bg {
+  fill: var(--vis-green);
+}
+.vis-loop__ok-tick {
+  fill: none;
+  stroke: #0b1530;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-loop__bar {
+  fill: var(--vis-cyan);
+  fill-opacity: 0.75;
+}
+.vis-loop__bar--hi {
+  fill: var(--vis-gold);
+  fill-opacity: 1;
+}
+.vis-loop__insight-card {
+  fill: rgba(255, 207, 74, 0.12);
+  stroke: var(--vis-gold);
+  stroke-width: 2.5;
+}
+.vis-loop__bulb {
+  fill: var(--vis-gold);
+}
+.vis-loop__bulb-base {
+  fill: var(--vis-gold-2);
+}
+.vis-loop__rays {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ---------------------------------------------------------------- motion (7–10) */
+@media (prefers-reduced-motion: no-preference) {
+  /* --- ManualGrind: slow on purpose */
+  .vis-grind__station {
+    animation: vis-pop 420ms var(--vis-pop) var(--d, 0ms) both;
+  }
+  .vis-grind__flying {
+    animation: vis-grind-fly 650ms var(--vis-out) 380ms both;
+  }
+  .vis-grind__sel {
+    animation: vis-grind-ants 2400ms linear 200ms both;
+  }
+  .vis-grind__cursor {
+    animation: vis-grind-shuttle 2200ms ease-in-out 250ms both;
+  }
+  .vis-grind__pasted {
+    animation: vis-grind-paste 2200ms linear 250ms both;
+  }
+  .vis-grind__bar {
+    animation: vis-grow-y 420ms var(--vis-out) var(--d, 1150ms) both;
+  }
+  .vis-grind__loop {
+    animation: vis-grind-march 2400ms linear 150ms both;
+  }
+  .vis-grind__again {
+    animation: vis-grind-spin 2400ms ease-in-out 150ms both;
+  }
+  .vis-grind__x {
+    animation: vis-fade-in 160ms ease-out var(--d, 250ms) both;
+  }
+  .vis-grind__page {
+    animation: vis-grind-tear 700ms var(--vis-in) var(--d, 120ms) both;
+  }
+  .vis-grind__sheet {
+    animation: vis-grind-drop 380ms var(--vis-out) var(--d, 260ms) both;
+  }
+  .vis-grind__caption {
+    animation: vis-pop 420ms var(--vis-pop) 1650ms both;
+  }
+  .vis-grind__sweat {
+    animation: vis-fade-in 300ms ease-out 1100ms both;
+  }
+
+  /* --- FilterVanish */
+  .vis-vanish__chip-was {
+    animation: vis-vanish-hold 560ms linear both;
+  }
+  .vis-vanish__chip-on {
+    animation: vis-pop 320ms var(--vis-pop) 560ms both;
+  }
+  .vis-vanish__cursor {
+    animation: vis-vanish-click 700ms var(--vis-out) both;
+  }
+  .vis-vanish__ripple {
+    animation: vis-vanish-ripple 500ms ease-out 520ms both;
+  }
+  .vis-vanish__card--gone {
+    animation: vis-vanish-drop 1000ms ease-in var(--d, 650ms) both;
+  }
+  .vis-vanish__hole {
+    animation: vis-fade-in 400ms ease-out var(--d, 1150ms) both;
+  }
+  .vis-vanish__caption {
+    animation: vis-pop 420ms var(--vis-pop) 1750ms both;
+  }
+
+  /* --- SchemaMap */
+  .vis-schema__left {
+    animation: vis-snap-left 560ms var(--vis-pop) both;
+  }
+  .vis-schema__right {
+    animation: vis-snap-right 560ms var(--vis-pop) 120ms both;
+  }
+  .vis-schema__chev {
+    animation: vis-fade-in 400ms ease-out 300ms both;
+  }
+  .vis-schema__wire {
+    stroke-dasharray: 1 1;
+    animation: vis-draw-1 480ms ease-out var(--d, 420ms) both;
+  }
+  .vis-schema__flow {
+    animation: vis-schema-flow 1500ms linear var(--d, 720ms) both;
+  }
+  .vis-schema__traveller {
+    animation: vis-schema-fly 700ms var(--vis-out) var(--d, 760ms) both;
+  }
+  .vis-schema__value-line {
+    animation: vis-grow-x 300ms var(--vis-out) var(--d, 1360ms) both;
+  }
+  .vis-schema__empty {
+    animation: vis-vanish-hold var(--d, 1320ms) linear both;
+  }
+  .vis-schema__check {
+    animation: vis-pop 360ms var(--vis-pop) var(--d, 1410ms) both;
+  }
+  .vis-schema__shoe {
+    animation: vis-schema-tint 500ms ease-out 1300ms both;
+  }
+
+  /* --- PlatformLoop */
+  .vis-loop__trail {
+    animation: vis-loop-trail 2000ms linear 300ms both;
+  }
+  .vis-loop__pulse {
+    animation: vis-loop-pulse 2200ms linear 300ms both;
+  }
+  .vis-loop__hub {
+    animation: vis-grind-spin 2200ms ease-in-out 300ms both;
+  }
+  .vis-loop__station {
+    animation: vis-loop-wake 520ms var(--vis-pop) var(--d, 0ms) both;
+  }
+  .vis-loop__flash {
+    animation: vis-loop-flash 800ms ease-out var(--d, 0ms) both;
+  }
+  .vis-loop__in-card {
+    animation: vis-loop-slide 420ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-loop__stream {
+    animation: vis-loop-stream 1400ms linear var(--d, 0ms) both;
+  }
+  .vis-loop__spark,
+  .vis-loop__fan {
+    animation: vis-draw-1 520ms ease-out var(--d, 0ms) both;
+  }
+  .vis-loop__ok,
+  .vis-loop__insight,
+  .vis-loop__fresh {
+    animation: vis-pop 380ms var(--vis-pop) var(--d, 0ms) both;
+  }
+  .vis-loop__bar {
+    animation: vis-grow-y 360ms var(--vis-out) var(--d, 0ms) both;
+  }
+}
+
+@keyframes vis-draw-1 {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-grind-fly {
+  0% {
+    opacity: 1;
+    transform: translate(-150px, 64px) scale(0.6);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes vis-grind-ants {
+  from {
+    stroke-dashoffset: 78;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* copy here, paste there, back again, paste again */
+@keyframes vis-grind-shuttle {
+  0% {
+    opacity: 0;
+    transform: translate(-268px, -85px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(-258px, -75px);
+  }
+  20% {
+    transform: translate(-190px, -12px);
+  }
+  38%,
+  44% {
+    transform: none;
+  }
+  56% {
+    transform: translate(-258px, -75px);
+  }
+  68% {
+    transform: translate(-190px, -12px);
+  }
+  86%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vis-grind-paste {
+  0%,
+  37% {
+    opacity: 0;
+  }
+  40%,
+  50% {
+    opacity: 1;
+  }
+  56%,
+  84% {
+    opacity: 0.25;
+  }
+  88%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes vis-grind-march {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-grind-spin {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes vis-grind-tear {
+  0%,
+  45% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50px, -70px) rotate(-38deg);
+  }
+}
+@keyframes vis-grind-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* visible, then gone at the very end (step timing leaves the end value unreliable) */
+@keyframes vis-vanish-hold {
+  0%,
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vis-vanish-click {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 150px);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: none;
+  }
+  80% {
+    transform: scale(0.82);
+  }
+}
+@keyframes vis-vanish-ripple {
+  0% {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@keyframes vis-vanish-drop {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  12% {
+    transform: translateX(-4px) rotate(-3deg);
+  }
+  24% {
+    transform: translateX(4px) rotate(3deg);
+  }
+  36% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(70px) rotate(14deg) scale(0.8);
+  }
+}
+@keyframes vis-schema-flow {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0.55;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-schema-fly {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.2);
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    transform: translate(0, 0) scale(1.15);
+  }
+}
+@keyframes vis-schema-tint {
+  from {
+    fill: #e4e6ea;
+  }
+}
+@keyframes vis-loop-trail {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-loop-pulse {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 34;
+  }
+  91% {
+    opacity: 1;
+    stroke-dashoffset: -966;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -966;
+  }
+}
+@keyframes vis-loop-wake {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.94);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes vis-loop-flash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vis-loop-slide {
+  from {
+    opacity: 0;
+    transform: translate(-30px, 0);
+  }
+}
+@keyframes vis-loop-stream {
+  0% {
+    stroke-dashoffset: 55.5;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}

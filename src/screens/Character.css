@@ -1,7 +1,0 @@
-.character__cap {
-  position: absolute;
-  left: 70px;
-  top: 104px;
-  transform: rotate(-2deg);
-  animation: rise-in var(--dur-med) var(--ease-out) 200ms both;
-}

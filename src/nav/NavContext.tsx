@@ -7,15 +7,15 @@ export interface Nav {
   screen: ScreenDef;
   index: number;
   step: number;
-  expanded: boolean;
-  expandedBeat: number | null;
+  notesOpen: boolean;
+  openCard: number | null;
   hintsVisible: boolean;
   next: () => void;
   prev: () => void;
   goTo: (id: ScreenId, step?: number) => void;
-  toggleExpand: () => void;
-  openBeat: (index: number) => void;
-  collapse: () => void;
+  toggleNotes: () => void;
+  showCard: (index: number) => void;
+  close: () => void;
   toggleSide: () => void;
   toggleHints: () => void;
 }
@@ -37,9 +37,9 @@ export function NavProvider({ children }: { children: ReactNode }) {
       next: () => dispatch({ type: 'next' }),
       prev: () => dispatch({ type: 'prev' }),
       goTo: (id: ScreenId, step?: number) => dispatch({ type: 'goTo', id, step }),
-      toggleExpand: () => dispatch({ type: 'toggleExpand' }),
-      openBeat: (index: number) => dispatch({ type: 'openBeat', index }),
-      collapse: () => dispatch({ type: 'collapse' }),
+      toggleNotes: () => dispatch({ type: 'toggleNotes' }),
+      showCard: (index: number) => dispatch({ type: 'openCard', index }),
+      close: () => dispatch({ type: 'close' }),
       toggleSide: () => dispatch({ type: 'toggleSide' }),
       toggleHints: () => dispatch({ type: 'toggleHints' }),
     }),
@@ -81,16 +81,15 @@ export function NavProvider({ children }: { children: ReactNode }) {
         case 'e':
         case 'E':
         case 'ArrowDown':
-          dispatch({ type: 'toggleExpand' });
+          dispatch({ type: 'toggleNotes' });
           break;
         case 'Escape':
         case 'ArrowUp':
-          dispatch({ type: 'collapse' });
+          dispatch({ type: 'close' });
           break;
         case '1':
         case '2':
-        case '3':
-          dispatch({ type: 'openBeat', index: Number(e.key) - 1 });
+          dispatch({ type: 'openCard', index: Number(e.key) - 1 });
           break;
         case 's':
         case 'S':
@@ -119,8 +118,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
       screen,
       index: state.index,
       step: state.step,
-      expanded: state.expanded,
-      expandedBeat: state.expandedBeat,
+      notesOpen: state.notesOpen,
+      openCard: state.openCard,
       hintsVisible: state.hintsVisible,
       ...actions,
     };

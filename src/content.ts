@@ -4,55 +4,19 @@
  *
  * Content rules (BRIEF section 6) apply to everything in this file:
  * placeholders only for money, no invented metrics, permitted company names only.
+ *
+ * How the page works: every screen is a list of beats. One press = one beat = one panel.
+ * A beat is `kicker` (tiny label), `headline` (the one point, set large), optional `sub`,
+ * optional picture (`visual`, `picture`, `figure`, `motif`), optional `chips`, and `notes`
+ * (presenter cues, shown only in the E detail panel).
  */
 
 // ---------------------------------------------------------------- types
 
-/** A piece of the story: a short main-path label plus 2–4 lines for the expanded panel. */
-export interface Slot {
-  /** Shown on the main path. Aim for six words or fewer. */
-  label: string;
-  /** Shown only in the expanded detail panel. */
-  details: string[];
-  /**
-   * Stats this experience built. When the slot's comic panel appears, these rows on
-   * the docked character sheet get a glowing marker; the bars only rise at the level-up.
-   */
-  feeds?: StatId[];
-}
-
-/** 0 = start, 1 = after NPD, 2 = after Cluster, 3 = now. */
+/** Hero look: 0 = LV 1 starter, 1 = after NPD, 2 = after Cluster, 3 = now. */
 export type StageIndex = 0 | 1 | 2 | 3;
-export type StageValues = [number, number, number, number];
 
-export type StatId =
-  | 'problem-solving'
-  | 'curiosity'
-  | 'catalog-data'
-  | 'product-sense'
-  | 'data-driven'
-  | 'ai-product'
-  | 'partner-leadership'
-  | 'go-to-market'
-  | 'evals'
-  | 'software-engineering';
-
-export type StatTier = 'top' | 'high' | 'mid' | 'levelling' | 'low';
-
-export interface Stat {
-  id: StatId;
-  label: string;
-  /** Compact label for the docked sheet rail (one short word). */
-  short: string;
-  tier: StatTier;
-  /** Small chip next to the label, e.g. "self-taught". */
-  tag?: string;
-  /** Animated XP treatment: still levelling up. */
-  levelling?: true;
-  /** Values (0–100) at [start, afterNpd, afterCluster, now]. */
-  values: StageValues;
-}
-
+/** Icon names drawn by src/art/Icon.tsx. */
 export type IconName =
   | 'retailer'
   | 'analysts'
@@ -75,96 +39,104 @@ export type IconName =
   | 'doc'
   | 'star';
 
+/** Villain illustrations drawn by src/art/BossSilhouette.tsx (the picture of a threat). */
 export type BossId = 'walled-marketplace' | 'rising-models' | 'agent-at-the-gate';
 
-export type VisualKey =
-  | 'slide-builder'
-  | 'purple-collapse'
-  | 'match-confidence'
-  | 'migration-flow'
-  | 'insight-pipeline'
-  | 'creative-fan-out';
+/** Kept for src/art/visuals/index.ts, which keys its legacy map by plain strings. */
+export type VisualKey = string;
 
-/** Keys into the chapter accent tokens (--color-accent-1 … -3). */
-export type AccentKey = 'accent-1' | 'accent-2' | 'accent-3';
+/**
+ * Signature visuals, by the name of the component exported from src/art/visuals/index.ts
+ * (key with a capital first letter). A key whose component is not there yet renders nothing.
+ */
+export type VisualName =
+  | 'manualGrind'
+  | 'slideBuilder'
+  | 'matchConfidence'
+  | 'filterVanish'
+  | 'purpleCollapse'
+  | 'schemaMap'
+  | 'platformLoop'
+  | 'migrationFlow'
+  | 'insightPipeline'
+  | 'creativeFanOut';
 
-export type ChapterId = 'chapter-1' | 'chapter-2' | 'chapter-3';
+/** Simple pictures built in the screen from existing pieces (no art component). */
+export type FigureName = 'retailer-flow';
 
-export interface PartyMember {
+export interface LevelUp {
+  stage: StageIndex;
+  level: number;
+}
+
+export interface Beat {
+  /** Tiny label above the headline. */
+  kicker: string;
+  /** The one point, at most about eight words. */
+  headline: string;
+  /** At most about ten words. */
+  sub?: string;
+  visual?: VisualName;
+  /** A villain illustration: the picture of the threat. */
+  picture?: BossId;
+  figure?: FigureName;
+  /** The catalog motif at its largest. */
+  motif?: true;
+  chips?: string[];
+  /** Tiny label above the chips. */
+  chipsLabel?: string;
+  /** A comic caption under the panel content, e.g. "To be continued…". */
+  caption?: string;
+  /** Quests screen: how many achievement tiles are showing at this beat. */
+  show?: number;
+  /** The hero levels up at this beat (avatar stage + level badge, LEVEL UP burst). */
+  levelUp?: LevelUp;
+  /** Presenter cues, shown only in the E detail panel. 2–4 short lines. */
+  notes: string[];
+}
+
+export type ScreenId =
+  | 'title'
+  | 'character'
+  | 'quests'
+  | 'rewind'
+  | 'chapter-1'
+  | 'chapter-2'
+  | 'chapter-3'
+  | 'final'
+  | 'side-quests';
+
+export interface Screen {
+  /** Name in the HUD strip. */
+  name: string;
+  /** The breadcrumb line at the top of the content area. */
+  crumb: string;
+  beats: Beat[];
+}
+
+export interface Stat {
   id: string;
-  name: string;
-  icon: IconName;
-  /** Tiny caption under the name, e.g. "As Director". */
-  note?: string;
-}
-
-export interface Party extends Slot {
-  members: PartyMember[];
-}
-
-interface BossBase {
-  id: BossId;
-  name: string;
-  threat: Slot;
-}
-export interface BeatenBoss extends BossBase {
-  howBeaten: Slot;
-  carriesForward?: never;
-}
-export interface CarriedBoss extends BossBase {
-  carriesForward: true;
-  /** What carrying forward means; shown in place of "how beaten". */
-  openQuestion: Slot;
-  howBeaten?: never;
-}
-export type Boss = BeatenBoss | CarriedBoss;
-
-export interface SkillItem {
   label: string;
-  /** When set, the matching stat bar is highlighted instead of showing a chip. */
-  statId?: StatId;
-}
-export interface SkillsUnlocked extends Slot {
-  items: SkillItem[];
-}
-
-export interface Beat extends Slot {
-  id: string;
-  number: 1 | 2 | 3;
-  visual: VisualKey;
-  /** Optional outcome badge on the beat card. */
-  badge?: string;
+  value: number;
+  /** One of the two signature stats. */
+  signature?: true;
+  /** Still levelling up: dimmed on the first beat, lit with an animated bar on the second. */
+  levelling?: true;
 }
 
-export interface Chapter {
-  id: ChapterId;
-  number: 1 | 2 | 3;
-  company: string;
-  /**
-   * Role title shown under the company.
-   * OWNER TO CONFIRM (BRIEF section 10): ch2 "Head of Sales Engineering", ch3 "Product lead".
-   */
-  role?: string;
-  /** Title gained at the level-up step. OWNER TO CONFIRM: ch1 "Director". */
-  levelUpRole?: string;
-  levelFrom: number;
-  levelTo: number;
-  accent: AccentKey;
-  setting: Slot;
-  challenge: Slot;
-  questComplete: Slot & { badge?: string };
-  party: Party;
-  boss: Boss;
-  skillsUnlocked: SkillsUnlocked;
-  /** Signature visuals shown with "quest complete" (chapters 1 and 2). */
-  visuals?: VisualKey[];
-  /** Chapter 3 only: the three expandable beats. */
-  beats?: [Beat, Beat, Beat];
-}
-
-export interface Quest extends Slot {
+export interface Achievement {
   id: string;
   icon: IconName;
+  label: string;
+}
+
+export interface FeaturedSideQuest {
+  id: string;
+  icon: IconName;
+  label: string;
+  visual: VisualName;
+  /** Shown in the card's panel. */
+  details: string[];
 }
 
 export interface SideQuest {
@@ -186,383 +158,394 @@ export const profile = {
   classLine: 'Product Manager · Catalog, Commerce and AI',
 };
 
-// ---------------------------------------------------------------- stats
+/** The hero as he is now (cover, "What I bring", "What I've unlocked", "What's next"). */
+export const heroNow: LevelUp = { stage: 3, level: 36 };
+/** The hero at "Day one". */
+export const heroStart: LevelUp = { stage: 0, level: 1 };
 
-/** Level shown at each stage: start, after NPD, after Cluster, now. */
-export const levels: StageValues = [1, 12, 24, 36];
+// ---------------------------------------------------------------- stats ("What I bring" only)
 
 export const stats: Stat[] = [
-  { id: 'problem-solving', label: 'Problem Solving', short: 'Problem', tier: 'top', values: [40, 65, 82, 95] },
-  { id: 'curiosity', label: 'Curiosity', short: 'Curiosity', tier: 'top', values: [55, 70, 85, 95] },
-  { id: 'catalog-data', label: 'Catalog and Commerce Data', short: 'Catalog', tier: 'high', values: [10, 65, 85, 90] },
-  { id: 'product-sense', label: 'Product Sense', short: 'Product', tier: 'high', values: [10, 35, 60, 88] },
-  { id: 'data-driven', label: 'Data-Driven Decisions', short: 'Data', tier: 'high', values: [15, 65, 78, 88] },
-  { id: 'ai-product', label: 'AI Product Building', short: 'AI build', tier: 'high', values: [0, 5, 55, 85] },
-  {
-    id: 'partner-leadership',
-    label: 'Partner and Stakeholder Leadership', short: 'Partners',
-    tier: 'mid',
-    values: [10, 40, 60, 75],
-  },
-  { id: 'go-to-market', label: 'Go-to-Market', short: 'GTM', tier: 'mid', values: [5, 20, 45, 72] },
-  {
-    id: 'evals',
-    label: 'Evals at Scale', short: 'Evals',
-    tier: 'levelling',
-    tag: 'levelling up',
-    levelling: true,
-    values: [0, 5, 35, 60],
-  },
-  {
-    id: 'software-engineering',
-    label: 'Software Engineering', short: 'Eng',
-    tier: 'low',
-    tag: 'self-taught',
-    values: [5, 15, 25, 40],
-  },
+  { id: 'problem-solving', label: 'Problem Solving', value: 95, signature: true },
+  { id: 'curiosity', label: 'Curiosity', value: 95, signature: true },
+  { id: 'catalog-data', label: 'Catalog and Commerce Data', value: 90 },
+  { id: 'ai-product', label: 'AI Product Building', value: 85 },
+  { id: 'evals', label: 'Evals at Scale', value: 60, levelling: true },
 ];
 
-// ---------------------------------------------------------------- quests (trophy wall)
+// ---------------------------------------------------------------- achievements ("What I've unlocked")
 
-export const quests: Quest[] = [
-  {
-    id: 'launch',
-    icon: 'launch',
-    label: '$XXM+ product from zero',
-    details: ['Launched a $XXM+ product from zero.'],
-  },
-  {
-    id: 'migrate',
-    icon: 'migrate',
-    label: '50,000+ campaigns migrated',
-    details: ['Migrated 50,000+ campaigns and $XXXM in ad spend off an incumbent platform.'],
-  },
-  {
-    id: 'enrichment',
-    icon: 'ai',
-    label: 'AI catalog enrichment, 0 to 1',
-    details: ['Built and sold an AI catalog enrichment product, 0 to 1.'],
-  },
-  {
-    id: 'acquisition',
-    icon: 'handshake',
-    label: 'Acquisition talks',
-    details: ['Went through acquisition talks on the strength of that product.'],
-  },
-  {
-    id: 'merchandising',
-    icon: 'chart',
-    label: 'Retail merchandising advisor',
-    details: ['Advised major retailers on merchandising strategy with catalog and POS data.'],
-  },
-  {
-    id: 'teams',
-    icon: 'team',
-    label: 'Built and led teams',
-    details: ['Built and led teams: analysts; product, project management and design.'],
-  },
-  {
-    id: 'agentic',
-    icon: 'agent',
-    label: 'Agentic insights product',
-    details: ['Sold in and built an agentic insights product.'],
-  },
+export const achievements: Achievement[] = [
+  { id: 'launch', icon: 'launch', label: 'From zero to a $XXM+ product' },
+  { id: 'platform', icon: 'migrate', label: 'Hundreds of thousands of campaigns managed on a platform I built' },
+  { id: 'enrichment', icon: 'ai', label: 'AI catalog enrichment, 0 to 1, into acquisition talks' },
+  { id: 'merchandising', icon: 'chart', label: 'Retail merchandising advisor' },
+  { id: 'teams', icon: 'team', label: 'Built and led teams' },
+  { id: 'agentic', icon: 'agent', label: 'Launched agentic products: insights and image generation' },
 ];
 
-// ---------------------------------------------------------------- chapters
+// ---------------------------------------------------------------- the story, one beat per press
 
-export const chapters: [Chapter, Chapter, Chapter] = [
-  {
-    id: 'chapter-1',
-    number: 1,
-    company: 'NPD Group',
-    levelUpRole: 'Director',
-    levelFrom: 1,
-    levelTo: 12,
-    accent: 'accent-1',
-    setting: {
-      label: 'Market research',
-      feeds: ['catalog-data', 'data-driven', 'curiosity'],
-      details: [
-        'Learning how retailers think.',
-        'How merchandising decisions get made.',
-        'Building strategy from catalog and point-of-sale data.',
-      ],
-    },
-    challenge: {
-      label: 'Embedded with Best Buy Canada',
-      feeds: ['partner-leadership', 'problem-solving'],
-      details: [
-        'Embedded in-house with Best Buy Canada.',
-        'The product was a basic report builder.',
-        'Export one spreadsheet and find the insights yourself.',
-      ],
-    },
-    questComplete: {
-      label: 'Two CSVs, one finished slide',
-      feeds: ['problem-solving', 'software-engineering', 'product-sense', 'data-driven'],
-      details: [
-        'Built a tool: two CSVs for any category go in.',
-        'It finds the key insights and exports a finished slide in one click.',
-        'Days of data pulling became minutes.',
-        'Covered hundreds of categories.',
-      ],
-    },
-    visuals: ['slide-builder'],
-    party: {
-      label: 'Party members',
-      details: ['Best Buy, before Director.', 'His analyst team, as Director.'],
-      members: [
-        { id: 'best-buy', name: 'Best Buy', icon: 'retailer', note: 'Before Director' },
-        { id: 'analysts', name: 'Analyst team', icon: 'analysts', note: 'As Director' },
-      ],
-    },
-    boss: {
-      id: 'walled-marketplace',
-      name: 'The Walled Marketplace',
-      threat: {
-        label: 'Marketplace data locked away',
-        details: [
-          'Marketplaces were the fastest-growing part of retail.',
-          'Nobody would share marketplace sales data: it was their competitive advantage.',
-          'The picture of the market was becoming incomplete.',
-        ],
-      },
-      howBeaten: {
-        label: 'Moved to Cluster',
-        details: [
-          'Moved to a company that calculates marketplace sales with its own method: Cluster.',
-        ],
-      },
-    },
-    skillsUnlocked: {
-      label: 'Skills unlocked',
-      details: [
-        'Promoted to Director leading analyst teams.',
-        'Supporting Amazon, Best Buy, Sephora, Nordstrom, Canadian Tire and other large Canadian retailers.',
-      ],
-      items: [
-        { label: 'Catalog and Commerce Data', statId: 'catalog-data' },
-        { label: 'Data-Driven Decisions', statId: 'data-driven' },
-        { label: 'Retail and merchandising sense' },
-        { label: 'First team leadership' },
-      ],
-    },
-  },
-  {
-    id: 'chapter-2',
-    number: 2,
-    company: 'Cluster',
-    role: 'Head of Sales Engineering',
-    levelFrom: 12,
-    levelTo: 24,
-    accent: 'accent-2',
-    setting: {
-      label: 'Data as APIs, no interface',
-      feeds: ['go-to-market', 'partner-leadership', 'catalog-data'],
-      details: [
-        'Cluster sold marketplace sales data and catalog data as external APIs.',
-        'No interface: the data had to be brought to life for each customer.',
-        'Turned it into strategies to build and grow marketplaces for hundreds of retailers.',
-        'Also worked with Meta, Google, Mercado Libre and TikTok.',
-      ],
-    },
-    challenge: {
-      label: 'Messy text into structured schema',
-      feeds: ['catalog-data', 'problem-solving'],
-      details: [
-        'Reliably turning messy, freeform catalog data (titles, descriptions)…',
-        '…into another retailer’s structured schema.',
-      ],
-    },
-    questComplete: {
-      label: 'AI catalog enrichment, 0 to 1',
-      feeds: ['ai-product', 'evals', 'curiosity', 'product-sense'],
-      details: [
-        'Found OpenAI before ChatGPT and trained its models to pull attributes out of freeform product text.',
-        'Identity resolution, then enrichment against each retailer’s own schema.',
-        'With an external team, shipped v1 through Mirakl’s APIs into marketplaces for Decathlon and Kingfisher.',
-        'Sharply better coverage and precision across a multi-million product catalog; acquisition talks with Mirakl.',
-      ],
-    },
-    visuals: ['purple-collapse', 'match-confidence'],
-    party: {
-      label: 'Party members',
-      details: [
-        'An external engineering team.',
-        'A sales team across the United States.',
-      ],
-      members: [
-        { id: 'engineering', name: 'External engineering team', icon: 'engineers' },
-        { id: 'sales', name: 'Sales team', icon: 'sales', note: 'Across the United States' },
-      ],
-    },
-    boss: {
-      id: 'rising-models',
-      name: 'The Rising Models',
-      threat: {
-        label: 'AI models getting better, fast',
-        details: [
-          'AI models kept getting better, fast.',
-          'The company had to keep pace and hold a value the models themselves could not match.',
-        ],
-      },
-      howBeaten: {
-        label: 'Trusted data beats the model',
-        details: [
-          'Paired AI with a proprietary catalog and identity resolution.',
-          'The value was the trusted data underneath, not the model.',
-        ],
-      },
-    },
-    skillsUnlocked: {
-      label: 'Skills unlocked',
-      details: [
-        'AI product building and API products.',
-        'Selling a product 0 to 1.',
-        'Partner and stakeholder leadership.',
-      ],
-      items: [
-        { label: 'AI Product Building', statId: 'ai-product' },
-        { label: 'Partner and Stakeholder Leadership', statId: 'partner-leadership' },
-        { label: 'API products' },
-        { label: 'Selling 0 to 1' },
-      ],
-    },
-  },
-  {
-    id: 'chapter-3',
-    number: 3,
-    company: 'Vantage',
-    role: 'Product lead',
-    levelFrom: 24,
-    levelTo: 36,
-    accent: 'accent-3',
-    setting: {
-      label: 'Onsite retail media launch',
-      feeds: ['product-sense', 'partner-leadership'],
-      details: [
-        'Joined to lead product for the launch of a new onsite retail media program.',
-        'Anchor client: Home Depot.',
-      ],
-    },
-    challenge: {
-      label: 'Replace the incumbent platform',
-      feeds: ['problem-solving', 'go-to-market'],
-      details: [
-        'Replace the incumbent platform for an enterprise launch.',
-        'Migrate 50,000+ campaigns and $XXXM in ad spend, including the change management.',
-      ],
-    },
-    questComplete: {
-      label: 'Three quests, one platform',
-      feeds: ['product-sense'],
-      details: ['Go-to-market, Strategist and Vantage Activate.'],
-      badge: '0 → $XXM+',
-    },
+export const screens: Record<ScreenId, Screen> = {
+  title: {
+    name: 'Title',
+    crumb: '',
     beats: [
       {
-        id: 'go-to-market',
-        number: 1,
-        label: 'Enterprise launch go-to-market',
-      feeds: ['go-to-market', 'partner-leadership', 'product-sense'],
-        visual: 'migration-flow',
-        badge: '0 → $XXM+',
-        details: [
-          'Replaced the incumbent platform.',
-          'Owned it end to end: product feed pipeline, attribution pipeline, user experience, publishing to multiple ad servers at once.',
-          'Migrated 50,000+ campaigns and $XXXM in ad spend, including the change management.',
-          'Then grew the business as a partnership: solutions that work for both sides.',
-        ],
-      },
-      {
-        id: 'strategist',
-        number: 2,
-        label: 'Strategist: AI media strategist',
-      feeds: ['ai-product', 'evals', 'data-driven'],
-        visual: 'insight-pipeline',
-        details: [
-          'AI chat combined with platform data, guided by tools and context.',
-          'Available in the platform and externally through MCP.',
-          'Agentic insight pipeline: analyst agents propose, a validator checks, a judge ranks.',
-        ],
-      },
-      {
-        id: 'activate',
-        number: 3,
-        label: 'Vantage Activate',
-      feeds: ['ai-product', 'catalog-data', 'product-sense'],
-        visual: 'creative-fan-out',
-        details: [
-          'Retailers take 4–15 weeks to launch a complex media plan.',
-          'Creative is reworked for every format and brand guideline.',
-          'One product catalog image becomes high-quality lifestyle creative in every aspect ratio.',
+        kicker: '',
+        headline: profile.name,
+        sub: profile.classLine,
+        notes: [
+          'Product manager across catalog, commerce and AI.',
+          'This page is a guide for the conversation: ask to jump anywhere.',
         ],
       },
     ],
-    party: {
-      label: 'Party members',
-      details: [
-        'Home Depot.',
-        'A company that grew from 20 to 120 people.',
-        'A product team that grew from 1 to 8.',
-        'Early on, also managed the project management and design teams.',
-      ],
-      members: [
-        { id: 'home-depot', name: 'Home Depot', icon: 'retailer' },
-        { id: 'company', name: 'Company', icon: 'company', note: '20 → 120' },
-        { id: 'product-team', name: 'Product team', icon: 'product-team', note: '1 → 8' },
-      ],
-    },
-    boss: {
-      id: 'agent-at-the-gate',
-      name: 'The Agent at the Gate',
-      threat: {
-        label: 'Agents shop for the shopper',
-        details: [
-          'Agentic shopping.',
-          'Shopping is moving from browsing a retailer’s site to agents acting for the shopper.',
+  },
+
+  character: {
+    name: 'What I bring',
+    crumb: 'What I bring',
+    beats: [
+      {
+        kicker: 'Character sheet',
+        headline: 'What I bring',
+        notes: [
+          'I lead with delight: I love learning and problem solving.',
+          'I dig deep to build things that are technically sound and delightful.',
+          'A long history with catalog and commerce data, used to advise retailers and make better decisions.',
+          'AI product building is the new unlock.',
+        ],
+      },
+      {
+        kicker: 'Still levelling',
+        headline: 'What I bring',
+        notes: [
+          'Evals at scale is where I am still growing.',
+          'What I have done so far: the match confidence work at Cluster and the Strategist insight checks.',
+        ],
+      },
+    ],
+  },
+
+  quests: {
+    name: "What I've unlocked",
+    crumb: "What I've unlocked",
+    beats: [
+      {
+        kicker: 'Achievements',
+        headline: "What I've unlocked",
+        show: 3,
+        notes: [
+          'Took a product from zero to $XXM+.',
+          'Built the platform that now manages hundreds of thousands of campaigns.',
+          'Took AI catalog enrichment from 0 to 1, into acquisition talks.',
+        ],
+      },
+      {
+        kicker: 'Achievements',
+        headline: "What I've unlocked",
+        show: 6,
+        notes: [
+          'Advised retailers on merchandising with catalog and point-of-sale data.',
+          'Built and led teams: analysts, then product, design and project management.',
+          'Launched agentic products: insights and image generation.',
+        ],
+      },
+    ],
+  },
+
+  rewind: {
+    name: 'Day one',
+    crumb: 'Day one',
+    beats: [
+      {
+        kicker: 'Day one',
+        headline: "Let's start from the beginning.",
+        notes: ['Back to level 1.', 'Three chapters: NPD Group, Cluster, Vantage.'],
+      },
+    ],
+  },
+
+  'chapter-1': {
+    name: 'Chapter 1',
+    crumb: 'Chapter 1 · NPD Group',
+    beats: [
+      {
+        kicker: 'Chapter 1 · NPD Group · Director',
+        headline: 'Point-of-sale and catalog data for retail',
+        sub: 'How retailers decide what to buy and sell',
+        notes: [
+          'Market research: point-of-sale and catalog data.',
+          'Where I learned how retailers think and how merchandising decisions get made.',
+        ],
+      },
+      {
+        kicker: 'Director, retailer business group',
+        headline: "Running the flow of insight to retail's biggest names",
+        figure: 'retailer-flow',
+        chips: ['Amazon', 'Best Buy', 'Sephora', 'Nordstrom', 'Canadian Tire'],
+        notes: [
+          'For years I led the analyst teams supporting the largest retailers.',
+          'Owned the flow of point-of-sale and catalog insight to them.',
+        ],
+      },
+      {
+        kicker: 'On site',
+        headline: 'Embedded with Best Buy Canada',
+        sub: 'Learning how merchants really make decisions',
+        notes: [
+          'Worked up to senior account manager, on site.',
+          'Learned what data merchants want for buying decisions.',
+          'How they fill out assortments, price segments and key dates.',
+          'What they look at weekly and daily.',
+        ],
+      },
+      {
+        kicker: 'The problem',
+        headline: 'My team pulled every insight by hand',
+        visual: 'manualGrind',
+        notes: [
+          'Data came out of a report builder.',
+          'Copied and pasted into charts.',
+          'All manual.',
+        ],
+      },
+      {
+        kicker: 'What I built',
+        headline: 'Insight Finder: two CSVs in, insights out',
+        sub: 'Hundreds of hours a month became one, for the whole team',
+        visual: 'slideBuilder',
+        levelUp: { stage: 1, level: 12 },
+        notes: [
+          'The first thing I built, to make me and my team faster.',
+          'Upload two large CSVs of the whole database.',
+          'It combs attributes and catalog data with point-of-sale share: which products move the market, which attributes shoppers want.',
+          "The team's time went to insight and to learning merchandising.",
+        ],
+      },
+      {
+        kicker: 'New opportunity',
+        headline: "Marketplaces were growing. Our data couldn't see them.",
+        sub: 'Cluster could.',
+        picture: 'walled-marketplace',
+        notes: [
+          'NPD only received first-party sales.',
+          'Marketplace and direct-to-consumer were the fastest-growing part of retail.',
+          'Cluster tracked exactly that.',
+        ],
+      },
+    ],
+  },
+
+  'chapter-2': {
+    name: 'Chapter 2',
+    crumb: 'Chapter 2 · Cluster',
+    beats: [
+      {
+        kicker: 'Chapter 2 · Cluster · Head of Sales Engineering',
+        headline: 'Great data, sold as APIs. No front end.',
+        sub: 'So I built the front end that showed its power',
+        notes: [
+          'Cluster sold marketplace sales data and catalog data as external APIs.',
+          'With no interface, the data had to be brought to life for each customer.',
+        ],
+      },
+      {
+        kicker: 'Problem one',
+        headline: 'Same product, different IDs',
+        sub: "UPC, GTIN and EAN don't guarantee a match",
+        visual: 'matchConfidence',
+        notes: [
+          'Marketplaces liked the sales data but could not match it to their own catalog.',
+          'Built an identity resolution matching API.',
+        ],
+      },
+      {
+        kicker: 'Problem two',
+        headline: 'Filter on. Marketplace products vanish.',
+        sub: 'A coverage and precision problem',
+        visual: 'filterVanish',
+        notes: [
+          'Marketplace listings had weak or wrong structured attributes.',
+          'So site filters dropped them.',
+        ],
+      },
+      {
+        kicker: 'The fix',
+        headline: 'Standardise the mess',
+        sub: 'Eighteen purples become one',
+        visual: 'purpleCollapse',
+        notes: [
+          'One schema across categories, starting with the categories driving the most API calls.',
+          'Image recognition plus AI to turn free text into structured attributes.',
+          'Found OpenAI before ChatGPT.',
+        ],
+      },
+      {
+        kicker: 'The insight',
+        headline: 'Retailers wanted our data in their schema',
+        sub: 'So AI mapped ours to theirs, and pushed it in',
+        visual: 'schemaMap',
+        notes: [
+          "Retailers had no capacity to map to Cluster's catalog.",
+          "The AI enrichment product translated our schema into each retailer's and pushed attributes in through Mirakl's APIs, for retailers such as Decathlon and Kingfisher.",
+          'Also worked with Meta (identity resolution for Facebook Marketplace), Google (structured catalog data), Mercado Libre and TikTok.',
+        ],
+      },
+      {
+        kicker: 'The result',
+        headline: 'Acquisition talks with Mirakl',
+        sub: 'On the strength of that product',
+        levelUp: { stage: 2, level: 24 },
+        notes: [
+          'Sharply better coverage and precision across a multi-million product catalog.',
+          'Several rounds of talks.',
+          'It did not close.',
+        ],
+      },
+      {
+        kicker: 'New opportunity',
+        headline: 'State of the art became a commodity',
+        sub: 'Trusted data under the model is what lasts',
+        picture: 'rising-models',
+        notes: [
+          'The product shipped before ChatGPT.',
+          'As models improved, build versus buy changed.',
+          'The durable value is the trusted catalog and identity resolution underneath.',
+        ],
+      },
+    ],
+  },
+
+  'chapter-3': {
+    name: 'Chapter 3',
+    crumb: 'Chapter 3 · Vantage',
+    beats: [
+      {
+        kicker: 'Chapter 3 · Vantage · Product',
+        headline: 'Launch on-site retail media for Home Depot',
+        sub: 'The only product manager',
+        chipsLabel: 'Reporting to me',
+        chips: ['Design', 'Project management'],
+        notes: [
+          'Vantage builds retail media programs so retailers can monetise through advertising.',
+          'Joined as the only product manager, with design and project management reporting to me.',
+        ],
+      },
+      {
+        kicker: 'What I owned',
+        headline: 'The whole loop, end to end',
+        visual: 'platformLoop',
+        notes: [
+          'Product catalog and attribution pipelines in.',
+          'A UI that must show fresh data, or customers lose trust.',
+          'Publishing to multiple ad servers, with tight integration testing and launch checkpoints.',
+          'Closed-loop measurement coming back as insights that improve performance.',
+        ],
+      },
+      {
+        kicker: 'The switch',
+        headline: 'Replaced the incumbent platform',
+        sub: '50,000+ campaigns and $XXXM in ad spend migrated',
+        visual: 'migrationFlow',
+        notes: [
+          'Including the change management.',
+          'Then grew it as a partnership: solutions that work for both sides.',
+        ],
+      },
+      {
+        kicker: 'The result',
+        headline: 'From zero to a $XXM+ product',
+        levelUp: { stage: 3, level: 36 },
+        notes: [
+          'Learned enterprise scale and integration with a large partner.',
+          'The company grew from 20 to 120 people.',
+          'The product team grew from 1 to 8.',
+        ],
+      },
+    ],
+  },
+
+  final: {
+    name: "What's next",
+    crumb: "What's next",
+    beats: [
+      {
+        kicker: 'The open question',
+        headline: 'The Agent at the Gate',
+        sub: 'Shopping is moving to agents',
+        picture: 'agent-at-the-gate',
+        notes: [
+          "Shopping is moving from browsing a retailer's site to agents acting for the shopper.",
           'The customer relationship moves with it.',
         ],
       },
-      carriesForward: true,
-      openQuestion: {
-        label: 'Not beaten. It carries forward.',
-        details: ['The open question for the whole industry.'],
+      {
+        kicker: 'What I believe',
+        headline: 'Agents will do more of the shopping.',
+        notes: ['Not a question of if, but how fast.'],
       },
-    },
-    skillsUnlocked: {
-      label: 'Skills unlocked',
-      details: ['Product sense and go-to-market.', 'Product leadership.', 'Agentic product building.'],
-      items: [
-        { label: 'Product Sense', statId: 'product-sense' },
-        { label: 'Go-to-Market', statId: 'go-to-market' },
-        { label: 'Product leadership' },
-        { label: 'Agentic product building' },
-      ],
-    },
+      {
+        kicker: 'What I believe',
+        headline: 'An agent is only as good as its product data.',
+        chips: ['Accurate', 'Fresh', 'Structured', 'Trusted'],
+        notes: ['Accurate, fresh, structured and trusted.', 'Everything in my story so far has been about that data.'],
+      },
+      {
+        kicker: 'What I believe',
+        headline: 'The catalog is the foundation.',
+        motif: true,
+        caption: 'To be continued…',
+        notes: ['The catalog has been on screen since level 1.', 'The next quest builds on it.'],
+      },
+    ],
   },
-];
 
-// ---------------------------------------------------------------- final screen
-
-export const finalScreen = {
-  heading: 'Final boss',
-  bossId: 'agent-at-the-gate' as BossId,
-  bossCaption: 'Carries forward',
-  lines: [
-    'Agents will do more of the shopping.',
-    'Agents are only as good as their product data.',
-    'The catalog is the foundation.',
-  ],
-  qualities: ['Accurate', 'Fresh', 'Structured', 'Trusted'],
-  nextQuest: {
-    label: 'To be continued',
-    sub: 'Next quest',
+  'side-quests': {
+    name: 'Side quests',
+    crumb: 'Side quests',
+    beats: [
+      {
+        kicker: 'Side quests',
+        headline: 'Side quests',
+        notes: [
+          'Press 1 or 2 to open Strategist or Vantage Activate.',
+          'The rest back up the AI and software building.',
+        ],
+      },
+    ],
   },
 };
 
 // ---------------------------------------------------------------- side quests
+
+/** The two large, openable side-quest cards (click, or keys 1 and 2). */
+export const featuredSideQuests: FeaturedSideQuest[] = [
+  {
+    id: 'strategist',
+    icon: 'agent',
+    label: 'Strategist: AI media strategist',
+    visual: 'insightPipeline',
+    details: [
+      'AI chat combined with platform data, guided by tools and context.',
+      'Available in the platform and externally through MCP.',
+      'Every insight is checked before it ships: analyst agents propose, a validator checks, a judge ranks.',
+    ],
+  },
+  {
+    id: 'activate',
+    icon: 'app',
+    label: 'Vantage Activate',
+    visual: 'creativeFanOut',
+    details: [
+      'Retailers take 4–15 weeks to launch a complex media plan.',
+      'Creative is reworked for every format and brand guideline.',
+      'One catalog image becomes lifestyle creative in every aspect ratio.',
+      'Built the working concept myself to show engineering how.',
+    ],
+  },
+];
 
 export const sideQuests: SideQuest[] = [
   { id: 'site', icon: 'web', label: 'jolliffe.app' },
@@ -592,6 +575,20 @@ export const visualText = {
     stages: ['Analysts', 'Validator', 'Judge'],
     verbs: ['propose', 'check', 'rank'],
   },
+  manualGrind: { steps: ['Report builder', 'Copy', 'Paste', 'Chart'], caption: 'By hand, every month' },
+  filterVanish: { filter: 'Colour: Purple', tag: 'Marketplace', caption: 'Filter on. Marketplace products vanish.' },
+  schemaMap: {
+    from: 'Cluster catalog',
+    to: 'Retailer schema',
+    fields: [
+      ['color_family', 'Colour'],
+      ['material', 'Fabric'],
+      ['fit', 'Fit'],
+    ],
+  },
+  platformLoop: {
+    stages: ['Catalog and attribution in', 'Fresh data in the UI', 'Publish to ad servers', 'Measurement back as insights'],
+  },
   creativeFanOut: { ratios: ['1:1', '4:5', '9:16', '16:9'] },
 };
 
@@ -600,61 +597,24 @@ export const visualText = {
 export const ui = {
   pressStart: 'Press start',
   levelPrefix: 'LV',
-  levelUp: 'Level up',
-  promoted: 'Promoted',
-  screenNames: {
-    title: 'Title',
-    character: 'Character sheet',
-    quests: 'Quests completed',
-    rewind: 'Rewind',
-    'chapter-1': 'Chapter 1',
-    'chapter-2': 'Chapter 2',
-    'chapter-3': 'Chapter 3',
-    final: 'Final boss',
-    'side-quests': 'Side quests',
+  levelUp: 'Level up!',
+  statTags: {
+    signature: 'Signature',
+    levelling: 'Levelling up',
   },
-  chapterPrefix: 'Chapter',
-  /** Short chapter tag on the comic page, e.g. "CH 1". */
-  chapterShort: 'CH',
-  sections: {
-    setting: 'Setting',
-    challenge: 'Key challenge',
-    questComplete: 'Quest complete',
-    quest: 'Quest',
-    party: 'Party',
-    boss: 'Boss',
-    newBoss: 'New boss',
-    howBeaten: 'Beaten',
-    carriesForward: 'Carries forward',
-    skillsUnlocked: 'Skills unlocked',
-  },
-  /** Character sheet (the System panel). */
-  sheet: {
-    status: 'Status',
-    classShort: 'PM',
-    signatureTag: 'Signature',
-    catalog: 'Catalog',
-    /** Roman numerals for catalog motif tiers 0–4. */
-    tiers: ['I', 'II', 'III', 'IV', 'V'],
-  },
-  character: {
-    caption: 'Level 36. Still curious.',
-  },
-  quests: {
-    heading: 'Achievements unlocked',
-  },
-  rewind: {
-    title: 'Rewind',
-    caption: 'Years earlier…',
-    subtitle: 'Back to level 1',
-  },
+  catalog: 'Catalog',
+  /** Roman numerals for catalog motif tiers 0–4. */
+  tiers: ['I', 'II', 'III', 'IV', 'V'],
+  /** Tiny label on the side-quest cards that open. */
+  openCard: 'Open',
   hints: {
-    details: 'E · details',
-    beats: '1 · 2 · 3 · details',
+    notes: 'E · notes',
     sideQuests: 'S · side quests',
+    cards: '1 · 2 · open',
     back: 'S · back',
     close: 'Esc · close',
   },
+  notesHeading: 'Notes',
   buttons: {
     prev: 'Previous',
     next: 'Next',
@@ -664,9 +624,9 @@ export const ui = {
   keyHints: [
     { keys: ['→', 'Space', 'Enter'], action: 'Next' },
     { keys: ['←'], action: 'Back' },
-    { keys: ['E', '↓'], action: 'Details' },
-    { keys: ['Esc', '↑'], action: 'Close details' },
-    { keys: ['1', '2', '3'], action: 'Chapter 3 quests' },
+    { keys: ['E', '↓'], action: 'Presenter notes' },
+    { keys: ['Esc', '↑'], action: 'Close' },
+    { keys: ['1', '2'], action: 'Side quests: open a card' },
     { keys: ['S'], action: 'Side quests' },
     { keys: ['Home'], action: 'Title' },
     { keys: ['H'], action: 'Toggle this help' },

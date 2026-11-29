@@ -1,0 +1,511 @@
+/* One panel per press, 1100×726. Calm: one point, lots of air. */
+
+.panel {
+  position: absolute;
+  inset: 0;
+}
+
+/* ------------------------------------------------------------------ INK: white comic panel */
+.panel--ink {
+  background: var(--page);
+  border: var(--panel-border);
+  box-shadow: 10px 10px 0 var(--ink);
+  padding: 44px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  color: var(--ink);
+}
+.panel--plain {
+  justify-content: center;
+  padding: 60px 80px;
+}
+.panel--with-picture {
+  padding: 32px 40px 36px;
+  gap: 22px;
+}
+.panel--with-picture .headline {
+  font-size: 56px;
+}
+.panel--levelup {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 207, 74, 0.35), transparent 55%),
+    var(--page);
+}
+.panel__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.kicker {
+  display: inline-block;
+  padding: 5px 14px 4px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sys-cyan);
+  background: var(--sys-bg-solid);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 1.04;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.panel--plain .headline {
+  font-size: 76px;
+}
+.sub {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #3b4766;
+}
+.panel--plain .sub {
+  font-size: 36px;
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+.chips__label {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #3b4766;
+}
+.chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.chips__chip {
+  padding: 8px 22px 6px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--caption-bg);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--ink);
+  animation: rise-in var(--dur-med) var(--ease-out) both;
+}
+
+/* the signature visual: a generous navy box under the headline */
+.visual-box {
+  padding: 10px;
+  line-height: 0;
+}
+.visual-box > svg,
+.visual-box > * {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.panel__visual {
+  /* grows into the space under the text, keeping the visual's 16:9 shape */
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 480px;
+  aspect-ratio: 660 / 380;
+  align-self: center;
+}
+.panel__visual > svg,
+.panel__visual > * {
+  height: 100%;
+}
+
+/* the catalog at its largest (final) */
+.panel__motif {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+}
+.panel__motif-art {
+  padding: 18px;
+  line-height: 0;
+}
+.panel__caption {
+  font-size: 52px;
+  transform: rotate(-3deg);
+  animation: rise-in var(--dur-med) var(--ease-out) 250ms both;
+}
+
+/* ------------------------------------------------------------------ the threat (villain picture) */
+.panel--threat {
+  background: var(--field-night);
+  border: var(--panel-border);
+  box-shadow: 10px 10px 0 var(--ink);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 50px 56px;
+}
+.threat__glow {
+  position: absolute;
+  right: -60px;
+  top: 60px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 93, 122, 0.35), transparent 65%);
+}
+.threat__text {
+  position: relative;
+  z-index: 1;
+  width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.panel--threat .kicker {
+  color: var(--ink);
+  background: var(--sys-warn);
+}
+.headline--threat {
+  color: #ffffff;
+  font-size: 62px;
+}
+.sub--threat {
+  color: var(--sys-warn-2);
+}
+.threat__art {
+  position: absolute;
+  right: 30px;
+  bottom: 40px;
+  line-height: 0;
+}
+
+/* ------------------------------------------------------------------ SYSTEM: "What I bring" */
+.panel--sys {
+  padding: 44px 64px 50px;
+  background: var(--sys-bg-solid);
+}
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.stats__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 1;
+  color: #ffffff;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--sys-line);
+}
+.stats__rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label value'
+    'bar bar';
+  align-items: end;
+  row-gap: 10px;
+  transition: opacity 400ms var(--ease-out);
+}
+.stat__label {
+  grid-area: label;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--sys-text);
+  white-space: nowrap;
+}
+.stat__tag {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.stat__value {
+  grid-area: value;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sys-text);
+}
+.stat__bar {
+  grid-area: bar;
+  position: relative;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--sys-track);
+  overflow: hidden;
+}
+.stat__bar > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  background: var(--sys-bar);
+  box-shadow: 0 0 12px rgba(127, 233, 255, 0.8);
+  animation: stat-fill 900ms var(--ease-out) both;
+}
+@keyframes stat-fill {
+  from {
+    width: 0;
+  }
+}
+.stat--sig .stat__label,
+.stat--sig .stat__value {
+  color: var(--sys-gold-2);
+}
+.stat--sig .stat__tag {
+  color: var(--sys-gold);
+}
+.stat--sig .stat__bar > i {
+  background: var(--sys-bar-gold);
+  box-shadow: 0 0 14px var(--sys-gold);
+}
+.stat.is-dim {
+  opacity: 0.32;
+}
+.stat.is-lit .stat__tag {
+  color: var(--sys-green);
+  background: rgba(80, 255, 140, 0.12);
+  animation: sys-pulse 2.6s ease-in-out infinite;
+}
+.stat.is-lit .stat__label,
+.stat.is-lit .stat__value {
+  color: var(--sys-green);
+}
+.stat.is-lit .stat__bar > i {
+  background: repeating-linear-gradient(115deg, #3cc7ef 0 12px, #a9f3ff 12px 24px);
+  background-size: 52px 20px;
+  animation:
+    stat-fill 900ms var(--ease-out) both,
+    sys-stripe-lg 2.4s linear infinite;
+}
+@keyframes sys-stripe-lg {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 52px 0;
+  }
+}
+
+/* ------------------------------------------------------------------ "What I've unlocked" */
+.trophies {
+  gap: 30px;
+}
+.trophies__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 26px;
+}
+.trophy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 22px 24px;
+  animation: rise-in var(--dur-med) var(--ease-out) both;
+}
+.trophy__icon {
+  display: flex;
+  color: var(--sys-gold);
+}
+.trophy__label {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------ "Day one" */
+.panel--bare {
+  background: none;
+}
+.rewind {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rewind__caption {
+  font-size: 74px;
+  padding: 18px 40px 12px;
+  border-width: 5px;
+  box-shadow: 10px 10px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+
+/* ------------------------------------------------------------------ side quests */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.side__featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  height: 330px;
+}
+.side__featured > li {
+  display: flex;
+}
+.side__card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 28px 30px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.side__card:hover {
+  transform: translateY(-4px);
+}
+.side__card-icon {
+  display: flex;
+  color: var(--sys-gold);
+}
+.side__card-label {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #ffffff;
+}
+.side__card-open {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--sys-gold);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+.side__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 18px;
+}
+.side__tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+}
+.side__tile-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--sys-cyan);
+}
+.side__tile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.side__tile-label {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+}
+.side__tile-note {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--sys-cyan-2);
+}
+
+/* ------------------------------------------------------------------ chapter 1: retailer flow */
+.flow {
+  position: relative;
+  align-self: center;
+  width: 1000px;
+  height: 440px;
+  margin-top: auto;
+}
+.flow__lines {
+  position: absolute;
+  inset: 0;
+}
+.flow__line {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-dasharray: 4 14;
+  stroke-linecap: round;
+  animation: flow-run 1.2s linear infinite;
+}
+@keyframes flow-run {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+.flow__hub {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 14px;
+  line-height: 0;
+  border-radius: 50%;
+}
+.flow__chip {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  padding: 8px 24px 4px;
+  border: 4px solid var(--ink);
+  background: var(--caption-bg);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-family: var(--font-comic);
+  font-size: 46px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+  text-transform: uppercase;
+  animation: chip-pop 360ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.flow__chip:nth-of-type(even) {
+  transform: translate(-50%, -50%) rotate(2deg);
+}
+@keyframes chip-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
