@@ -15,14 +15,26 @@ const SHOE_FILLS = ['#8b4fe0', '#a05ac9', '#6a3fb5', '#b07cd8'] as const;
 const PHOTO_FILLS = ['#f3e2c7', '#dff3ef', '#fde3d8', '#e6ecff'] as const;
 const CHIP_X = 44;
 const CHIP_Y = 72;
-const CHIP_H = 32;
+const CHIP_H = 36;
+
+/** Widest a tag may be: the card less a small inset on each side. */
+const TAG_MAX_W = CARD_W - 8;
 
 function Tag({ label, ghost }: { label: string; ghost?: boolean }) {
-  const w = label.length * 7.4 + 14;
+  const natural = label.length * 9;
+  const textW = Math.min(natural, TAG_MAX_W - 8);
+  const w = Math.min(natural + 12, TAG_MAX_W);
   return (
-    <g transform="translate(6 6)">
-      <rect width={w} height="20" rx="3" className={ghost ? 'vis-vanish__tag-ghost' : 'vis-vanish__tag'} />
-      <text x={w / 2} y="15" textAnchor="middle" className={ghost ? 'vis-vanish__tag-ghost-txt' : 'vis-vanish__tag-txt'}>
+    <g transform="translate(4 5)">
+      <rect width={w} height="25" rx="3" className={ghost ? 'vis-vanish__tag-ghost' : 'vis-vanish__tag'} />
+      <text
+        x={w / 2}
+        y="19"
+        textAnchor="middle"
+        textLength={textW}
+        lengthAdjust="spacingAndGlyphs"
+        className={ghost ? 'vis-vanish__tag-ghost-txt' : 'vis-vanish__tag-txt'}
+      >
         {label}
       </text>
     </g>
@@ -34,8 +46,8 @@ export function FilterVanish({ active }: VisualProps) {
   const { on, run } = useVisualRun(active);
   const id = useSvgId();
   const { filter, tag, caption } = visualText.filterVanish;
-  const chipW = filter.length * 9 + 84;
-  const capW = caption.length * 11 + 40;
+  const chipW = filter.length * 11 + 58;
+  const capW = caption.length * 13.6 + 44;
   const cards = Array.from({ length: COLS * ROW_Y.length }, (_, i) => ({
     i,
     x: X0 + (i % COLS) * (CARD_W + GAP),
@@ -74,8 +86,8 @@ export function FilterVanish({ active }: VisualProps) {
         return (
           <g key={k}>
             <rect x={x} y={CHIP_Y} width={w} height={CHIP_H} rx={CHIP_H / 2} className="vis-vanish__chip-off" />
-            <path className="vis-vanish__chip-scrib" d={`M${x + 14} ${CHIP_Y + 16} h${w - 44}`} />
-            <path className="vis-ink-line vis-ink-line--thin" d={`M${x + w - 22} ${CHIP_Y + 13} l5 5 l5 -5`} />
+            <path className="vis-vanish__chip-scrib" d={`M${x + 14} ${CHIP_Y + 18} h${w - 44}`} />
+            <path className="vis-ink-line vis-ink-line--thin" d={`M${x + w - 22} ${CHIP_Y + 15} l5 5 l5 -5`} />
           </g>
         );
       })}
@@ -83,16 +95,16 @@ export function FilterVanish({ active }: VisualProps) {
       {/* the filter chip: off, then on */}
       <g className="vis-vanish__chip-was">
         <rect x={CHIP_X} y={CHIP_Y} width={chipW} height={CHIP_H} rx={CHIP_H / 2} className="vis-vanish__chip-off vis-vanish__chip-off--main" />
-        <circle cx={CHIP_X + 18} cy={CHIP_Y + 16} r="8" className="vis-vanish__box-off" />
-        <text x={CHIP_X + 34} y={CHIP_Y + 22} className="vis-vanish__chip-txt vis-vanish__chip-txt--off">
+        <circle cx={CHIP_X + 20} cy={CHIP_Y + 18} r="9" className="vis-vanish__box-off" />
+        <text x={CHIP_X + 38} y={CHIP_Y + 26} className="vis-vanish__chip-txt vis-vanish__chip-txt--off">
           {filter}
         </text>
       </g>
       <g className="vis-vanish__chip-on">
         <rect x={CHIP_X} y={CHIP_Y} width={chipW} height={CHIP_H} rx={CHIP_H / 2} className="vis-vanish__chip" />
-        <circle cx={CHIP_X + 18} cy={CHIP_Y + 16} r="9" className="vis-paper" />
-        <path className="vis-vanish__tick" d={`M${CHIP_X + 13} ${CHIP_Y + 16} l4 4 l7 -8`} />
-        <text x={CHIP_X + 34} y={CHIP_Y + 22} className="vis-vanish__chip-txt">
+        <circle cx={CHIP_X + 20} cy={CHIP_Y + 18} r="10" className="vis-paper" />
+        <path className="vis-vanish__tick" d={`M${CHIP_X + 15} ${CHIP_Y + 18} l4 4 l7 -8`} />
+        <text x={CHIP_X + 38} y={CHIP_Y + 26} className="vis-vanish__chip-txt">
           {filter}
         </text>
       </g>
@@ -115,8 +127,8 @@ export function FilterVanish({ active }: VisualProps) {
             </g>
             {c.tagged ? (
               <>
-                <circle cx="18" cy="94" r="8.5" className="vis-vanish__swatch-missing" />
-                <text x="18" y="99" textAnchor="middle" className="vis-vanish__q">
+                <circle cx="18" cy="94" r="10" className="vis-vanish__swatch-missing" />
+                <text x="18" y="100.5" textAnchor="middle" className="vis-vanish__q">
                   ?
                 </text>
               </>
@@ -164,9 +176,9 @@ export function FilterVanish({ active }: VisualProps) {
       {/* caption */}
       <g transform="translate(400 420) rotate(-1.5)">
         <g className="vis-vanish__caption">
-          <rect x={-capW / 2 + 4} y="-18" width={capW} height="40" className="vis-ink-shadow" />
-          <rect x={-capW / 2} y="-22" width={capW} height="40" className="vis-caption" />
-          <text y="7" textAnchor="middle" className="vis-caption__txt vis-vanish__caption-txt">
+          <rect x={-capW / 2 + 4} y="-21" width={capW} height="48" className="vis-ink-shadow" />
+          <rect x={-capW / 2} y="-25" width={capW} height="48" className="vis-caption" />
+          <text y="10" textAnchor="middle" className="vis-caption__txt vis-vanish__caption-txt">
             {caption}
           </text>
         </g>

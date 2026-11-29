@@ -114,7 +114,9 @@ export function Content() {
       )}
       {card && (
         <Overlay heading={card.label} kicker={screens['side-quests'].name} onClose={nav.close} wide>
-          <VisualBox name={card.visual} className="overlay__visual" />
+          <div className="overlay__visual-slot">
+            <VisualBox name={card.visual} className="overlay__visual" />
+          </div>
           <ul className="overlay__lines overlay__lines--card">
             {card.details.map((line) => (
               <li key={line}>{line}</li>

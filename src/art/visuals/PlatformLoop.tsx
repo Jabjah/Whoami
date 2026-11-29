@@ -260,7 +260,7 @@ export function PlatformLoop({ active }: VisualProps) {
                 <Icon t={t} />
               </g>
               {lines.map((l, k) => (
-                <text key={k} x="0" y={44 + k * 21} textAnchor="middle" className="vis-loop__label">
+                <text key={k} x="0" y={44 + k * 23} textAnchor="middle" className="vis-loop__label">
                   {l}
                 </text>
               ))}

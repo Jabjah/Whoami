@@ -155,12 +155,14 @@ export function ManualGrind({ active }: VisualProps) {
 
       {/* step names */}
       {steps.map((s, i) => {
-        const w = s.length * 10.5 + 26;
+        const w = s.length * 12.75 + 26;
+        // the first label is the widest; keep it clear of the left edge
+        const x = Math.max(STATION_X[i] ?? 0, w / 2 + 12);
         return (
-          <g key={s} transform={`translate(${STATION_X[i] ?? 0} 200) rotate(${TAG_TILT[i] ?? 0})`}>
-            <rect x={-w / 2 + 3} y="-14" width={w} height="31" className="vis-ink-shadow" />
-            <rect x={-w / 2} y="-17" width={w} height="31" className="vis-caption" />
-            <text y="7" textAnchor="middle" className="vis-caption__txt">
+          <g key={s} transform={`translate(${x} 200) rotate(${TAG_TILT[i] ?? 0})`}>
+            <rect x={-w / 2 + 3} y="-16" width={w} height="36" className="vis-ink-shadow" />
+            <rect x={-w / 2} y="-19" width={w} height="36" className="vis-caption" />
+            <text y="9" textAnchor="middle" className="vis-caption__txt vis-grind__step-txt">
               {s}
             </text>
           </g>

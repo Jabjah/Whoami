@@ -308,6 +308,16 @@
 .vis-purple__pips rect {
   fill: #c9a3ff;
 }
+.vis-purple__ghosts {
+  opacity: 0.6;
+}
+.vis-purple__ghost-tag {
+  stroke: var(--vis-ink);
+  stroke-width: 1.5;
+}
+.vis-purple__ghost .vis-purple__word {
+  font-size: 15px;
+}
 
 /* ================================================================ 3. MatchConfidence */
 .vis-match__burst-shape {
@@ -732,6 +742,9 @@
   }
   .vis-purple__pips rect {
     animation: vis-fade-in 300ms ease-out 1750ms both;
+  }
+  .vis-purple__ghosts {
+    animation: vis-fade-in 500ms ease-out 1600ms both;
   }
 
   /* --- MatchConfidence */
@@ -1192,6 +1205,9 @@
 .vis-grind__caption-txt {
   font-size: 30px;
 }
+.vis-grind__step-txt {
+  font-size: 25px;
+}
 .vis-grind__drop {
   fill: #7fd3f0;
   stroke: var(--vis-ink);
@@ -1261,7 +1277,7 @@
   fill: #ffffff;
   font-family: var(--vis-font-cond);
   font-weight: 800;
-  font-size: 19px;
+  font-size: 22px;
   letter-spacing: 0.3px;
 }
 .vis-vanish__chip-txt--off {
@@ -1283,8 +1299,7 @@
   fill: var(--vis-caption);
   font-family: var(--vis-font-cond);
   font-weight: 800;
-  font-size: 13.5px;
-  letter-spacing: 0.4px;
+  font-size: 18px;
 }
 .vis-vanish__tag-ghost {
   fill: none;
@@ -1296,8 +1311,7 @@
   fill: #9aa3b5;
   font-family: var(--vis-font-cond);
   font-weight: 800;
-  font-size: 13.5px;
-  letter-spacing: 0.4px;
+  font-size: 18px;
 }
 .vis-vanish__swatch-missing {
   fill: #ffffff;
@@ -1309,7 +1323,7 @@
   fill: var(--vis-warn);
   font-family: var(--vis-font-cond);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 18px;
 }
 .vis-vanish__name {
   fill: none;
@@ -1338,7 +1352,7 @@
   font-size: 26px;
 }
 .vis-vanish__caption-txt {
-  font-size: 22px;
+  font-size: 30px;
 }
 
 /* ---------------------------------------------------------------- 9. SchemaMap */
@@ -1356,7 +1370,7 @@
   fill: var(--vis-text);
   font-family: var(--vis-font-mono);
   font-weight: 700;
-  font-size: 21px;
+  font-size: 23px;
 }
 .vis-schema__rule {
   fill: none;
@@ -1372,7 +1386,7 @@
   fill: var(--vis-cyan);
   font-family: var(--vis-font-mono);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 20px;
 }
 .vis-schema__chip {
   stroke: var(--vis-cyan-2);
@@ -1417,7 +1431,7 @@
   font-family: var(--vis-font-cond);
   font-style: italic;
   font-weight: 800;
-  font-size: 19px;
+  font-size: 22px;
 }
 .vis-schema__empty {
   opacity: 0;
@@ -1535,7 +1549,7 @@
   fill: var(--vis-text);
   font-family: var(--vis-font-mono);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 20px;
 }
 .vis-loop__card {
   fill: #12305a;

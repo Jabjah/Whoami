@@ -52,14 +52,20 @@ export function StoryPanel({ beat }: { beat: Beat }) {
   const hasVisual = Boolean(beat.visual && visualComponent(beat.visual));
   const hasPicture = hasVisual || Boolean(beat.figure) || Boolean(beat.motif);
   return (
-    <section className={`panel panel--ink${hasPicture ? ' panel--with-picture' : ' panel--plain'}${beat.levelUp ? ' panel--levelup' : ''}`}>
+    <section
+      className={`panel panel--ink${hasPicture ? ' panel--with-picture' : ' panel--plain'}${hasVisual ? ' panel--visual' : ''}${beat.levelUp ? ' panel--levelup' : ''}`}
+    >
       <div className="panel__text">
         <Kicker text={beat.kicker} />
         <h2 className="headline">{beat.headline}</h2>
         {beat.sub && <p className="sub">{beat.sub}</p>}
         {beat.chips && !beat.figure && <Chips chips={beat.chips} label={beat.chipsLabel} />}
       </div>
-      {beat.visual && hasVisual && <VisualBox name={beat.visual} className="panel__visual" />}
+      {beat.visual && hasVisual && (
+        <div className="panel__visual-slot">
+          <VisualBox name={beat.visual} className="panel__visual" />
+        </div>
+      )}
       {beat.figure === 'retailer-flow' && <RetailerFlow names={beat.chips ?? []} />}
       {beat.motif && (
         <div className="panel__motif">
@@ -117,7 +123,7 @@ export function AchievementsPanel({ beat }: { beat: Beat }) {
         {achievements.slice(0, show).map((a, i) => (
           <li key={a.id} className="trophy sys sys--gold" style={{ animationDelay: `${(i % 3) * 110}ms` }}>
             <span className="trophy__icon">
-              <Icon name={a.icon} size={56} />
+              <Icon name={a.icon} size={44} />
             </span>
             <span className="trophy__label">{a.label}</span>
           </li>
@@ -159,7 +165,7 @@ export function SideQuestsPanel({ onOpen }: { onOpen: (index: number) => void })
         {sideQuests.map((q) => (
           <li key={q.id} className="side__tile sys">
             <span className="side__tile-icon">
-              <Icon name={q.icon} size={40} />
+              <Icon name={q.icon} size={44} />
             </span>
             <span className="side__tile-text">
               <span className="side__tile-label">{q.label}</span>

@@ -5,26 +5,30 @@ import './visuals.css';
 const CX = 320;
 const CY = 172;
 
-/** Hand-placed chaos: centre x/y, tilt, lettering style, ink colour, paper colour. */
+/**
+ * Hand-placed chaos in a ring around the chip: six along the top, six along the bottom and the
+ * long spellings down each side. Centre x/y, tilt, lettering style, ink colour, paper colour, size.
+ * The tags tumble from here into the chip; a faded, smaller copy of each stays behind.
+ */
 const TAGS: ReadonlyArray<readonly [number, number, number, number, number, number, number]> = [
-  [86, 52, -14, 0, 0, 0, 1.15],
-  [226, 92, 9, 1, 1, 1, 0.9],
-  [372, 40, -4, 2, 2, 0, 1],
-  [500, 86, 17, 3, 3, 2, 1.2],
-  [566, 172, -19, 0, 4, 0, 0.85],
-  [64, 150, 22, 1, 5, 1, 1.1],
-  [180, 178, -12, 2, 6, 0, 0.95],
-  [300, 136, 6, 3, 0, 2, 1.25],
-  [440, 166, -9, 0, 1, 0, 0.9],
-  [522, 254, 11, 1, 2, 1, 1],
-  [110, 256, -6, 3, 3, 0, 1.05],
-  [262, 232, 14, 0, 4, 2, 0.95],
-  [404, 280, -15, 2, 5, 0, 0.9],
-  [566, 326, 8, 3, 6, 1, 0.9],
-  [66, 322, -10, 0, 0, 0, 1.2],
-  [196, 318, 12, 1, 1, 2, 1],
-  [330, 330, -7, 2, 2, 1, 1.1],
-  [356, 198, 20, 3, 3, 0, 1],
+  [70, 46, -6, 0, 0, 0, 1],
+  [170, 50, 5, 1, 1, 1, 0.95],
+  [270, 44, -3, 2, 2, 0, 1],
+  [370, 50, 6, 3, 3, 2, 1],
+  [470, 46, -5, 0, 4, 0, 0.95],
+  [570, 50, 4, 1, 5, 1, 1],
+  [70, 306, 5, 2, 6, 0, 1],
+  [170, 300, -6, 3, 0, 2, 1],
+  [270, 306, 3, 0, 1, 0, 0.95],
+  [86, 118, -4, 1, 2, 1, 0.9],
+  [554, 118, 5, 2, 3, 0, 0.9],
+  [86, 172, 4, 3, 4, 2, 0.9],
+  [554, 172, -5, 0, 5, 0, 0.9],
+  [86, 226, -3, 1, 6, 1, 0.9],
+  [370, 300, -4, 2, 0, 0, 1],
+  [470, 306, 6, 3, 1, 1, 1],
+  [554, 226, 4, 0, 2, 2, 0.9],
+  [570, 300, -5, 1, 3, 0, 1],
 ];
 const FONT_CLASS = ['vis-hand', 'vis-cond', 'vis-mono', 'vis-serif'] as const;
 const INKS = ['#7b3fc4', '#a05ac9', '#5b2a86', '#c084fc', '#6a1b9a', '#8e44ad', '#b07cd8'] as const;
@@ -69,6 +73,23 @@ export function PurpleCollapse({ active }: VisualProps) {
             <path className="vis-purple__node" d={`M${x} ${y - 5} L${x + 5} ${y} L${x} ${y + 5} L${x - 5} ${y} Z`} style={cssVars({ '--d': `${900 + i * 18}ms` })} />
           </g>
         ))}
+      </g>
+
+      {/* what stays behind: every spelling, faded and small, still on its spoke */}
+      <g className="vis-purple__ghosts">
+        {spellings.map((word, i) => {
+          const [x, y, rot, font, ink, paper] = TAGS[i % TAGS.length] ?? TAGS[0]!;
+          const w = Math.max(42, word.length * 8.6 + 22);
+          return (
+            <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`} className="vis-purple__ghost">
+              <rect x={-w / 2} y={-13} width={w} height={26} rx="4" fill={PAPERS[paper]} className="vis-purple__ghost-tag" />
+              <circle cx={-w / 2 + 7} cy="0" r="2.4" className="vis-purple__hole" />
+              <text x="4" y="5" textAnchor="middle" fill={INKS[ink]} className={`vis-purple__word ${FONT_CLASS[font]}`}>
+                {word}
+              </text>
+            </g>
+          );
+        })}
       </g>
 
       {/* the chaos: ink-lettered tags that tumble into the centre */}
