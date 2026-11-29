@@ -23,7 +23,13 @@ const extra = (process.env.BANNED_TERMS ?? '')
   .filter(Boolean);
 
 const rules = [
-  { name: 'dollar amount', re: /\$\d/g },
+  // In built JS the minifier emits identifiers such as $2, so there a figure must look like money:
+  // a unit ($5M, $1.2 billion), thousands separators ($12,000) or cents ($9.99).
+  {
+    name: 'dollar amount',
+    re: /\$\d/g,
+    distRe: /\$\d[\d.,]*\s?(?:[kmb]\b|[kmb]\+|million|billion|thousand)|\$\d{1,3}(?:,\d{3})+|\$\d+\.\d{2}\b/gi,
+  },
   { name: 'lorem', re: /lorem/gi },
   ...extra.map((term) => ({ name: `banned term "${term}"`, re: new RegExp(escape(term), 'gi') })),
 ];
@@ -44,10 +50,12 @@ const distFiles = walk(join(root, 'dist'));
 
 for (const file of [...srcFiles, ...distFiles]) {
   const text = readFileSync(file, 'utf8');
+  const built = file.startsWith(join(root, 'dist')) && extname(file) === '.js';
   for (const rule of rules) {
-    rule.re.lastIndex = 0;
+    const re = built && rule.distRe ? rule.distRe : rule.re;
+    re.lastIndex = 0;
     let m;
-    while ((m = rule.re.exec(text))) {
+    while ((m = re.exec(text))) {
       const line = text.slice(0, m.index).split('\n').length;
       const snippet = text.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\s+/g, ' ');
       hits.push(`${relative(root, file)}:${line}  [${rule.name}]  …${snippet}…`);
