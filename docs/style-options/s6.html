@@ -1,0 +1,356 @@
+<!-- fonts: Bangers | Comic+Neue:wght@700 | Archivo:wght@700;800 -->
+<style>
+.s6{--paper:#dce3eb;--panel:#eef2f7;--white:#f7f9fc;--ink:#1a3bb8;--deep:#0d1d78;--coral:#ff4d7d;--plum:#3a1a66;width:1600px;height:900px;position:relative;overflow:hidden;background-color:var(--paper);background-image:radial-gradient(circle,rgba(26,59,184,.07) 1px,transparent 1.5px);background-size:5px 5px;color:var(--deep);font-family:"Comic Neue","Archivo",sans-serif;font-weight:700;box-sizing:border-box;}
+.s6 .s6-bg{position:absolute;left:0;top:0;width:1600px;height:900px;}
+.s6 .s6-abs{position:absolute;}
+.s6 .s6-bang{font-family:"Bangers","Archivo",sans-serif;font-weight:400;letter-spacing:1.5px;}
+.s6 .s6-cap{position:absolute;background:var(--white);border:3px solid var(--deep);box-shadow:4px 4px 0 var(--coral);padding:2px 16px;line-height:1.15;white-space:nowrap;}
+.s6 .s6-cap::after{content:"";position:absolute;top:-3px;right:-3px;width:20px;height:20px;background:linear-gradient(225deg,var(--paper) 0 50%,var(--coral) 50% 100%);border-left:3px solid var(--deep);border-bottom:3px solid var(--deep);box-sizing:border-box;}
+.s6 .s6-cap-ink{background:var(--deep);color:var(--white);}
+.s6 .s6-cap-ink::after{background:linear-gradient(225deg,var(--panel) 0 50%,var(--coral) 50% 100%);}
+.s6 .s6-cap-coral{background:var(--coral);color:var(--deep);}
+.s6 .s6-small{font-family:"Archivo",sans-serif;font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;}
+/* HUD */
+.s6 .s6-hud-title{left:188px;top:22px;font-size:36px;color:var(--white);text-shadow:3px 2px 0 var(--coral);line-height:1;}
+.s6 .s6-chap{left:560px;top:30px;color:var(--white);line-height:1;}
+.s6 .s6-pips{left:760px;top:27px;display:flex;gap:12px;align-items:center;}
+.s6 .s6-pip{width:20px;height:20px;border-radius:50%;border:3px solid var(--white);box-sizing:border-box;background:transparent;}
+.s6 .s6-pip-done{background:var(--white);}
+.s6 .s6-pip-on{width:28px;height:28px;background:var(--coral);border-color:var(--white);box-shadow:0 0 0 3px var(--coral);}
+.s6 .s6-hud-cat{left:1092px;top:20px;}
+.s6 .s6-hud-catlbl{left:1172px;top:30px;color:var(--white);line-height:1;}
+.s6 .s6-issue{left:1404px;top:6px;width:170px;height:72px;background:var(--coral);border:4px solid var(--deep);box-shadow:5px 5px 0 var(--deep);transform:rotate(-3deg);text-align:center;color:var(--deep);box-sizing:border-box;line-height:1;padding-top:10px;}
+.s6 .s6-issue span{font-size:22px;vertical-align:middle;}
+.s6 .s6-issue b{font-size:46px;font-weight:400;vertical-align:middle;margin-left:6px;}
+/* burst */
+.s6 .s6-burst{left:6px;top:4px;width:168px;height:168px;animation:s6-pop .9s cubic-bezier(.3,1.6,.5,1) both;transform-origin:50% 50%;}
+.s6 .s6-burst svg{position:absolute;left:0;top:0;width:168px;height:168px;}
+.s6 .s6-burst-t{position:absolute;left:0;top:40px;width:168px;text-align:center;color:var(--deep);line-height:.85;transform:rotate(-8deg);}
+.s6 .s6-burst-t span{display:block;font-size:30px;}
+.s6 .s6-burst-t b{display:block;font-size:66px;font-weight:400;color:var(--white);text-shadow:3px 3px 0 var(--deep),-2px -2px 0 var(--deep),2px -2px 0 var(--deep),-2px 2px 0 var(--deep);}
+/* hero panel */
+.s6 .s6-name{left:186px;top:96px;font-size:56px;color:var(--deep);text-shadow:3px 2px 0 var(--coral);padding:0 18px;}
+.s6 .s6-class{left:28px;top:178px;font-size:21px;padding:4px 12px;z-index:2;}
+.s6 .s6-hero{left:36px;top:206px;width:496px;height:462px;filter:drop-shadow(3px 2px 0 rgba(255,77,125,.55));}
+/* growth strip */
+.s6 .s6-gs-cap{left:32px;top:700px;font-size:20px;}
+.s6 .s6-tiers{left:36px;top:750px;display:flex;align-items:flex-start;gap:4px;}
+.s6 .s6-tier{width:80px;text-align:center;}
+.s6 .s6-tier svg{display:block;width:80px;height:80px;}
+.s6 .s6-tier .s6-small{display:block;margin-top:2px;font-size:20px;letter-spacing:0;}
+.s6 .s6-tier-arrow{font-family:"Bangers",sans-serif;font-size:30px;color:var(--coral);line-height:80px;width:16px;text-align:center;text-shadow:2px 2px 0 var(--deep);}
+.s6 .s6-tier-top .s6-small{color:var(--white);background:var(--deep);}
+/* power grid */
+.s6 .s6-pg-title{left:592px;top:94px;font-size:52px;color:var(--coral);line-height:1;text-shadow:3px 3px 0 var(--deep);}
+.s6 .s6-pg-sub{left:960px;top:114px;color:var(--ink);}
+.s6 .s6-grid{left:584px;top:156px;width:528px;}
+.s6 .s6-row{position:relative;height:71px;box-sizing:border-box;padding:6px 8px 0 8px;display:grid;grid-template-columns:1fr 80px;grid-template-rows:25px 31px;column-gap:8px;row-gap:4px;}
+.s6 .s6-lbl{grid-column:1;grid-row:1;font-family:"Archivo",sans-serif;font-weight:800;font-size:20px;line-height:25px;white-space:nowrap;color:var(--deep);display:flex;align-items:center;gap:8px;}
+.s6 .s6-bar{grid-column:1;grid-row:2;position:relative;border:3px solid var(--deep);background:var(--white);box-sizing:border-box;box-shadow:3px 2px 0 rgba(255,77,125,.6);}
+.s6 .s6-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) * 1%);background:radial-gradient(circle,rgba(247,249,252,.28) 1.4px,transparent 1.9px) 0 0/6px 6px,var(--ink);}
+.s6 .s6-bar::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg,transparent calc(100% - 3px),var(--deep) calc(100% - 3px)) 0 0/10% 100%;}
+.s6 .s6-num{grid-column:2;grid-row:1 / span 2;align-self:center;text-align:right;font-family:"Bangers",sans-serif;font-weight:400;font-size:50px;line-height:1;color:var(--deep);text-shadow:2px 2px 0 rgba(255,77,125,.7);}
+.s6 .s6-sig{background:radial-gradient(circle,rgba(255,77,125,.42) 1.6px,transparent 2.2px) 0 0/7px 7px;border-left:8px solid var(--coral);}
+.s6 .s6-sig .s6-fill{background:radial-gradient(circle,rgba(58,26,102,.55) 1.6px,transparent 2.2px) 0 0/6px 6px,var(--coral);}
+.s6 .s6-sig .s6-num{font-size:60px;color:var(--coral);text-shadow:3px 3px 0 var(--deep),-2px -2px 0 var(--deep),2px -2px 0 var(--deep),-2px 2px 0 var(--deep);}
+.s6 .s6-tag{font-style:normal;font-family:"Archivo",sans-serif;font-weight:800;font-size:20px;line-height:22px;padding:0 8px;border:2px solid var(--deep);letter-spacing:.5px;}
+.s6 .s6-tag-sig{background:var(--deep);color:var(--white);}
+.s6 .s6-tag-up{background:var(--coral);color:var(--deep);}
+.s6 .s6-tag-self{font-family:"Comic Neue",sans-serif;font-weight:700;background:var(--white);color:var(--deep);transform:rotate(-3deg);box-shadow:2px 2px 0 var(--coral);}
+.s6 .s6-lvl{position:absolute;left:60%;top:0;bottom:0;width:14%;background:radial-gradient(circle,var(--coral) 2.2px,transparent 2.8px) 0 0/8px 8px;animation:s6-shim 1.4s linear infinite;}
+.s6 .s6-arrow{position:absolute;left:calc(74% + 4px);top:-6px;font-size:28px;line-height:1;color:var(--coral);text-shadow:2px 2px 0 var(--deep);animation:s6-bob 1s ease-in-out infinite;}
+.s6 .s6-up .s6-tag-up{animation:s6-blink 1.4s ease-in-out infinite;}
+/* catalog */
+.s6 .s6-cat-cap{left:1160px;top:100px;font-size:20px;}
+.s6 .s6-cat{left:1156px;top:142px;width:416px;height:270px;}
+.s6 .s6-cat-name{left:1160px;top:424px;font-size:28px;padding:0 28px 0 14px;}
+/* villain */
+.s6 .s6-vil{left:1152px;top:504px;width:186px;height:190px;}
+.s6 .s6-vil-tag{left:1352px;top:522px;font-size:20px;}
+.s6 .s6-vil-name{left:1352px;top:568px;width:220px;font-size:42px;line-height:.98;color:var(--white);text-shadow:3px 3px 0 var(--coral);}
+/* trophy */
+.s6 .s6-tro{left:1160px;top:728px;width:118px;height:146px;}
+.s6 .s6-tro-tag{left:1294px;top:732px;font-size:20px;}
+.s6 .s6-tro-txt{left:1294px;top:780px;width:280px;font-size:27px;line-height:1.12;color:var(--deep);}
+@keyframes s6-pop{0%{transform:scale(.4) rotate(-20deg);opacity:0}70%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes s6-shim{from{background-position:0 0}to{background-position:16px 0}}
+@keyframes s6-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes s6-blink{0%,100%{box-shadow:0 0 0 0 rgba(255,77,125,0)}50%{box-shadow:0 0 0 4px rgba(255,77,125,.55)}}
+@media (prefers-reduced-motion: reduce){.s6 .s6-burst,.s6 .s6-lvl,.s6 .s6-arrow,.s6 .s6-up .s6-tag-up{animation:none;}}
+</style>
+<section class="s6">
+<svg class="s6-bg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<pattern id="s6-dot-coral" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(75)"><circle cx="5" cy="5" r="3" fill="#ff4d7d"/></pattern>
+<pattern id="s6-dot-coral-sm" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(75)"><circle cx="4" cy="4" r="1.8" fill="#ff4d7d"/></pattern>
+<pattern id="s6-dot-cobalt" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="4" cy="4" r="2.2" fill="#1a3bb8"/></pattern>
+<pattern id="s6-dot-cobalt-sm" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="3.5" cy="3.5" r="1.4" fill="#1a3bb8"/></pattern>
+<pattern id="s6-dot-paper" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.7" fill="#f7f9fc"/></pattern>
+<pattern id="s6-dot-plum" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="2.5" fill="#3a1a66"/></pattern>
+<linearGradient id="s6-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f7" stop-opacity="1"/><stop offset="1" stop-color="#eef2f7" stop-opacity="0"/></linearGradient>
+<symbol id="s6-card-mini" viewBox="0 0 64 76">
+<rect x="2" y="2" width="60" height="72" rx="6" fill="#f7f9fc" stroke="#0d1d78" stroke-width="4"/>
+<rect x="9" y="9" width="46" height="24" fill="#ff4d7d"/>
+<rect x="32" y="9" width="23" height="24" fill="url(#s6-dot-plum)"/>
+<rect x="9" y="40" width="18" height="7" fill="#0d1d78"/>
+<rect x="30" y="40" width="25" height="7" fill="#1a3bb8"/>
+<rect x="9" y="52" width="18" height="7" fill="#0d1d78"/>
+<rect x="30" y="52" width="20" height="7" fill="#1a3bb8"/>
+<rect x="9" y="64" width="18" height="5" fill="#0d1d78"/>
+<rect x="30" y="64" width="25" height="5" fill="#1a3bb8"/>
+</symbol>
+</defs>
+<!-- misregistered coral plate -->
+<g transform="translate(4 3)" fill="none" stroke="#ff4d7d" stroke-width="5" stroke-linejoin="round" opacity="0.75">
+<polygon points="16,90 556,84 546,668 16,676" fill="none"/>
+<polygon points="16,694 546,688 546,884 16,884" fill="none"/>
+<polygon points="574,84 1124,90 1124,884 562,884" fill="none"/>
+<polygon points="1142,92 1584,86 1584,474 1142,484" fill="none"/>
+<polygon points="1142,502 1584,492 1584,700 1142,700" fill="none"/>
+<polygon points="1142,718 1584,718 1584,884 1142,884" fill="none"/>
+</g>
+<!-- HUD -->
+<polygon points="16,14 1584,14 1584,70 16,76" fill="#0d1d78" stroke="#0d1d78" stroke-width="4"/>
+<polygon points="16,14 1584,14 1584,70 16,76" fill="url(#s6-dot-cobalt)" opacity="0.6"/>
+<!-- A hero -->
+<polygon points="16,90 556,84 546,668 16,676" fill="#eef2f7"/>
+<polygon points="16,90 556,84 546,668 16,676" fill="url(#s6-dot-coral-sm)" opacity="0.35"/>
+<!-- B growth -->
+<polygon points="16,694 546,688 546,884 16,884" fill="#eef2f7"/>
+<polygon points="16,820 546,800 546,884 16,884" fill="url(#s6-dot-cobalt-sm)" opacity="0.35"/>
+<!-- C grid -->
+<polygon points="574,84 1124,90 1124,884 562,884" fill="#eef2f7"/>
+<!-- D catalog -->
+<polygon points="1142,92 1584,86 1584,474 1142,484" fill="#eef2f7"/>
+<polygon points="1142,92 1584,86 1584,474 1142,484" fill="url(#s6-dot-cobalt-sm)" opacity="0.28"/>
+<!-- E villain -->
+<polygon points="1142,502 1584,492 1584,700 1142,700" fill="#3a1a66"/>
+<polygon points="1142,502 1584,492 1584,700 1142,700" fill="url(#s6-dot-cobalt)" opacity="0.8"/>
+<!-- F trophy -->
+<polygon points="1142,718 1584,718 1584,884 1142,884" fill="#eef2f7"/>
+<polygon points="1142,718 1584,718 1584,884 1142,884" fill="url(#s6-dot-coral)" opacity="0.35"/>
+<!-- speed lines on villain + trophy -->
+<g fill="none" stroke="#ff4d7d" stroke-width="3" opacity="0.5">
+<path d="M1560,512 L1480,560" fill="none"/><path d="M1580,560 L1500,590" fill="none"/><path d="M1580,640 L1510,630" fill="none"/>
+</g>
+<g fill="none" stroke="#1a3bb8" stroke-width="3" opacity="0.45">
+<path d="M1150,730 L1196,760" fill="none"/><path d="M1150,876 L1196,846" fill="none"/><path d="M1270,730 L1240,756" fill="none"/>
+</g>
+<!-- ink outlines -->
+<g fill="none" stroke="#0d1d78" stroke-linejoin="round">
+<polygon points="16,90 556,84 546,668 16,676" fill="none" stroke-width="7"/>
+<polygon points="16,694 546,688 546,884 16,884" fill="none" stroke-width="6"/>
+<polygon points="574,84 1124,90 1124,884 562,884" fill="none" stroke-width="7"/>
+<polygon points="1142,92 1584,86 1584,474 1142,484" fill="none" stroke-width="6"/>
+<polygon points="1142,502 1584,492 1584,700 1142,700" fill="none" stroke-width="6"/>
+<polygon points="1142,718 1584,718 1584,884 1142,884" fill="none" stroke-width="6"/>
+</g>
+</svg>
+
+<!-- HUD -->
+<div class="s6-abs s6-bang s6-hud-title">ORIGIN ISSUE</div>
+<div class="s6-abs s6-small s6-chap">Chapter 2 / 9</div>
+<div class="s6-abs s6-pips" aria-label="Chapter 2 of 9">
+<span class="s6-pip s6-pip-done"></span><span class="s6-pip s6-pip-on"></span><span class="s6-pip"></span><span class="s6-pip"></span><span class="s6-pip"></span><span class="s6-pip"></span><span class="s6-pip"></span><span class="s6-pip"></span><span class="s6-pip"></span>
+</div>
+<svg class="s6-abs s6-hud-cat" width="72" height="40" viewBox="0 0 72 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M14,20 L36,20 L58,20" fill="none" stroke="#ff4d7d" stroke-width="3"/>
+<use href="#s6-card-mini" x="0" y="4" width="26" height="31"/>
+<use href="#s6-card-mini" x="23" y="2" width="28" height="34"/>
+<use href="#s6-card-mini" x="46" y="4" width="26" height="31"/>
+</svg>
+<div class="s6-abs s6-small s6-hud-catlbl">Catalog &middot; Tier 5</div>
+<div class="s6-abs s6-bang s6-issue"><span>ISSUE</span><b>36</b></div>
+
+<!-- LV burst -->
+<div class="s6-abs s6-burst">
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<polygon transform="translate(5 5)" points="80,2 94,26 122,8 120,40 148,41 134,66 160,82 134,95 148,119 120,120 119,148 95,134 80,158 66,134 36,150 40,120 12,119 26,95 4,78 26,66 12,41 40,40 41,12 66,26" fill="#0d1d78"/>
+<polygon points="80,2 94,26 122,8 120,40 148,41 134,66 160,82 134,95 148,119 120,120 119,148 95,134 80,158 66,134 36,150 40,120 12,119 26,95 4,78 26,66 12,41 40,40 41,12 66,26" fill="#ff4d7d" stroke="#0d1d78" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="80" cy="80" r="44" fill="url(#s6-dot-plum)" opacity="0.35"/>
+</svg>
+<div class="s6-burst-t s6-bang"><span>LV</span><b>36</b></div>
+</div>
+
+<!-- Hero panel -->
+<div class="s6-cap s6-bang s6-name">Brian Jolliffe</div>
+<div class="s6-cap s6-cap-ink s6-class">Product Manager &middot; Catalog, Commerce and AI</div>
+<svg class="s6-abs s6-hero" viewBox="0 -20 520 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Original caped hero, fist raised">
+<circle cx="280" cy="230" r="210" fill="url(#s6-dot-coral)" opacity="0.55"/>
+<g fill="none" stroke="#1a3bb8" stroke-linecap="round">
+<path d="M0,40 L156,168" fill="none" stroke-width="5"/>
+<path d="M0,160 L150,210" fill="none" stroke-width="3"/>
+<path d="M0,300 L150,266" fill="none" stroke-width="6"/>
+<path d="M0,420 L156,316" fill="none" stroke-width="3"/>
+<path d="M500,480 L404,340" fill="none" stroke-width="4"/>
+<path d="M520,380 L420,300" fill="none" stroke-width="6"/>
+<path d="M520,250 L430,240" fill="none" stroke-width="3"/>
+<path d="M520,130 L460,150" fill="none" stroke-width="5"/>
+<path d="M120,-20 L180,130" fill="none" stroke-width="3"/>
+<path d="M250,-20 L262,30" fill="none" stroke-width="4"/>
+</g>
+<!-- impact burst at fist -->
+<polygon points="446,46 420,58 432,86 404,74 392,100 381,74 352,84 364,58 338,46 364,35 352,8 381,18 392,-8 404,18 432,8 420,35" fill="#f7f9fc" stroke="#0d1d78" stroke-width="4" stroke-linejoin="round"/>
+<!-- cape -->
+<path d="M196,150 C160,200 120,300 46,444 L124,422 L168,462 L226,430 L264,454 C270,360 290,250 306,150 Z" fill="#ff4d7d" stroke="#0d1d78" stroke-width="8" stroke-linejoin="round"/>
+<path d="M196,150 C170,230 140,320 104,430 L124,422 C150,330 182,240 214,168 Z" fill="#3a1a66"/>
+<path d="M214,168 C190,240 168,330 160,440 L168,462 L226,430 C220,330 230,240 250,170 Z" fill="url(#s6-dot-plum)"/>
+<!-- back leg -->
+<path d="M222,280 L264,288 L230,378 L200,452 L148,458 L154,436 L184,424 L196,370 Z" fill="#1a3bb8" stroke="#0d1d78" stroke-width="7" stroke-linejoin="round"/>
+<path d="M188,412 L200,452 L148,458 L154,436 L184,424 Z" fill="#ff4d7d" stroke="#0d1d78" stroke-width="5" stroke-linejoin="round"/>
+<!-- front leg -->
+<path d="M256,282 L302,278 L320,360 L352,436 L386,444 L384,464 L322,466 L300,440 L276,370 Z" fill="#1a3bb8" stroke="#0d1d78" stroke-width="7" stroke-linejoin="round"/>
+<path d="M300,286 L314,300 L322,360 L310,362 Z" fill="#ff4d7d"/>
+<path d="M330,418 L352,436 L386,444 L384,464 L322,466 L310,430 Z" fill="#ff4d7d" stroke="#0d1d78" stroke-width="5" stroke-linejoin="round"/>
+<path d="M232,300 L262,296 L246,360 Z" fill="url(#s6-dot-paper)"/>
+<!-- torso -->
+<path d="M196,148 L306,144 C318,180 308,230 302,268 L222,272 C214,230 194,190 196,148 Z" fill="#1a3bb8" stroke="#0d1d78" stroke-width="8" stroke-linejoin="round"/>
+<path d="M294,150 L306,148 C316,182 308,230 302,266 L292,266 C300,230 306,184 294,150 Z" fill="#ff4d7d"/>
+<path d="M204,160 C204,200 214,240 226,268 L238,268 C226,230 218,196 218,160 Z" fill="url(#s6-dot-paper)"/>
+<!-- belt -->
+<path d="M220,264 L304,260 L306,286 L218,292 Z" fill="#ff4d7d" stroke="#0d1d78" stroke-width="5" stroke-linejoin="round"/>
+<rect x="250" y="264" width="24" height="24" fill="#f7f9fc" stroke="#0d1d78" stroke-width="4"/>
+<!-- chest emblem: product card -->
+<polygon points="254,164 294,188 288,240 254,254 220,240 214,188" fill="#ff4d7d" stroke="#0d1d78" stroke-width="5" stroke-linejoin="round"/>
+<rect x="232" y="180" width="44" height="56" rx="4" fill="#f7f9fc" stroke="#0d1d78" stroke-width="4"/>
+<rect x="238" y="186" width="16" height="14" fill="#ff4d7d"/>
+<rect x="258" y="188" width="12" height="4" fill="#0d1d78"/>
+<rect x="258" y="195" width="10" height="4" fill="#1a3bb8"/>
+<rect x="238" y="206" width="32" height="4" fill="#0d1d78"/>
+<rect x="238" y="214" width="26" height="4" fill="#1a3bb8"/>
+<rect x="238" y="222" width="30" height="4" fill="#0d1d78"/>
+<!-- left arm on hip -->
+<path d="M206,162 L168,222 L212,262" fill="none" stroke="#0d1d78" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206,162 L168,222 L190,242" fill="none" stroke="#1a3bb8" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186,238 L212,262" fill="none" stroke="#ff4d7d" stroke-width="28" stroke-linecap="round"/>
+<path d="M190,176 L170,212" fill="none" stroke="#f7f9fc" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+<!-- raised arm -->
+<path d="M296,160 L352,118 L388,56" fill="none" stroke="#0d1d78" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M296,160 L352,118 L366,92" fill="none" stroke="#1a3bb8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310,170 L364,130 L378,104" fill="none" stroke="#ff4d7d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M368,90 L388,56" fill="none" stroke="#ff4d7d" stroke-width="30" stroke-linecap="round"/>
+<circle cx="392" cy="44" r="25" fill="#ff4d7d" stroke="#0d1d78" stroke-width="6"/>
+<path d="M376,34 C384,28 396,28 408,34" fill="none" stroke="#0d1d78" stroke-width="4" stroke-linecap="round"/>
+<path d="M378,48 L396,46" fill="none" stroke="#0d1d78" stroke-width="3" stroke-linecap="round"/>
+<circle cx="400" cy="38" r="5" fill="url(#s6-dot-plum)"/>
+<!-- neck + head -->
+<rect x="240" y="124" width="30" height="28" fill="#f7f9fc" stroke="#0d1d78" stroke-width="5"/>
+<rect x="240" y="124" width="14" height="28" fill="url(#s6-dot-coral-sm)"/>
+<path d="M226,96 C222,62 246,50 268,52 C292,54 298,80 294,100 C292,118 284,132 266,134 C244,134 230,120 226,96 Z" fill="#f7f9fc" stroke="#0d1d78" stroke-width="6" stroke-linejoin="round"/>
+<path d="M232,102 C236,120 248,130 262,132 L250,112 Z" fill="url(#s6-dot-coral-sm)"/>
+<!-- cowl -->
+<path d="M224,100 C216,58 244,40 270,44 C294,48 304,70 296,94 L286,90 C272,84 252,86 238,96 L236,124 C228,120 225,110 224,100 Z" fill="#1a3bb8" stroke="#0d1d78" stroke-width="5" stroke-linejoin="round"/>
+<path d="M262,44 C244,46 230,58 226,78 L236,78 C240,64 250,54 264,52 Z" fill="#ff4d7d"/>
+<path d="M240,90 L296,84 L294,102 L246,108 Z" fill="#0d1d78"/>
+<polygon points="264,92 286,90 282,99 266,100" fill="#f7f9fc"/>
+<path d="M270,120 L286,117" fill="none" stroke="#0d1d78" stroke-width="4" stroke-linecap="round"/>
+<path d="M292,96 C298,104 296,120 286,130" fill="none" stroke="#ff4d7d" stroke-width="4" stroke-linecap="round"/>
+</svg>
+
+<!-- Growth strip -->
+<div class="s6-cap s6-cap-ink s6-small s6-gs-cap">Catalog growth strip</div>
+<div class="s6-abs s6-tiers">
+<div class="s6-tier"><svg viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#s6-card-mini" x="25" y="20" width="36" height="44"/></svg><span class="s6-small">Tier 1</span></div>
+<div class="s6-tier-arrow">&#9654;</div>
+<div class="s6-tier"><svg viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#s6-card-mini" x="18" y="10" width="50" height="60"/><rect x="58" y="58" width="18" height="18" fill="#ff4d7d" stroke="#0d1d78" stroke-width="3"/><path d="M62,67 L72,67 M67,62 L67,72" fill="none" stroke="#0d1d78" stroke-width="3"/></svg><span class="s6-small">Tier 2</span></div>
+<div class="s6-tier-arrow">&#9654;</div>
+<div class="s6-tier"><svg viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24,42 L62,42" fill="none" stroke="#ff4d7d" stroke-width="5"/><use href="#s6-card-mini" x="4" y="22" width="34" height="40"/><use href="#s6-card-mini" x="48" y="22" width="34" height="40"/></svg><span class="s6-small">Tier 3</span></div>
+<div class="s6-tier-arrow">&#9654;</div>
+<div class="s6-tier"><svg viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M43,22 L20,60 L66,60 Z" fill="none" stroke="#ff4d7d" stroke-width="5" stroke-linejoin="round"/><use href="#s6-card-mini" x="29" y="2" width="28" height="34"/><use href="#s6-card-mini" x="4" y="44" width="28" height="34"/><use href="#s6-card-mini" x="54" y="44" width="28" height="34"/></svg><span class="s6-small">Tier 4</span></div>
+<div class="s6-tier-arrow">&#9654;</div>
+<div class="s6-tier s6-tier-top"><svg viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="84" height="84" fill="#ff4d7d" stroke="#0d1d78" stroke-width="3"/><rect x="1" y="1" width="84" height="84" fill="url(#s6-dot-plum)" opacity="0.4"/><path d="M14,14 L72,72 M72,14 L14,72 M43,8 L43,78" fill="none" stroke="#0d1d78" stroke-width="3"/><use href="#s6-card-mini" x="29" y="25" width="28" height="34"/><use href="#s6-card-mini" x="3" y="3" width="20" height="24"/><use href="#s6-card-mini" x="63" y="3" width="20" height="24"/><use href="#s6-card-mini" x="3" y="59" width="20" height="24"/><use href="#s6-card-mini" x="63" y="59" width="20" height="24"/></svg><span class="s6-small">Tier 5</span></div>
+</div>
+
+<!-- Power grid -->
+<div class="s6-abs s6-bang s6-pg-title">POWER GRID</div>
+<div class="s6-abs s6-small s6-pg-sub">Rated 0&ndash;100</div>
+<div class="s6-abs s6-grid">
+<div class="s6-row s6-sig"><div class="s6-lbl">Problem Solving <i class="s6-tag s6-tag-sig">SIGNATURE</i></div><div class="s6-bar" style="--v:95"><span class="s6-fill"></span></div><b class="s6-num">95</b></div>
+<div class="s6-row s6-sig"><div class="s6-lbl">Curiosity <i class="s6-tag s6-tag-sig">SIGNATURE</i></div><div class="s6-bar" style="--v:95"><span class="s6-fill"></span></div><b class="s6-num">95</b></div>
+<div class="s6-row"><div class="s6-lbl">Catalog and Commerce Data</div><div class="s6-bar" style="--v:90"><span class="s6-fill"></span></div><b class="s6-num">90</b></div>
+<div class="s6-row"><div class="s6-lbl">Product Sense</div><div class="s6-bar" style="--v:88"><span class="s6-fill"></span></div><b class="s6-num">88</b></div>
+<div class="s6-row"><div class="s6-lbl">Data-Driven Decisions</div><div class="s6-bar" style="--v:88"><span class="s6-fill"></span></div><b class="s6-num">88</b></div>
+<div class="s6-row"><div class="s6-lbl">AI Product Building</div><div class="s6-bar" style="--v:85"><span class="s6-fill"></span></div><b class="s6-num">85</b></div>
+<div class="s6-row"><div class="s6-lbl">Partner and Stakeholder Leadership</div><div class="s6-bar" style="--v:75"><span class="s6-fill"></span></div><b class="s6-num">75</b></div>
+<div class="s6-row"><div class="s6-lbl">Go-to-Market</div><div class="s6-bar" style="--v:72"><span class="s6-fill"></span></div><b class="s6-num">72</b></div>
+<div class="s6-row s6-up"><div class="s6-lbl">Evals at Scale <i class="s6-tag s6-tag-up">LEVELLING UP &#9650;</i></div><div class="s6-bar" style="--v:60"><span class="s6-fill"></span><span class="s6-lvl"></span><span class="s6-arrow">&#9650;</span></div><b class="s6-num">60</b></div>
+<div class="s6-row"><div class="s6-lbl">Software Engineering <i class="s6-tag s6-tag-self">self-taught</i></div><div class="s6-bar" style="--v:40"><span class="s6-fill"></span></div><b class="s6-num">40</b></div>
+</div>
+
+<!-- Catalog power source -->
+<div class="s6-cap s6-cap-coral s6-small s6-cat-cap">Power source</div>
+<svg class="s6-abs s6-cat" viewBox="0 0 416 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Connected product catalog, tier 5">
+<circle cx="208" cy="135" r="128" fill="url(#s6-dot-coral)" opacity="0.5"/>
+<g fill="none" stroke="#1a3bb8" stroke-width="3" stroke-dasharray="8 6">
+<path d="M50,46 L366,46 L380,150 L316,228 L100,228 L36,150 Z" fill="none"/>
+</g>
+<g fill="none" stroke="#0d1d78" stroke-width="6" stroke-linecap="round">
+<path d="M208,135 L50,46 M208,135 L366,46 M208,135 L36,150 M208,135 L380,150 M208,135 L100,228 M208,135 L316,228" fill="none"/>
+</g>
+<g fill="none" stroke="#ff4d7d" stroke-width="2.5" transform="translate(3 3)">
+<path d="M208,135 L50,46 M208,135 L366,46 M208,135 L36,150 M208,135 L380,150 M208,135 L100,228 M208,135 L316,228" fill="none"/>
+</g>
+<g fill="#ff4d7d" stroke="#0d1d78" stroke-width="3">
+<circle cx="129" cy="90" r="7" fill="#ff4d7d"/><circle cx="287" cy="90" r="7" fill="#ff4d7d"/><circle cx="122" cy="142" r="7" fill="#ff4d7d"/><circle cx="294" cy="142" r="7" fill="#ff4d7d"/><circle cx="154" cy="181" r="7" fill="#ff4d7d"/><circle cx="262" cy="181" r="7" fill="#ff4d7d"/>
+</g>
+<use href="#s6-card-mini" x="18" y="8" width="64" height="76"/>
+<use href="#s6-card-mini" x="334" y="8" width="64" height="76"/>
+<use href="#s6-card-mini" x="4" y="112" width="64" height="76"/>
+<use href="#s6-card-mini" x="348" y="112" width="64" height="76"/>
+<use href="#s6-card-mini" x="68" y="190" width="64" height="76"/>
+<use href="#s6-card-mini" x="284" y="190" width="64" height="76"/>
+<!-- hero card -->
+<rect x="154" y="66" width="120" height="150" rx="8" fill="#0d1d78"/>
+<rect x="148" y="60" width="120" height="150" rx="8" fill="#f7f9fc" stroke="#0d1d78" stroke-width="6"/>
+<rect x="160" y="72" width="96" height="54" fill="#ff4d7d"/>
+<rect x="208" y="72" width="48" height="54" fill="url(#s6-dot-plum)"/>
+<polygon points="190,112 190,92 208,84 226,92 226,112 208,120" fill="#f7f9fc" stroke="#0d1d78" stroke-width="3" stroke-linejoin="round"/>
+<path d="M190,92 L208,100 L226,92 M208,100 L208,120" fill="none" stroke="#0d1d78" stroke-width="3"/>
+<rect x="160" y="136" width="30" height="9" fill="#0d1d78"/><rect x="196" y="136" width="48" height="9" fill="#1a3bb8"/><circle cx="252" cy="140" r="5" fill="#ff4d7d"/>
+<rect x="160" y="153" width="30" height="9" fill="#0d1d78"/><rect x="196" y="153" width="40" height="9" fill="#1a3bb8"/><circle cx="252" cy="157" r="5" fill="#ff4d7d"/>
+<rect x="160" y="170" width="30" height="9" fill="#0d1d78"/><rect x="196" y="170" width="46" height="9" fill="#1a3bb8"/><circle cx="252" cy="174" r="5" fill="#ff4d7d"/>
+<rect x="160" y="187" width="30" height="9" fill="#0d1d78"/><rect x="196" y="187" width="34" height="9" fill="#1a3bb8"/><circle cx="252" cy="191" r="5" fill="#ff4d7d"/>
+</svg>
+<div class="s6-cap s6-bang s6-cat-name">The Catalog &middot; Tier 5</div>
+
+<!-- Villain -->
+<svg class="s6-abs s6-vil" viewBox="0 0 190 194" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gate automaton silhouette">
+<circle cx="95" cy="92" r="84" fill="url(#s6-dot-coral)" opacity="0.8"/>
+<path d="M22,84 C22,24 168,24 168,84 L148,84 C148,46 42,46 42,84 Z" fill="#0a1450"/>
+<rect x="20" y="78" width="28" height="116" fill="#0a1450"/>
+<rect x="142" y="78" width="28" height="116" fill="#0a1450"/>
+<rect x="60" y="64" width="9" height="130" fill="#0a1450"/>
+<rect x="82" y="64" width="9" height="130" fill="#0a1450"/>
+<rect x="100" y="64" width="9" height="130" fill="#0a1450"/>
+<rect x="122" y="64" width="9" height="130" fill="#0a1450"/>
+<rect x="40" y="122" width="110" height="12" fill="#0a1450"/>
+<polygon points="4,104 40,62 70,50 120,50 150,62 186,104 174,110 146,78 44,78 16,110" fill="#0a1450"/>
+<polygon points="66,48 72,6 118,6 124,48 108,58 82,58" fill="#0a1450"/>
+<rect x="92" y="0" width="6" height="8" fill="#0a1450"/>
+<circle cx="84" cy="26" r="11" fill="#ff4d7d" opacity="0.45"/>
+<circle cx="106" cy="26" r="11" fill="#ff4d7d" opacity="0.45"/>
+<rect x="76" y="22" width="16" height="8" fill="#ff4d7d"/>
+<rect x="98" y="22" width="16" height="8" fill="#ff4d7d"/>
+<rect x="80" y="42" width="30" height="4" fill="#ff4d7d"/>
+<circle cx="95" cy="128" r="14" fill="#ff4d7d" stroke="#0a1450" stroke-width="4"/>
+<rect x="91" y="124" width="8" height="12" fill="#0a1450"/>
+</svg>
+<div class="s6-cap s6-cap-coral s6-small s6-vil-tag">Villain</div>
+<div class="s6-abs s6-bang s6-vil-name">The Agent at the Gate</div>
+
+<!-- Trophy -->
+<svg class="s6-abs s6-tro" viewBox="0 0 120 146" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trophy">
+<path d="M28,30 C2,30 2,72 36,74" fill="none" stroke="#0d1d78" stroke-width="8" stroke-linecap="round"/>
+<path d="M92,30 C118,30 118,72 84,74" fill="none" stroke="#0d1d78" stroke-width="8" stroke-linecap="round"/>
+<path d="M24,16 L96,16 C96,60 84,86 60,90 C36,86 24,60 24,16 Z" fill="#ff4d7d" stroke="#0d1d78" stroke-width="6" stroke-linejoin="round"/>
+<path d="M62,19 L93,19 C92,58 82,82 62,87 Z" fill="url(#s6-dot-plum)"/>
+<rect x="52" y="88" width="16" height="22" fill="#0d1d78"/>
+<path d="M28,110 L92,110 L100,138 L20,138 Z" fill="#0d1d78"/>
+<rect x="40" y="117" width="40" height="13" fill="#f7f9fc"/>
+<polygon points="60,30 65,42 77,42 67,49 71,61 60,54 49,61 53,49 43,42 55,42" fill="#f7f9fc" stroke="#0d1d78" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M14,6 L14,18 M8,12 L20,12" fill="none" stroke="#1a3bb8" stroke-width="3" stroke-linecap="round"/>
+<path d="M108,92 L108,104 M102,98 L114,98" fill="none" stroke="#1a3bb8" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="s6-cap s6-cap-ink s6-small s6-tro-tag">Trophy unlocked</div>
+<div class="s6-abs s6-tro-txt">Launched a $XXM+ product from zero</div>
+</section>

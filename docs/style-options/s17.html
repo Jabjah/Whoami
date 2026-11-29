@@ -1,0 +1,339 @@
+<!-- fonts: Bangers | Anton | Barlow+Semi+Condensed:wght@500;600;700 | JetBrains+Mono:wght@500;700 -->
+<style>
+.s17{width:1600px;height:900px;position:relative;overflow:hidden;background:#ffffff;color:#111111;font-family:"Barlow Semi Condensed",sans-serif;
+  --ink:#111111;--cy:#7fe9ff;--cy2:#c9f7ff;--navy:rgba(8,18,42,.9);--gold:#ffcf4a;--gold2:#ffe9a3;--warn:#ff5d7a;--sky1:#ff7a59;--sky2:#ffd84a;}
+.s17 .s17-title{position:absolute;left:24px;top:8px;font-family:"Bangers",sans-serif;font-size:72px;line-height:1;letter-spacing:2px;color:#111111;text-shadow:4px 4px 0 #ff7a59;}
+.s17 .s17-class{position:absolute;left:28px;top:82px;font-size:26px;font-weight:600;color:#1f2d4f;letter-spacing:.5px;}
+.s17 .s17-hud{position:absolute;left:820px;top:14px;width:764px;height:86px;display:flex;align-items:center;gap:14px;padding:0 14px;box-sizing:border-box;white-space:nowrap;}
+.s17 .s17-holo{position:absolute;background:var(--navy);border:2px solid var(--cy);border-radius:6px;color:#eafcff;box-sizing:border-box;
+  box-shadow:0 0 0 1px rgba(127,233,255,.25),0 0 18px rgba(127,233,255,.45),inset 0 0 26px rgba(127,233,255,.14);}
+.s17 .s17-holo::before,.s17 .s17-holo::after{content:"";position:absolute;width:16px;height:16px;border:3px solid var(--cy2);}
+.s17 .s17-holo::before{left:-5px;top:-5px;border-right:none;border-bottom:none;}
+.s17 .s17-holo::after{right:-5px;bottom:-5px;border-left:none;border-top:none;}
+.s17 .s17-lv{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:104px;height:62px;background:linear-gradient(180deg,#ffe36b,#ffb547);color:#111111;font-family:"Anton",sans-serif;font-size:32px;clip-path:polygon(14% 0,86% 0,100% 50%,86% 100%,14% 100%,0 50%);}
+.s17 .s17-mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;}
+.s17 .s17-pips{display:flex;align-items:center;gap:11px;white-space:nowrap;}
+.s17 .s17-pips-lbl{font-size:20px;color:var(--cy);margin-right:6px;letter-spacing:1px;}
+.s17 .s17-pip{width:22px;height:22px;transform:rotate(45deg);border:2px solid rgba(127,233,255,.6);background:rgba(127,233,255,.08);box-sizing:border-box;}
+.s17 .s17-pip-done{background:var(--cy);border-color:var(--cy);}
+.s17 .s17-pip-on{background:var(--gold);border-color:#fff3c4;box-shadow:0 0 12px var(--gold);width:28px;height:28px;}
+.s17 .s17-hudcat{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.s17 .s17-hudcat span{white-space:nowrap;font-size:20px;color:var(--gold);letter-spacing:1px;}
+
+.s17 .s17-panel{position:absolute;border:5px solid #111111;box-sizing:border-box;overflow:hidden;}
+.s17 .s17-hero{left:16px;top:120px;width:984px;height:764px;background:linear-gradient(168deg,var(--sky1) 0%,#ff9a4f 45%,#ffc648 80%,var(--sky2) 100%);}
+.s17 .s17-hero > svg{position:absolute;left:0;top:0;}
+.s17 .s17-cap{position:absolute;left:18px;top:16px;background:#ffe14d;border:3px solid #111111;box-shadow:4px 4px 0 #111111;padding:6px 16px 4px;font-family:"Bangers",sans-serif;font-size:32px;letter-spacing:1.5px;color:#111111;}
+
+.s17 .s17-status{left:544px;top:14px;width:424px;height:578px;padding:12px 20px 10px 18px;transform:perspective(1400px) rotateY(7deg);transform-origin:left center;}
+.s17 .s17-sthead{display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--cy);letter-spacing:2px;border-bottom:1px solid rgba(127,233,255,.45);padding-bottom:6px;margin-bottom:4px;}
+.s17 .s17-row{display:grid;grid-template-columns:20px 1fr auto;align-items:center;column-gap:10px;row-gap:5px;height:50px;align-content:center;}
+.s17 .s17-dia{width:11px;height:11px;transform:rotate(45deg);background:var(--cy);justify-self:center;}
+.s17 .s17-lbl{font-size:21px;font-weight:600;white-space:nowrap;color:#eafcff;}
+.s17 .s17-val{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;color:#eafcff;}
+.s17 .s17-bar{grid-column:2/4;height:8px;background:rgba(127,233,255,.16);border-radius:4px;position:relative;overflow:hidden;}
+.s17 .s17-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:linear-gradient(90deg,#3cc7ef,var(--cy));border-radius:4px;box-shadow:0 0 8px rgba(127,233,255,.8);}
+.s17 .s17-tag{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:500;margin-left:8px;padding:0 6px;border:1px solid currentColor;border-radius:3px;}
+.s17 .s17-sig .s17-dia{background:var(--gold);width:14px;height:14px;box-shadow:0 0 10px var(--gold);}
+.s17 .s17-sig .s17-lbl,.s17 .s17-sig .s17-val{color:var(--gold2);}
+.s17 .s17-sig .s17-bar i{background:linear-gradient(90deg,#ffb547,var(--gold),#fff3c4);box-shadow:0 0 12px var(--gold);}
+.s17 .s17-sig .s17-tag{color:var(--gold);}
+.s17 .s17-lvl .s17-tag{color:#9dffb4;background:rgba(80,255,140,.12);animation:s17-pulse 2.6s ease-in-out infinite;}
+.s17 .s17-lvl .s17-bar i{background:repeating-linear-gradient(115deg,#3cc7ef 0 10px,#a9f3ff 10px 20px);background-size:44px 8px;animation:s17-stripe 3s linear infinite;}
+.s17 .s17-lvl .s17-bar b{position:absolute;left:0;top:0;bottom:0;width:72%;border-right:2px dashed #9dffb4;}
+.s17 .s17-se .s17-tag{color:#b9c7ff;}
+
+.s17 .s17-ach{left:544px;top:604px;width:424px;height:142px;padding:12px 18px;display:flex;gap:16px;align-items:center;transform:perspective(1400px) rotateY(7deg);transform-origin:left center;border-color:#9dffb4;}
+.s17 .s17-ach svg{flex-shrink:0;}
+.s17 .s17-ach-k{font-size:20px;color:#9dffb4;letter-spacing:1px;white-space:nowrap;}
+.s17 .s17-ach-t{font-size:30px;font-weight:700;line-height:1.1;margin-top:6px;color:#ffffff;}
+
+.s17 .s17-loot{left:1016px;top:120px;width:568px;height:400px;padding:14px 20px;border-color:var(--gold);
+  box-shadow:0 0 0 1px rgba(255,207,74,.3),0 0 22px rgba(255,207,74,.5),inset 0 0 30px rgba(255,207,74,.12);}
+.s17 .s17-loot::before,.s17 .s17-loot::after{border-color:#fff3c4;}
+.s17 .s17-loot-h{display:flex;align-items:baseline;justify-content:space-between;}
+.s17 .s17-loot-n{font-family:"Anton",sans-serif;font-size:40px;color:var(--gold);letter-spacing:1px;}
+.s17 .s17-loot-r{font-size:20px;color:var(--gold2);}
+.s17 .s17-loot-b{display:flex;gap:14px;align-items:center;margin-top:4px;}
+.s17 .s17-aff{list-style:none;margin:0;padding:0;}
+.s17 .s17-aff li{font-size:26px;font-weight:700;color:#9dffb4;line-height:1.45;}
+.s17 .s17-aff .s17-aff-k{font-size:20px;font-weight:500;color:var(--cy);letter-spacing:1px;}
+.s17 .s17-tiers{display:flex;gap:8px;margin-top:6px;}
+.s17 .s17-tier{flex:1;height:84px;border:1px solid rgba(127,233,255,.5);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(127,233,255,.06);}
+.s17 .s17-tier span{font-family:"JetBrains Mono",monospace;font-size:20px;color:var(--cy);}
+.s17 .s17-tier-on{border:2px solid var(--gold);background:rgba(255,207,74,.14);box-shadow:0 0 12px rgba(255,207,74,.6);}
+.s17 .s17-tier-on span{color:var(--gold);}
+.s17 .s17-track{font-size:20px;color:var(--cy);letter-spacing:1px;margin-top:4px;}
+
+.s17 .s17-gate{left:1016px;top:536px;width:568px;height:348px;background:#1b1440;}
+.s17 .s17-gate > svg{position:absolute;left:0;top:0;}
+.s17 .s17-boss{left:14px;top:14px;width:300px;height:206px;padding:12px 16px;border-color:var(--warn);transform:perspective(1200px) rotateY(8deg);transform-origin:left center;
+  box-shadow:0 0 0 1px rgba(255,93,122,.3),0 0 18px rgba(255,93,122,.55),inset 0 0 24px rgba(255,93,122,.14);}
+.s17 .s17-boss::before,.s17 .s17-boss::after{border-color:#ffc2cd;}
+.s17 .s17-boss-k{font-size:20px;color:var(--warn);letter-spacing:1px;}
+.s17 .s17-boss-n{font-family:"Anton",sans-serif;font-size:34px;line-height:1.05;margin-top:6px;color:#ffffff;}
+.s17 .s17-threat{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:20px;color:#ffc2cd;}
+.s17 .s17-threat b{flex:1;height:12px;background:rgba(255,93,122,.2);border-radius:6px;position:relative;overflow:hidden;}
+.s17 .s17-threat b i{position:absolute;left:0;top:0;bottom:0;width:88%;background:linear-gradient(90deg,#ff9a4f,var(--warn));box-shadow:0 0 10px var(--warn);}
+.s17 .s17-gate-cap{position:absolute;right:14px;bottom:12px;background:#ffe14d;border:3px solid #111111;padding:2px 12px;font-family:"Bangers",sans-serif;font-size:24px;letter-spacing:1px;color:#111111;}
+
+@keyframes s17-stripe{from{background-position:0 0;}to{background-position:44px 0;}}
+@keyframes s17-pulse{0%,100%{box-shadow:0 0 0 rgba(157,255,180,0);}50%{box-shadow:0 0 12px rgba(157,255,180,.9);}}
+@keyframes s17-tap{0%,100%{opacity:.25;}50%{opacity:.9;}}
+.s17 .s17-ripple{animation:s17-tap 2.6s ease-in-out infinite;}
+@media (prefers-reduced-motion: reduce){
+  .s17 .s17-lvl .s17-tag,.s17 .s17-lvl .s17-bar i,.s17 .s17-ripple{animation:none;}
+  .s17 .s17-ripple{opacity:.7;}
+}
+</style>
+<section class="s17">
+  <div class="s17-title">BRIAN JOLLIFFE</div>
+  <div class="s17-class">Product Manager &#183; Catalog, Commerce and AI</div>
+
+  <div class="s17-holo s17-hud">
+    <div class="s17-lv">LV 36</div>
+    <div class="s17-pips">
+      <span class="s17-mono s17-pips-lbl">CH 2/9</span>
+      <i class="s17-pip s17-pip-done"></i><i class="s17-pip s17-pip-on"></i><i class="s17-pip"></i><i class="s17-pip"></i><i class="s17-pip"></i><i class="s17-pip"></i><i class="s17-pip"></i><i class="s17-pip"></i><i class="s17-pip"></i>
+    </div>
+    <div class="s17-hudcat">
+      <svg width="72" height="36" viewBox="0 0 96 48">
+        <path d="M22 24 L48 12 M48 12 L74 24 M22 24 L48 36 M74 24 L48 36" fill="none" stroke="#ffcf4a" stroke-width="2"/>
+        <rect x="36" y="2" width="24" height="20" rx="3" fill="#102a4c" stroke="#ffcf4a" stroke-width="2"/>
+        <rect x="6" y="15" width="22" height="18" rx="3" fill="#102a4c" stroke="#7fe9ff" stroke-width="2"/>
+        <rect x="68" y="15" width="22" height="18" rx="3" fill="#102a4c" stroke="#7fe9ff" stroke-width="2"/>
+        <rect x="38" y="28" width="20" height="18" rx="3" fill="#102a4c" stroke="#7fe9ff" stroke-width="2"/>
+        <rect x="40" y="7" width="16" height="3" fill="#ffcf4a"/><rect x="40" y="13" width="12" height="3" fill="#ffcf4a"/>
+      </svg>
+      <span class="s17-mono">CATALOG V</span>
+    </div>
+  </div>
+
+  <!-- HERO PANEL -->
+  <div class="s17-panel s17-hero">
+    <svg width="974" height="754" viewBox="0 0 974 754">
+      <defs>
+        <pattern id="s17-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="#0b1328" fill-opacity=".35"/></pattern>
+        <pattern id="s17-dotsk" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#7a3d22" fill-opacity=".35"/></pattern>
+        <pattern id="s17-skyd" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#ffffff" fill-opacity=".22"/></pattern>
+        <filter id="s17-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- backdrop -->
+      <circle cx="300" cy="300" r="250" fill="#fff4d8" fill-opacity=".8"/>
+      <path d="M0 600 C 200 560, 380 600, 560 580 L 974 560 L 974 754 L 0 754 Z" fill="url(#s17-skyd)"/>
+
+      <!-- back arm (hangs) -->
+      <path d="M200 356 C 160 378, 146 440, 144 520 C 142 600, 148 680, 152 754 L 232 754 C 226 690, 222 600, 226 520 C 228 460, 232 410, 240 380 Z" fill="#1c2a4c" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M160 420 C 154 480, 154 600, 160 754 L 186 754 C 178 640, 176 520, 182 430 Z" fill="url(#s17-dots)"/>
+
+      <!-- jeans -->
+      <path d="M206 680 L 462 676 L 474 754 L 196 754 Z" fill="#3e6496" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M330 700 C 334 720, 336 740, 336 754" fill="none" stroke="#24446e" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- torso blazer -->
+      <path d="M270 316 C 232 320, 202 334, 188 352 C 170 380, 172 440, 182 520 C 188 590, 192 650, 196 712 C 240 722, 290 724, 316 720 C 360 724, 420 720, 464 706 C 460 640, 454 590, 450 530 C 446 460, 444 420, 440 390 C 434 356, 412 334, 374 322 C 358 318, 342 316, 330 316 Z" fill="#22335a" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+      <!-- blazer shadow side + halftone -->
+      <path d="M188 352 C 170 380, 172 440, 182 520 C 188 590, 192 650, 196 712 C 214 716, 228 718, 240 719 C 228 640, 222 560, 226 470 C 228 420, 236 380, 250 340 C 226 336, 202 342, 188 352 Z" fill="#141f3a"/>
+      <path d="M196 380 C 190 450, 196 600, 208 712 L 236 716 C 226 620, 222 520, 228 440 Z" fill="url(#s17-dots)"/>
+      <!-- shirt V and lower opening -->
+      <path d="M282 316 C 290 360, 300 420, 314 476 C 326 420, 336 360, 344 314 C 324 322, 300 322, 282 316 Z" fill="#bcd8f0" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M314 520 C 304 580, 296 650, 292 720 L 340 720 C 336 650, 328 580, 314 520 Z" fill="#bcd8f0" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M300 330 C 304 360, 310 400, 314 430" fill="none" stroke="#8fb3d6" stroke-width="3" stroke-linecap="round"/>
+      <!-- collar points -->
+      <path d="M284 310 C 278 326, 272 340, 266 352 L 298 372 C 296 352, 292 330, 284 310 Z" fill="#d7e8f7" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M342 308 C 348 324, 354 338, 360 348 L 328 372 C 330 352, 334 330, 342 308 Z" fill="#d7e8f7" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+      <!-- lapels -->
+      <path d="M262 326 C 252 370, 268 430, 314 486 C 296 440, 284 396, 296 372 L 266 352 Z" fill="#2c4170" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M368 324 C 382 368, 362 430, 316 486 C 334 440, 342 396, 330 372 L 360 348 Z" fill="#2c4170" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="314" cy="504" r="6" fill="#0d1428" stroke="#111111" stroke-width="2"/>
+      <!-- blazer fold lines -->
+      <path d="M412 420 C 420 480, 424 560, 428 640" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M250 560 C 270 600, 280 640, 284 700" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+      <!-- pocket -->
+      <path d="M368 600 C 390 598, 416 596, 438 594" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- bag strap across chest -->
+      <path d="M408 336 L 436 350 L 216 716 L 188 702 Z" fill="#3b2a1f" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M418 346 L 202 708" fill="none" stroke="#6e5240" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+      <rect x="282" y="532" width="36" height="28" rx="4" fill="#c9a24a" stroke="#111111" stroke-width="3" transform="rotate(-59 300 546)"/>
+      <rect x="290" y="538" width="20" height="16" rx="2" fill="#3b2a1f" transform="rotate(-59 300 546)"/>
+
+      <!-- neck -->
+      <path d="M290 262 C 290 286, 286 304, 280 318 C 300 332, 330 332, 350 316 C 344 298, 340 280, 340 258 Z" fill="#eab894" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M290 270 C 304 290, 326 296, 340 286 L 340 262 Z" fill="#c98a66"/>
+      <path d="M292 274 C 306 292, 326 298, 340 290 L 340 270 Z" fill="url(#s17-dotsk)"/>
+
+      <!-- front arm upper sleeve -->
+      <path d="M396 338 C 438 346, 462 396, 468 466 C 472 526, 470 572, 462 606 C 446 620, 418 622, 400 610 C 404 556, 404 500, 400 446 C 398 410, 396 370, 396 338 Z" fill="#22335a" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M440 380 C 452 420, 458 500, 456 590" fill="none" stroke="#141f3a" stroke-width="10" stroke-linecap="round"/>
+      <!-- forearm raised -->
+      <g transform="translate(-14 6)">
+        <path d="M414 590 C 436 562, 464 528, 486 498 L 520 522 C 500 554, 482 588, 460 616 C 446 632, 418 624, 414 590 Z" fill="#22335a" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M440 604 C 460 580, 486 546, 508 516" fill="none" stroke="#141f3a" stroke-width="7" stroke-linecap="round"/>
+        <!-- cuff -->
+        <path d="M484 496 L 520 522 L 530 508 L 496 482 Z" fill="#bcd8f0" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+        <!-- hand: index finger pointing toward the panel -->
+        <path d="M496 482 C 502 466, 514 458, 530 458 C 542 458, 556 462, 570 464 C 578 465, 580 474, 572 476 C 562 478, 548 478, 538 478 C 542 486, 540 494, 534 500 C 528 510, 516 514, 508 510 C 516 504, 520 496, 516 490 L 530 508 Z" fill="#f0c19c" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M512 466 C 516 454, 526 448, 534 452 C 538 456, 532 462, 524 468 Z" fill="#f0c19c" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M536 480 C 534 488, 530 494, 524 498 M 532 492 C 528 498, 522 502, 516 504" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M506 486 C 510 496, 514 502, 520 508" fill="none" stroke="#c98a66" stroke-width="5" stroke-linecap="round"/>
+        <circle class="s17-ripple" cx="584" cy="470" r="9" fill="none" stroke="#7fe9ff" stroke-width="3" filter="url(#s17-glow)"/>
+      </g>
+
+      <!-- HEAD (scaled about neck) -->
+      <g transform="translate(314 300) scale(0.9) translate(-314 -300)">
+        <!-- hair back mass -->
+        <path d="M254 204 C 236 160, 244 112, 280 94 C 312 78, 352 82, 372 100 C 386 112, 388 126, 380 136 L 360 140 C 330 132, 296 140, 278 160 C 270 176, 266 192, 262 210 Z" fill="#4a2f1e" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+        <!-- face -->
+        <path d="M254 170 C 252 140, 276 114, 312 114 C 350 114, 368 140, 366 176 C 366 190, 372 200, 377 212 L 384 230 C 386 237, 380 240, 373 240 C 373 252, 371 262, 365 272 C 355 290, 332 298, 312 296 C 290 294, 268 278, 258 255 C 252 238, 252 210, 254 170 Z" fill="#f0c19c" stroke="#111111" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- back-cheek shadow -->
+        <path d="M258 172 C 272 178, 280 200, 278 226 C 274 240, 266 246, 260 250 C 254 232, 253 200, 258 172 Z" fill="#d9a07c"/>
+        <path d="M260 180 C 270 190, 274 210, 272 232 L 262 240 C 256 220, 256 196, 260 180 Z" fill="url(#s17-dotsk)"/>
+        <!-- ear -->
+        <path d="M264 190 C 250 184, 240 198, 246 214 C 250 226, 258 232, 268 228 Z" fill="#e6b08a" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M258 200 C 252 204, 254 214, 260 218" fill="none" stroke="#9b5e40" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- beard -->
+        <path d="M266 210 C 266 248, 282 282, 310 294 C 332 300, 354 292, 366 274 C 372 264, 374 254, 374 246 C 366 242, 356 242, 348 247 C 340 243, 332 244, 326 250 C 312 252, 296 246, 286 236 C 276 228, 270 220, 268 208 Z" fill="#5e3d27" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M282 256 L 288 262 M 292 270 L 298 276 M 304 280 L 310 286 M 322 284 L 326 290" fill="none" stroke="#2e1d12" stroke-width="2" stroke-linecap="round"/>
+        <!-- mouth: half smile -->
+        <path d="M334 256 C 344 262, 356 262, 368 252 C 364 264, 352 270, 340 266 C 336 264, 334 260, 334 256 Z" fill="#a85a4c" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M339 259 C 348 262, 357 261, 364 256 L 362 260 C 355 264, 347 264, 341 262 Z" fill="#ffffff"/>
+        <!-- smile crease and nose -->
+        <path d="M352 226 C 346 236, 344 246, 348 252" fill="none" stroke="#b77452" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M366 212 C 364 222, 364 230, 370 236" fill="none" stroke="#c98a66" stroke-width="3" stroke-linecap="round"/>
+        <path d="M372 236 C 375 238, 378 238, 380 236" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+        <!-- eyes looking right -->
+        <ellipse cx="321" cy="192" rx="9" ry="5" fill="#ffffff"/>
+        <circle cx="327" cy="192" r="4" fill="#3b2a1e"/>
+        <circle cx="328.5" cy="190.5" r="1.2" fill="#ffffff"/>
+        <path d="M311 190 C 316 185, 326 184, 331 188" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="360" cy="192" rx="5.5" ry="4.5" fill="#ffffff"/>
+        <circle cx="363" cy="192" r="3.3" fill="#3b2a1e"/>
+        <path d="M354 189 C 358 186, 364 186, 367 189" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- brows: near one raised -->
+        <path d="M300 174 C 306 160, 322 154, 340 163 C 330 162, 316 164, 304 178 Z" fill="#3f281a" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M348 172 C 356 167, 366 167, 374 171 C 366 172, 357 173, 349 176 Z" fill="#3f281a" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- glasses -->
+        <path d="M301 181 L 339 179 C 342 179, 343 181, 343 184 L 341 200 C 341 203, 339 205, 336 205 L 305 205 C 302 205, 300 203, 300 200 L 299 184 C 299 182, 300 181, 301 181 Z" fill="#cfe9ff" fill-opacity=".2" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M351 181 L 371 181 C 373 181, 374 183, 374 185 L 372 199 C 372 202, 370 203, 368 203 L 354 203 C 352 203, 350 202, 350 199 Z" fill="#cfe9ff" fill-opacity=".2" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M343 187 C 346 184, 348 184, 351 187" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+        <path d="M299 187 L 264 194" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M306 184 L 314 184" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-opacity=".8"/>
+        <!-- sideburn -->
+        <path d="M258 182 C 262 186, 266 190, 268 196 L 266 214 C 262 212, 258 210, 256 206 Z" fill="#4a2f1e"/>
+        <!-- hair front quiff swept up and to the side -->
+        <path d="M256 180 C 248 136, 266 98, 304 84 C 340 72, 378 80, 396 102 C 402 112, 400 128, 386 134 C 378 128, 366 124, 354 128 C 360 118, 346 110, 330 116 C 316 120, 300 130, 290 142 C 278 154, 272 166, 270 180 C 268 188, 264 196, 260 200 Z" fill="#5a3a24" stroke="#111111" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M284 110 C 304 92, 340 86, 372 96" fill="none" stroke="#9a6a44" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M276 140 C 292 120, 318 110, 342 112" fill="none" stroke="#9a6a44" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M268 160 C 272 146, 280 136, 290 128" fill="none" stroke="#2a190e" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="s17-cap">LEVEL 36. STILL CURIOUS.</div>
+
+    <!-- STATUS -->
+    <div class="s17-holo s17-status">
+      <div class="s17-sthead s17-mono"><span>&#9670; STATUS</span><span>LV 36 &#183; PM</span></div>
+      <div class="s17-row s17-sig"><i class="s17-dia"></i><span class="s17-lbl">Problem Solving<span class="s17-tag">SIGNATURE</span></span><span class="s17-val">95</span><b class="s17-bar"><i style="--v:95%"></i></b></div>
+      <div class="s17-row s17-sig"><i class="s17-dia"></i><span class="s17-lbl">Curiosity<span class="s17-tag">SIGNATURE</span></span><span class="s17-val">95</span><b class="s17-bar"><i style="--v:95%"></i></b></div>
+      <div class="s17-row"><i class="s17-dia"></i><span class="s17-lbl">Catalog and Commerce Data</span><span class="s17-val">90</span><b class="s17-bar"><i style="--v:90%"></i></b></div>
+      <div class="s17-row"><i class="s17-dia"></i><span class="s17-lbl">Product Sense</span><span class="s17-val">88</span><b class="s17-bar"><i style="--v:88%"></i></b></div>
+      <div class="s17-row"><i class="s17-dia"></i><span class="s17-lbl">Data-Driven Decisions</span><span class="s17-val">88</span><b class="s17-bar"><i style="--v:88%"></i></b></div>
+      <div class="s17-row"><i class="s17-dia"></i><span class="s17-lbl">AI Product Building</span><span class="s17-val">85</span><b class="s17-bar"><i style="--v:85%"></i></b></div>
+      <div class="s17-row"><i class="s17-dia"></i><span class="s17-lbl">Partner and Stakeholder Leadership</span><span class="s17-val">75</span><b class="s17-bar"><i style="--v:75%"></i></b></div>
+      <div class="s17-row"><i class="s17-dia"></i><span class="s17-lbl">Go-to-Market</span><span class="s17-val">72</span><b class="s17-bar"><i style="--v:72%"></i></b></div>
+      <div class="s17-row s17-lvl"><i class="s17-dia"></i><span class="s17-lbl">Evals at Scale<span class="s17-tag">LEVELLING UP</span></span><span class="s17-val">60</span><b class="s17-bar"><b></b><i style="--v:60%"></i></b></div>
+      <div class="s17-row s17-se"><i class="s17-dia"></i><span class="s17-lbl">Software Engineering<span class="s17-tag">self-taught</span></span><span class="s17-val">40</span><b class="s17-bar"><i style="--v:40%"></i></b></div>
+    </div>
+
+    <!-- ACHIEVEMENT -->
+    <div class="s17-holo s17-ach">
+      <svg width="78" height="88" viewBox="0 0 78 88">
+        <path d="M18 8 L 60 8 L 58 34 C 56 50, 46 58, 39 58 C 32 58, 22 50, 20 34 Z" fill="#ffcf4a" stroke="#fff3c4" stroke-width="2.5" stroke-linejoin="round" filter="url(#s17-glow)"/>
+        <path d="M18 14 C 4 14, 4 34, 20 36 M60 14 C 74 14, 74 34, 58 36" fill="none" stroke="#ffcf4a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M34 58 L 44 58 L 46 72 L 32 72 Z" fill="#e0a92e"/>
+        <rect x="22" y="72" width="34" height="10" rx="2" fill="#ffcf4a"/>
+        <path d="M39 20 L 43 30 L 33 30 Z M39 40 L 35 30 L 43 30 Z" fill="#fff3c4"/>
+      </svg>
+      <div>
+        <div class="s17-mono s17-ach-k">&#9670; ACHIEVEMENT UNLOCKED</div>
+        <div class="s17-ach-t">Launched a $XXM+ product from zero</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOOT TOOLTIP -->
+  <div class="s17-holo s17-loot">
+    <div class="s17-loot-h"><span class="s17-loot-n">&#9670; THE CATALOG</span><span class="s17-mono s17-loot-r">Legendary &#183; Tier V</span></div>
+    <div class="s17-loot-b">
+      <svg width="270" height="196" viewBox="0 0 270 196">
+        <path d="M135 98 L 34 30 M135 98 L 236 30 M135 98 L 34 166 M135 98 L 236 166 M34 30 L 34 166 M236 30 L 236 166" fill="none" stroke="#ffcf4a" stroke-width="2" stroke-opacity=".7"/>
+        <g fill="#0f2240" stroke="#7fe9ff" stroke-width="2">
+          <rect x="10" y="14" width="48" height="34" rx="4"/><rect x="212" y="14" width="48" height="34" rx="4"/>
+          <rect x="10" y="150" width="48" height="34" rx="4"/><rect x="212" y="150" width="48" height="34" rx="4"/>
+        </g>
+        <g fill="#7fe9ff"><rect x="16" y="22" width="12" height="12" rx="2"/><rect x="32" y="22" width="20" height="4"/><rect x="32" y="30" width="14" height="4"/>
+          <rect x="218" y="22" width="12" height="12" rx="2"/><rect x="236" y="22" width="20" height="4"/><rect x="236" y="30" width="14" height="4"/>
+          <rect x="16" y="158" width="12" height="12" rx="2"/><rect x="32" y="158" width="20" height="4"/><rect x="32" y="166" width="14" height="4"/>
+          <rect x="218" y="158" width="12" height="12" rx="2"/><rect x="236" y="158" width="20" height="4"/><rect x="236" y="166" width="14" height="4"/></g>
+        <rect x="74" y="26" width="122" height="144" rx="8" fill="#102a4c" stroke="#ffcf4a" stroke-width="3" filter="url(#s17-glow)"/>
+        <rect x="86" y="38" width="40" height="40" rx="4" fill="#ffcf4a" fill-opacity=".9"/>
+        <path d="M94 70 C 98 54, 114 54, 118 70 Z" fill="#102a4c"/>
+        <rect x="134" y="42" width="52" height="8" rx="2" fill="#ffffff"/><rect x="134" y="56" width="36" height="6" rx="2" fill="#7fe9ff"/>
+        <g fill="#9dffb4"><path d="M90 96 L 95 91 L 100 96 L 95 101 Z"/><path d="M90 114 L 95 109 L 100 114 L 95 119 Z"/><path d="M90 132 L 95 127 L 100 132 L 95 137 Z"/><path d="M90 150 L 95 145 L 100 150 L 95 155 Z"/></g>
+        <g fill="#cfefff"><rect x="106" y="93" width="76" height="6" rx="2"/><rect x="106" y="111" width="62" height="6" rx="2"/><rect x="106" y="129" width="70" height="6" rx="2"/><rect x="106" y="147" width="54" height="6" rx="2"/></g>
+      </svg>
+      <ul class="s17-aff">
+        <li class="s17-mono s17-aff-k">AFFIXES</li>
+        <li>+ Structured</li>
+        <li>+ Fresh</li>
+        <li>+ Trusted</li>
+      </ul>
+    </div>
+    <div class="s17-mono s17-track">&#9670; UPGRADE TRACK</div>
+    <div class="s17-tiers">
+      <div class="s17-tier"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="10" y="8" width="20" height="24" rx="3" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/></svg><span>I</span></div>
+      <div class="s17-tier"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="10" y="6" width="20" height="28" rx="3" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/><rect x="14" y="14" width="12" height="3" fill="#7fe9ff"/><rect x="14" y="20" width="10" height="3" fill="#7fe9ff"/><rect x="14" y="26" width="12" height="3" fill="#7fe9ff"/></svg><span>II</span></div>
+      <div class="s17-tier"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="2" y="12" width="12" height="16" rx="2" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/><rect x="14" y="8" width="12" height="16" rx="2" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/><rect x="26" y="14" width="12" height="16" rx="2" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/></svg><span>III</span></div>
+      <div class="s17-tier"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M10 10 L 30 10 L 30 30 L 10 30 Z" fill="none" stroke="#7fe9ff" stroke-width="1.5"/><rect x="4" y="4" width="12" height="12" rx="2" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/><rect x="24" y="4" width="12" height="12" rx="2" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/><rect x="4" y="24" width="12" height="12" rx="2" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/><rect x="24" y="24" width="12" height="12" rx="2" fill="#0f2240" stroke="#7fe9ff" stroke-width="2"/></svg><span>IV</span></div>
+      <div class="s17-tier s17-tier-on"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 20 L 6 6 M20 20 L 34 6 M20 20 L 6 34 M20 20 L 34 34" fill="none" stroke="#ffcf4a" stroke-width="1.5"/><circle cx="6" cy="6" r="4" fill="#7fe9ff"/><circle cx="34" cy="6" r="4" fill="#7fe9ff"/><circle cx="6" cy="34" r="4" fill="#7fe9ff"/><circle cx="34" cy="34" r="4" fill="#7fe9ff"/><rect x="13" y="13" width="14" height="14" rx="2" fill="#ffcf4a"/></svg><span>V</span></div>
+    </div>
+  </div>
+
+  <!-- VILLAIN INSET -->
+  <div class="s17-panel s17-gate">
+    <svg width="558" height="338" viewBox="0 0 558 338">
+      <defs>
+        <linearGradient id="s17-gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a5c"/><stop offset="1" stop-color="#5a1f5e"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="558" height="338" fill="url(#s17-gsky)"/>
+      <circle cx="420" cy="120" r="120" fill="#ff5d7a" fill-opacity=".16"/>
+      <rect x="0" y="292" width="558" height="46" fill="#120c26"/>
+      <!-- automaton -->
+      <path d="M296 300 C 292 220, 318 156, 372 134 C 396 126, 446 126, 470 134 C 524 156, 552 220, 552 300 Z" fill="#0a0714" stroke="#ff5d7a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M384 74 C 384 46, 458 46, 458 74 L 464 112 C 464 128, 378 128, 378 112 Z" fill="#0a0714" stroke="#ff5d7a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M396 60 C 390 40, 380 28, 368 22 M446 60 C 452 40, 462 28, 474 22" fill="none" stroke="#0a0714" stroke-width="6" stroke-linecap="round"/>
+      <path d="M392 92 C 412 84, 430 84, 450 92 L 448 100 C 430 94, 412 94, 394 100 Z" fill="#ff3b6b" filter="url(#s17-glow)"/>
+      <path d="M352 170 C 380 186, 460 186, 494 170" fill="none" stroke="#ff5d7a" stroke-width="2" stroke-opacity=".6"/>
+      <circle cx="422" cy="214" r="10" fill="#ff3b6b" filter="url(#s17-glow)"/>
+      <!-- gate -->
+      <path d="M326 300 L 326 70 C 326 30, 540 30, 540 70 L 540 300" fill="none" stroke="#3a3270" stroke-width="14" stroke-linejoin="round"/>
+      <path d="M326 300 L 326 70 C 326 30, 540 30, 540 70 L 540 300" fill="none" stroke="#7b6fd0" stroke-width="2" stroke-linejoin="round"/>
+      <g fill="none" stroke="#2e2760" stroke-width="5">
+        <path d="M360 52 L 360 300 M394 44 L 394 300 M428 42 L 428 300 M462 44 L 462 300 M496 50 L 496 300"/>
+      </g>
+      <g fill="none" stroke="#8a80dd" stroke-width="1.2" stroke-opacity=".7">
+        <path d="M361 52 L 361 300 M395 44 L 395 300 M429 42 L 429 300 M463 44 L 463 300 M497 50 L 497 300"/>
+      </g>
+      <!-- claws gripping bars -->
+      <path d="M380 196 C 384 184, 400 182, 408 190 L 406 214 C 398 220, 384 218, 380 210 Z" fill="#0a0714" stroke="#ff5d7a" stroke-width="2"/>
+      <path d="M446 190 C 454 182, 472 184, 476 196 L 476 210 C 472 218, 458 220, 450 214 Z" fill="#0a0714" stroke="#ff5d7a" stroke-width="2"/>
+      <path d="M320 300 L 546 300" fill="none" stroke="#3a3270" stroke-width="10"/>
+    </svg>
+    <div class="s17-holo s17-boss">
+      <div class="s17-mono s17-boss-k">&#9670; NEW BOSS DETECTED</div>
+      <div class="s17-boss-n">The Agent at the Gate</div>
+      <div class="s17-mono s17-threat">THREAT<b><i></i></b>88</div>
+    </div>
+    <div class="s17-gate-cap">MEANWHILE, AT THE GATE&#8230;</div>
+  </div>
+</section>

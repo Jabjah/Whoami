@@ -1,0 +1,470 @@
+<!-- fonts: Chakra+Petch:wght@500;600;700 | Barlow:wght@500;600;700 -->
+<style>
+.s8{width:1600px;height:900px;position:relative;overflow:hidden;
+  --navy:#0a1230;--navy2:#111d48;--panel:rgba(12,22,58,.92);--gold:#ffc83d;--gold2:#e8a417;--sky:#3fb6ff;--teal:#18d0b8;--coral:#ff6b5b;--leaf:#6fdc5a;--ink:#f4f7ff;--mute:#a9b7e0;
+  background:radial-gradient(ellipse 900px 700px at 330px 520px,#1a3a86 0%,#0f1d4c 45%,#0a1230 75%),#0a1230;
+  color:var(--ink);font-family:"Barlow",sans-serif;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.s8 .s8-disp{font-family:"Chakra Petch",sans-serif}
+/* HUD */
+.s8 .s8-hud{position:absolute;left:0;top:0;width:1600px;height:60px;background:linear-gradient(180deg,#071026,#0c1838);border-bottom:2px solid var(--gold2);display:flex;align-items:center;padding:0 24px;box-sizing:border-box;gap:28px;z-index:5}
+.s8 .s8-lv{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:26px;color:#1a1300;background:linear-gradient(180deg,#ffe07a,var(--gold) 55%,var(--gold2));height:42px;padding:0 34px 0 22px;display:flex;align-items:center;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,12px 50%);letter-spacing:1px}
+.s8 .s8-chap{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:20px;color:var(--mute);letter-spacing:2px}
+.s8 .s8-pips{display:flex;gap:12px;align-items:center}
+.s8 .s8-pip{width:18px;height:18px;transform:rotate(45deg);background:#24325f;border:2px solid #3c4f88;box-sizing:border-box}
+.s8 .s8-pip.s8-done{background:var(--teal);border-color:#8ff3e3}
+.s8 .s8-pip.s8-on{width:26px;height:26px;background:var(--gold);border-color:#fff3c4;box-shadow:0 0 14px 3px rgba(255,200,61,.7)}
+.s8 .s8-hud-sp{flex:1}
+.s8 .s8-hud-core{display:flex;align-items:center;gap:12px;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:20px;color:var(--ink);letter-spacing:1px}
+.s8 .s8-lock{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;letter-spacing:3px;color:#1a1300;background:linear-gradient(90deg,var(--gold2),#ffe07a,var(--gold));height:42px;padding:0 32px;display:flex;align-items:center;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+/* stage */
+.s8 .s8-splash{position:absolute;left:0;top:60px;width:700px;height:840px}
+.s8 .s8-shA{animation:s8-drift 14s ease-in-out infinite alternate}
+.s8 .s8-shB{animation:s8-drift2 18s ease-in-out infinite alternate}
+.s8 .s8-id{position:absolute;left:40px;top:78px;width:600px;z-index:3}
+.s8 .s8-name{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:56px;line-height:1;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:0 3px 0 #0a1230,0 0 24px rgba(63,182,255,.45)}
+.s8 .s8-class{margin-top:10px;font-family:"Barlow",sans-serif;font-weight:600;font-size:23px;color:#dbe6ff}
+.s8 .s8-role{margin-top:12px;display:flex;gap:10px}
+.s8 .s8-chip{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:2px;padding:4px 16px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.s8 .s8-chip-a{background:var(--sky);color:#06142e}
+.s8 .s8-chip-b{background:rgba(255,255,255,.12);color:#fff;border:0}
+.s8 .s8-champ{position:absolute;left:10px;top:236px;width:620px;height:660px;z-index:2}
+.s8 .s8-codex{animation:s8-bob 4s ease-in-out infinite;transform-box:fill-box}
+/* panels */
+.s8 .s8-panel{position:absolute;padding:2px;box-sizing:border-box;background:linear-gradient(160deg,#ffe07a,var(--gold2) 40%,#6b4a10 70%,var(--gold) 100%);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);z-index:3}
+.s8 .s8-pin{width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,rgba(17,30,74,.97),rgba(9,17,44,.97));clip-path:polygon(17px 0,100% 0,100% calc(100% - 17px),calc(100% - 17px) 100%,0 100%,0 17px);padding:14px 22px}
+.s8 .s8-ph{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.s8 .s8-ph-d{width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+.s8 .s8-ph-r{margin-left:auto;color:var(--mute);font-weight:600;letter-spacing:2px}
+/* stats */
+.s8 .s8-stats{left:650px;top:78px;width:452px;height:578px}
+.s8 .s8-row{margin-bottom:11px}
+.s8 .s8-rl{display:flex;align-items:center;gap:8px;height:26px}
+.s8 .s8-lab{font-weight:600;font-size:20px;color:#e9efff;white-space:nowrap}
+.s8 .s8-val{margin-left:auto;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:#fff;min-width:34px;text-align:right}
+.s8 .s8-tag{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;line-height:1;letter-spacing:1px;padding:2px 8px;white-space:nowrap}
+.s8 .s8-tag-sig{color:#1a1300;background:var(--gold);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);padding:2px 12px}
+.s8 .s8-tag-up{color:#082a10;background:var(--leaf);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);padding:2px 12px}
+.s8 .s8-tag-self{color:var(--coral);border:2px solid var(--coral);font-weight:600;padding:1px 8px}
+.s8 .s8-bar{position:relative;height:12px;background:#1d2a58;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);overflow:hidden}
+.s8 .s8-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:linear-gradient(90deg,#1f7fd6,var(--sky));transform-origin:left center;animation:s8-fill 1.2s cubic-bezier(.2,.8,.2,1) both}
+.s8 .s8-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(10,18,48,.85) 38px 40px)}
+.s8 .s8-sig .s8-lab{color:#fff3c4}
+.s8 .s8-sig .s8-val{color:var(--gold);font-size:26px;text-shadow:0 0 12px rgba(255,200,61,.6)}
+.s8 .s8-sig .s8-bar{height:16px}
+.s8 .s8-sig .s8-bar i{background:linear-gradient(90deg,var(--gold2),var(--gold) 70%,#fff1b0)}
+.s8 .s8-t2 .s8-bar i{background:linear-gradient(90deg,#0f9e8c,var(--teal))}
+.s8 .s8-t3 .s8-bar i{background:linear-gradient(90deg,#3a9e2a,var(--leaf))}
+.s8 .s8-up .s8-bar i{background:linear-gradient(90deg,#3a9e2a,var(--leaf))}
+.s8 .s8-up .s8-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.75) 50%,transparent 100%);background-size:40% 100%;background-repeat:no-repeat;animation:s8-shim 2.2s linear infinite}
+.s8 .s8-up .s8-bar{box-shadow:none}
+.s8 .s8-xp{position:absolute;top:0;bottom:0;left:60%;width:12%;background:repeating-linear-gradient(135deg,rgba(111,220,90,.55) 0 6px,rgba(111,220,90,.15) 6px 12px)}
+.s8 .s8-arrow{animation:s8-rise 1.4s ease-in-out infinite}
+.s8 .s8-t4 .s8-bar i{background:linear-gradient(90deg,#d94c43,var(--coral))}
+/* abilities */
+.s8 .s8-abil{left:650px;top:672px;width:452px;height:208px}
+.s8 .s8-abs{display:flex;justify-content:space-between;padding:0 4px}
+.s8 .s8-ab{width:94px;display:flex;flex-direction:column;align-items:center;position:relative}
+.s8 .s8-hexw{width:88px;height:96px;filter:drop-shadow(0 0 0 rgba(255,200,61,0))}
+.s8 .s8-hexo{width:88px;height:96px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(180deg,#5d7ad0,#2a3c7a);display:flex;align-items:center;justify-content:center}
+.s8 .s8-hexi{width:80px;height:88px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 35%,#24407e,#0e1a40);display:flex;align-items:center;justify-content:center}
+.s8 .s8-key{position:absolute;left:0;top:58px;width:32px;height:32px;background:#0a1230;border:2px solid var(--gold);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;color:#fff}
+.s8 .s8-abn{margin-top:6px;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:20px;color:#dbe6ff;white-space:nowrap}
+.s8 .s8-ult .s8-hexo{background:linear-gradient(180deg,#fff1b0,var(--gold) 40%,var(--gold2))}
+.s8 .s8-ult .s8-hexi{background:radial-gradient(circle at 50% 40%,#3a2a6e,#140c34)}
+.s8 .s8-ult .s8-hexw{filter:drop-shadow(0 0 12px rgba(255,200,61,.85));animation:s8-glow 2.4s ease-in-out infinite}
+.s8 .s8-ult .s8-key{background:var(--gold);color:#1a1300;border-color:#fff1b0}
+.s8 .s8-ult .s8-abn{color:var(--gold)}
+/* core item */
+.s8 .s8-core{left:1120px;top:78px;width:452px;height:490px}
+.s8 .s8-coretitle{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:28px;color:#fff;letter-spacing:1px;margin:-2px 0 2px}
+.s8 .s8-coresub{font-weight:600;font-size:20px;color:var(--teal)}
+.s8 .s8-build{display:flex;align-items:flex-start;justify-content:space-between;margin-top:22px}
+.s8 .s8-tier{display:flex;flex-direction:column;align-items:center;width:62px}
+.s8 .s8-tier svg{display:block}
+.s8 .s8-tl{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;color:var(--mute);margin-top:2px}
+.s8 .s8-tier.s8-max .s8-tl{color:var(--gold)}
+.s8 .s8-arr{margin-top:22px}
+/* boss */
+.s8 .s8-boss{left:1120px;top:584px;width:452px;height:158px;background:linear-gradient(160deg,#ff8a7a,#b8322a 50%,#4a0e14 75%,var(--coral))}
+.s8 .s8-boss .s8-pin{background:linear-gradient(120deg,rgba(54,12,30,.97),rgba(14,10,36,.97));display:flex;gap:16px;align-items:center;padding:12px 20px}
+.s8 .s8-bossinfo{flex:1}
+.s8 .s8-raid{display:inline-block;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:3px;color:#fff;background:#c7302a;padding:2px 12px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.s8 .s8-bossname{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:27px;color:#fff;margin:6px 0 8px;white-space:nowrap}
+.s8 .s8-hp{display:flex;align-items:center;gap:10px}
+.s8 .s8-hpl{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;color:var(--coral)}
+.s8 .s8-hpb{flex:1;height:16px;background:#2a0f1c;border:2px solid #7a2a2a;position:relative;overflow:hidden}
+.s8 .s8-hpb i{position:absolute;left:0;top:0;bottom:0;width:88%;background:linear-gradient(90deg,#b8322a,var(--coral) 80%,#ffb0a4)}
+.s8 .s8-hpb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(20,6,12,.9) 30px 32px)}
+/* trophy */
+.s8 .s8-trophy{left:1120px;top:758px;width:452px;height:122px}
+.s8 .s8-trophy .s8-pin{display:flex;align-items:center;gap:18px;padding:10px 20px}
+.s8 .s8-trl{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:3px;color:var(--gold)}
+.s8 .s8-trt{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:24px;color:#fff;line-height:1.15;margin-top:4px}
+@keyframes s8-drift{0%{transform:translate(0,0)}100%{transform:translate(-14px,8px)}}
+@keyframes s8-drift2{0%{transform:translate(0,0)}100%{transform:translate(12px,-10px)}}
+@keyframes s8-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes s8-fill{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes s8-shim{0%{background-position:-60% 0}100%{background-position:160% 0}}
+@keyframes s8-rise{0%,100%{transform:translateY(2px);opacity:.7}50%{transform:translateY(-3px);opacity:1}}
+@keyframes s8-glow{0%,100%{filter:drop-shadow(0 0 8px rgba(255,200,61,.6))}50%{filter:drop-shadow(0 0 20px rgba(255,220,110,1))}}
+@media (prefers-reduced-motion: reduce){
+  .s8 .s8-shA,.s8 .s8-shB,.s8 .s8-codex,.s8 .s8-bar i,.s8 .s8-up .s8-bar i::after,.s8 .s8-arrow,.s8 .s8-ult .s8-hexw{animation:none}
+}
+</style>
+<section class="s8">
+  <!-- splash backdrop -->
+  <svg class="s8-splash" viewBox="0 0 700 840" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="s8-halo" cx="0.47" cy="0.52" r="0.5">
+        <stop offset="0" stop-color="#7fe6ff" stop-opacity="0.55"/>
+        <stop offset="0.5" stop-color="#3fb6ff" stop-opacity="0.18"/>
+        <stop offset="1" stop-color="#3fb6ff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g class="s8-shB">
+      <polygon points="-40,120 260,40 200,330" fill="#123a8a"/>
+      <polygon points="430,-20 720,60 640,300" fill="#14306f"/>
+      <polygon points="-30,520 160,380 120,760" fill="#0f2a66"/>
+      <polygon points="560,420 740,360 720,700" fill="#12306e"/>
+    </g>
+    <g fill="#ffffff" opacity="0.07">
+      <polygon points="320,430 -60,90 -60,170"/>
+      <polygon points="320,430 160,-20 230,-20"/>
+      <polygon points="320,430 470,-20 520,-20"/>
+      <polygon points="320,430 760,120 760,190"/>
+      <polygon points="320,430 760,520 760,580"/>
+    </g>
+    <rect x="0" y="40" width="700" height="760" fill="url(#s8-halo)"/>
+    <g class="s8-shA">
+      <polygon points="70,250 230,150 190,360" fill="#3fb6ff" opacity="0.85"/>
+      <polygon points="230,150 190,360 300,290" fill="#1f86d6" opacity="0.85"/>
+      <polygon points="470,170 640,230 520,330" fill="#18d0b8" opacity="0.85"/>
+      <polygon points="520,330 640,230 620,400" fill="#0f9e8c" opacity="0.85"/>
+      <polygon points="30,470 120,410 150,560" fill="#ffc83d" opacity="0.9"/>
+      <polygon points="120,410 150,560 200,470" fill="#e8a417" opacity="0.9"/>
+      <polygon points="560,470 670,430 640,560" fill="#ff6b5b" opacity="0.9"/>
+      <polygon points="560,470 640,560 590,600" fill="#d94c43" opacity="0.9"/>
+      <polygon points="470,330 520,300 515,380" fill="#6fdc5a" opacity="0.85"/>
+      <polygon points="80,640 150,610 120,720" fill="#6fdc5a" opacity="0.7"/>
+      <polygon points="600,640 660,620 650,700" fill="#3fb6ff" opacity="0.7"/>
+      <polygon points="560,20 600,0 590,70" fill="#ff6b5b" opacity="0.8"/>
+    </g>
+    <g fill="#ffffff">
+      <polygon points="112,330 118,342 112,354 106,342" fill="#ffffff" opacity="0.8"/>
+      <polygon points="600,330 605,340 600,350 595,340" fill="#ffffff" opacity="0.7"/>
+      <polygon points="560,140 564,148 560,156 556,148" fill="#ffffff" opacity="0.7"/>
+      <polygon points="60,580 64,588 60,596 56,588" fill="#ffffff" opacity="0.6"/>
+    </g>
+  </svg>
+
+  <!-- HUD -->
+  <div class="s8-hud">
+    <div class="s8-lv">LV 36</div>
+    <div class="s8-chap">CHAPTER 2 / 9</div>
+    <div class="s8-pips">
+      <div class="s8-pip s8-done"></div><div class="s8-pip s8-on"></div><div class="s8-pip"></div><div class="s8-pip"></div><div class="s8-pip"></div><div class="s8-pip"></div><div class="s8-pip"></div><div class="s8-pip"></div><div class="s8-pip"></div>
+    </div>
+    <div class="s8-hud-sp"></div>
+    <div class="s8-hud-core">
+      <svg width="44" height="38" viewBox="0 0 44 38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="10" y1="19" x2="34" y2="8" stroke="#ffc83d" stroke-width="2" fill="none"/>
+        <line x1="10" y1="19" x2="34" y2="30" stroke="#ffc83d" stroke-width="2" fill="none"/>
+        <rect x="2" y="9" width="16" height="20" fill="#f4f7ff"/>
+        <rect x="4" y="11" width="12" height="5" fill="#3fb6ff"/>
+        <rect x="4" y="19" width="10" height="2" fill="#18d0b8"/>
+        <rect x="4" y="23" width="8" height="2" fill="#ff6b5b"/>
+        <rect x="28" y="2" width="12" height="13" fill="#3fb6ff"/>
+        <rect x="28" y="23" width="12" height="13" fill="#18d0b8"/>
+      </svg>
+      CORE: LIVING CATALOG
+    </div>
+    <div class="s8-lock">LOCKED IN</div>
+  </div>
+
+  <!-- identity -->
+  <div class="s8-id">
+    <div class="s8-name">Brian Jolliffe</div>
+    <div class="s8-class">Product Manager &middot; Catalog, Commerce and AI</div>
+    <div class="s8-role"><span class="s8-chip s8-chip-a">STRATEGIST</span><span class="s8-chip s8-chip-b">MAGE</span></div>
+  </div>
+
+  <!-- champion -->
+  <svg class="s8-champ" viewBox="130 110 460 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strategist mage champion holding a floating catalog codex">
+    <defs>
+      <radialGradient id="s8-cglow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#9ff6ff" stop-opacity="0.75"/>
+        <stop offset="0.6" stop-color="#18d0b8" stop-opacity="0.2"/>
+        <stop offset="1" stop-color="#18d0b8" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="s8-pglow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#3fb6ff" stop-opacity="0.6"/>
+        <stop offset="1" stop-color="#3fb6ff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- plinth -->
+    <ellipse cx="270" cy="640" rx="190" ry="60" fill="url(#s8-pglow)"/>
+    <polygon points="150,625 210,660 210,692 150,657" fill="#16295e"/>
+    <polygon points="210,660 330,660 330,692 210,692" fill="#203a7e"/>
+    <polygon points="330,660 390,625 390,657 330,692" fill="#2b4c9c"/>
+    <polygon points="150,625 210,590 330,590 390,625 330,660 210,660" fill="#2f55a8"/>
+    <polygon points="180,625 225,600 315,600 360,625 315,650 225,650" fill="#3d6cc8"/>
+    <polygon points="180,625 225,600 315,600 360,625 315,650 225,650" fill="none" stroke="#ffc83d" stroke-width="2.5"/>
+    <polygon points="210,660 330,660 330,665 210,665" fill="#ffc83d"/>
+    <polygon points="262,618 270,612 278,618 270,624" fill="#ffc83d"/>
+    <!-- boots -->
+    <polygon points="238,588 262,588 262,612 230,612" fill="#1a1b34"/>
+    <polygon points="280,588 302,588 310,612 280,612" fill="#262848"/>
+    <!-- left arm (hanging) -->
+    <polygon points="203,276 224,272 220,398 198,402" fill="#173e74"/>
+    <polygon points="196,398 221,394 222,410 196,414" fill="#ffc83d"/>
+    <polygon points="198,414 220,412 216,432 202,434" fill="#d8996f"/>
+    <!-- coat -->
+    <polygon points="215,262 232,266 215,598 175,598" fill="#123766"/>
+    <polygon points="232,266 255,275 262,598 215,598" fill="#1b5596"/>
+    <polygon points="255,275 285,275 278,598 262,598" fill="#18d0b8"/>
+    <polygon points="262,300 278,300 274,598 266,598" fill="#0f9e8c"/>
+    <polygon points="285,275 305,266 322,598 278,598" fill="#2f7fd0"/>
+    <polygon points="305,266 325,262 365,598 322,598" fill="#1f63ad"/>
+    <polygon points="175,598 215,598 214,590 178,590" fill="#ffc83d"/>
+    <polygon points="322,598 365,598 362,590 321,590" fill="#ffc83d"/>
+    <polygon points="252,275 257,275 264,598 259,598" fill="#ffc83d"/>
+    <polygon points="283,275 288,275 281,598 276,598" fill="#ffc83d"/>
+    <polygon points="215,598 262,598 262,592 215,592" fill="#e8a417"/>
+    <polygon points="278,598 322,598 322,592 278,592" fill="#ffe07a"/>
+    <!-- belt -->
+    <polygon points="238,366 302,366 300,382 240,382" fill="#e8a417"/>
+    <polygon points="270,362 280,374 270,386 260,374" fill="#fff1b0"/>
+    <!-- right arm raised -->
+    <polygon points="318,266 340,262 384,322 364,338" fill="#1f63ad"/>
+    <polygon points="340,262 350,272 384,322" fill="#2f7fd0"/>
+    <polygon points="364,338 380,318 424,284 430,300" fill="#2f7fd0"/>
+    <polygon points="364,338 430,300 418,312" fill="#1b5596"/>
+    <polygon points="418,282 432,276 440,294 428,302" fill="#ffc83d"/>
+    <polygon points="432,276 448,266 458,280 442,296" fill="#f4bd92"/>
+    <polygon points="442,296 458,280 456,292" fill="#d8996f"/>
+    <!-- mantle -->
+    <polygon points="195,268 220,240 270,228 240,296 210,312" fill="#c63f37"/>
+    <polygon points="270,228 320,240 345,268 330,312 300,296" fill="#ff8070"/>
+    <polygon points="240,296 270,228 300,296 270,318" fill="#ff6b5b"/>
+    <polyline points="210,312 240,296 270,318 300,296 330,312" fill="none" stroke="#ffc83d" stroke-width="4"/>
+    <polygon points="196,268 220,240 224,246 202,272" fill="#ffc83d"/>
+    <polygon points="320,240 345,268 339,272 316,246" fill="#ffc83d"/>
+    <polygon points="262,300 270,288 278,300 270,312" fill="#18d0b8"/>
+    <!-- collar & neck -->
+    <polygon points="258,220 282,220 284,238 256,238" fill="#d8996f"/>
+    <polygon points="246,236 256,226 270,240 284,226 294,236 284,252 256,252" fill="#123766"/>
+    <polygon points="256,226 270,240 284,226 284,232 270,246 256,232" fill="#ffc83d"/>
+    <!-- head -->
+    <polygon points="240,192 250,168 270,168 270,232 250,222" fill="#e0a37a"/>
+    <polygon points="270,168 290,168 300,192 290,222 270,232" fill="#f4bd92"/>
+    <polygon points="250,222 270,214 290,222 270,232" fill="#c98a63"/>
+    <polygon points="252,190 264,188 264,194 252,196" fill="#1a1b34"/>
+    <polygon points="276,188 288,190 288,196 276,194" fill="#1a1b34"/>
+    <polygon points="250,181 265,180 265,184 250,185" fill="#4a2e1e"/>
+    <polygon points="275,180 290,181 290,185 275,184" fill="#4a2e1e"/>
+    <polygon points="267,198 273,198 274,208 266,208" fill="#d8996f"/>
+    <polygon points="262,215 278,215 274,219 266,219" fill="#a8664a"/>
+    <!-- hair -->
+    <polygon points="236,192 242,158 262,142 270,166 250,172 244,196" fill="#3a2418"/>
+    <polygon points="262,142 292,146 306,168 302,188 292,170 270,166" fill="#5a3826"/>
+    <polygon points="262,142 270,166 292,170 292,146" fill="#4a2e1e"/>
+    <!-- codex -->
+    <g class="s8-codex">
+      <circle cx="478" cy="210" r="96" fill="url(#s8-cglow)"/>
+      <ellipse cx="478" cy="222" rx="88" ry="22" fill="none" stroke="#ffc83d" stroke-width="2" opacity="0.8"/>
+      <g transform="rotate(-18 430 250)">
+        <rect x="402" y="214" width="56" height="72" fill="#dfe8ff"/>
+        <rect x="408" y="220" width="44" height="22" fill="#18d0b8"/>
+        <rect x="408" y="248" width="36" height="5" fill="#2f55a8"/>
+        <rect x="408" y="258" width="28" height="5" fill="#ffc83d"/>
+        <rect x="408" y="268" width="38" height="5" fill="#2f55a8"/>
+      </g>
+      <g transform="rotate(16 528 250)">
+        <rect x="500" y="214" width="56" height="72" fill="#dfe8ff"/>
+        <rect x="506" y="220" width="44" height="22" fill="#ff6b5b"/>
+        <rect x="506" y="248" width="36" height="5" fill="#2f55a8"/>
+        <rect x="506" y="258" width="28" height="5" fill="#6fdc5a"/>
+        <rect x="506" y="268" width="38" height="5" fill="#2f55a8"/>
+      </g>
+      <rect x="446" y="200" width="64" height="84" fill="#ffffff"/>
+      <rect x="446" y="200" width="64" height="84" fill="none" stroke="#ffc83d" stroke-width="3"/>
+      <rect x="453" y="207" width="50" height="26" fill="#3fb6ff"/>
+      <polygon points="478,210 488,220 478,230 468,220" fill="#ffffff"/>
+      <rect x="453" y="239" width="12" height="6" fill="#ff6b5b"/>
+      <rect x="469" y="239" width="34" height="6" fill="#2f55a8"/>
+      <rect x="453" y="251" width="12" height="6" fill="#18d0b8"/>
+      <rect x="469" y="251" width="28" height="6" fill="#2f55a8"/>
+      <rect x="453" y="263" width="12" height="6" fill="#ffc83d"/>
+      <rect x="469" y="263" width="32" height="6" fill="#2f55a8"/>
+      <!-- crystal -->
+      <polygon points="478,124 498,156 478,190 458,156" fill="#18d0b8"/>
+      <polygon points="478,124 498,156 478,160" fill="#9ff6ff"/>
+      <polygon points="458,156 478,160 478,190" fill="#0f9e8c"/>
+      <polygon points="478,124 458,156 478,160" fill="#3fdfcb"/>
+      <polygon points="398,178 404,188 398,198 392,188" fill="#ffc83d"/>
+      <polygon points="560,176 566,186 560,196 554,186" fill="#ffc83d"/>
+    </g>
+  </svg>
+
+  <!-- stats -->
+  <div class="s8-panel s8-stats"><div class="s8-pin">
+    <div class="s8-ph"><span class="s8-ph-d"></span>Champion Ratings<span class="s8-ph-r">/ 100</span></div>
+    <div class="s8-row s8-sig"><div class="s8-rl"><span class="s8-lab">Problem Solving</span><span class="s8-tag s8-tag-sig">SIGNATURE</span><span class="s8-val">95</span></div><div class="s8-bar"><i style="--v:95%"></i></div></div>
+    <div class="s8-row s8-sig"><div class="s8-rl"><span class="s8-lab">Curiosity</span><span class="s8-tag s8-tag-sig">SIGNATURE</span><span class="s8-val">95</span></div><div class="s8-bar"><i style="--v:95%"></i></div></div>
+    <div class="s8-row s8-t2"><div class="s8-rl"><span class="s8-lab">Catalog and Commerce Data</span><span class="s8-val">90</span></div><div class="s8-bar"><i style="--v:90%"></i></div></div>
+    <div class="s8-row"><div class="s8-rl"><span class="s8-lab">Product Sense</span><span class="s8-val">88</span></div><div class="s8-bar"><i style="--v:88%"></i></div></div>
+    <div class="s8-row"><div class="s8-rl"><span class="s8-lab">Data-Driven Decisions</span><span class="s8-val">88</span></div><div class="s8-bar"><i style="--v:88%"></i></div></div>
+    <div class="s8-row"><div class="s8-rl"><span class="s8-lab">AI Product Building</span><span class="s8-val">85</span></div><div class="s8-bar"><i style="--v:85%"></i></div></div>
+    <div class="s8-row s8-t3"><div class="s8-rl"><span class="s8-lab">Partner and Stakeholder Leadership</span><span class="s8-val">75</span></div><div class="s8-bar"><i style="--v:75%"></i></div></div>
+    <div class="s8-row s8-t3"><div class="s8-rl"><span class="s8-lab">Go-to-Market</span><span class="s8-val">72</span></div><div class="s8-bar"><i style="--v:72%"></i></div></div>
+    <div class="s8-row s8-up"><div class="s8-rl"><span class="s8-lab">Evals at Scale</span>
+      <svg class="s8-arrow" width="18" height="22" viewBox="0 0 18 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,0 18,10 12,10 12,22 6,22 6,10 0,10" fill="#6fdc5a"/></svg>
+      <span class="s8-tag s8-tag-up">LEVELLING UP</span><span class="s8-val">60</span></div><div class="s8-bar"><i style="--v:60%"></i><span class="s8-xp"></span></div></div>
+    <div class="s8-row s8-t4"><div class="s8-rl"><span class="s8-lab">Software Engineering</span><span class="s8-tag s8-tag-self">self-taught</span><span class="s8-val">40</span></div><div class="s8-bar"><i style="--v:40%"></i></div></div>
+  </div></div>
+
+  <!-- abilities -->
+  <div class="s8-panel s8-abil"><div class="s8-pin">
+    <div class="s8-ph"><span class="s8-ph-d"></span>Abilities</div>
+    <div class="s8-abs">
+      <div class="s8-ab"><div class="s8-hexw"><div class="s8-hexo"><div class="s8-hexi">
+        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="12" y="6" width="28" height="36" fill="#2f55a8"/>
+          <rect x="8" y="8" width="28" height="36" fill="#f4f7ff"/>
+          <rect x="12" y="12" width="20" height="10" fill="#3fb6ff"/>
+          <rect x="12" y="26" width="5" height="4" fill="#ff6b5b"/><rect x="19" y="26" width="13" height="4" fill="#2f55a8"/>
+          <rect x="12" y="34" width="5" height="4" fill="#18d0b8"/><rect x="19" y="34" width="10" height="4" fill="#2f55a8"/>
+        </svg></div></div></div>
+        <div class="s8-key">Q</div><div class="s8-abn">Catalog</div></div>
+      <div class="s8-ab"><div class="s8-hexw"><div class="s8-hexo"><div class="s8-hexi">
+        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="13" fill="none" stroke="#18d0b8" stroke-width="5"/>
+          <circle cx="20" cy="20" r="9" fill="#123766"/>
+          <polygon points="29,31 33,27 44,38 40,42" fill="#ffc83d"/>
+          <polygon points="20,12 22,18 28,20 22,22 20,28 18,22 12,20 18,18" fill="#ffffff"/>
+        </svg></div></div></div>
+        <div class="s8-key">W</div><div class="s8-abn">Curiosity</div></div>
+      <div class="s8-ab"><div class="s8-hexw"><div class="s8-hexo"><div class="s8-hexi">
+        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="12" y1="12" x2="36" y2="20" stroke="#ffc83d" stroke-width="3" fill="none"/>
+          <line x1="12" y1="12" x2="18" y2="38" stroke="#ffc83d" stroke-width="3" fill="none"/>
+          <line x1="36" y1="20" x2="18" y2="38" stroke="#ffc83d" stroke-width="3" fill="none"/>
+          <line x1="36" y1="20" x2="40" y2="40" stroke="#ffc83d" stroke-width="3" fill="none"/>
+          <polygon points="12,5 19,12 12,19 5,12" fill="#3fb6ff"/>
+          <polygon points="36,13 43,20 36,27 29,20" fill="#18d0b8"/>
+          <polygon points="18,31 25,38 18,45 11,38" fill="#ff6b5b"/>
+          <circle cx="40" cy="40" r="5" fill="#6fdc5a"/>
+        </svg></div></div></div>
+        <div class="s8-key">E</div><div class="s8-abn">Connect</div></div>
+      <div class="s8-ab s8-ult"><div class="s8-hexw"><div class="s8-hexo"><div class="s8-hexi">
+        <svg width="50" height="50" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="25,3 33,16 33,34 17,34 17,16" fill="#f4f7ff"/>
+          <polygon points="25,3 33,16 33,34 25,34" fill="#c9d6f5"/>
+          <circle cx="25" cy="20" r="4" fill="#3fb6ff"/>
+          <polygon points="17,24 9,36 17,34" fill="#ff6b5b"/>
+          <polygon points="33,24 41,36 33,34" fill="#d94c43"/>
+          <polygon points="19,34 31,34 25,48" fill="#ffc83d"/>
+          <polygon points="22,34 28,34 25,42" fill="#fff1b0"/>
+        </svg></div></div></div>
+        <div class="s8-key">R</div><div class="s8-abn">Launch</div></div>
+    </div>
+  </div></div>
+
+  <!-- core item -->
+  <div class="s8-panel s8-core"><div class="s8-pin">
+    <div class="s8-ph"><span class="s8-ph-d"></span>Core Item<span class="s8-ph-r">TIER 5 / 5</span></div>
+    <div class="s8-coretitle">The Living Catalog</div>
+    <div class="s8-coresub">Every product, every attribute, connected</div>
+    <svg width="406" height="236" viewBox="0 -6 406 236" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="s8-coreglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffc83d" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#ffc83d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="203" cy="112" rx="190" ry="110" fill="url(#s8-coreglow)"/>
+      <g stroke="#ffc83d" stroke-width="2.5" fill="none">
+        <line x1="203" y1="112" x2="48" y2="44"/><line x1="203" y1="112" x2="48" y2="172"/>
+        <line x1="203" y1="112" x2="358" y2="44"/><line x1="203" y1="112" x2="358" y2="172"/>
+        <line x1="48" y1="44" x2="48" y2="172"/><line x1="358" y1="44" x2="358" y2="172"/>
+      </g>
+      <g>
+        <rect x="22" y="14" width="52" height="60" fill="#dfe8ff"/><rect x="27" y="19" width="42" height="18" fill="#18d0b8"/><rect x="27" y="42" width="30" height="5" fill="#2f55a8"/><rect x="27" y="52" width="38" height="5" fill="#2f55a8"/><rect x="27" y="62" width="24" height="5" fill="#ffc83d"/>
+        <rect x="22" y="142" width="52" height="60" fill="#dfe8ff"/><rect x="27" y="147" width="42" height="18" fill="#ff6b5b"/><rect x="27" y="170" width="30" height="5" fill="#2f55a8"/><rect x="27" y="180" width="38" height="5" fill="#2f55a8"/><rect x="27" y="190" width="24" height="5" fill="#6fdc5a"/>
+        <rect x="332" y="14" width="52" height="60" fill="#dfe8ff"/><rect x="337" y="19" width="42" height="18" fill="#6fdc5a"/><rect x="337" y="42" width="30" height="5" fill="#2f55a8"/><rect x="337" y="52" width="38" height="5" fill="#2f55a8"/><rect x="337" y="62" width="24" height="5" fill="#ff6b5b"/>
+        <rect x="332" y="142" width="52" height="60" fill="#dfe8ff"/><rect x="337" y="147" width="42" height="18" fill="#3fb6ff"/><rect x="337" y="170" width="30" height="5" fill="#2f55a8"/><rect x="337" y="180" width="38" height="5" fill="#2f55a8"/><rect x="337" y="190" width="24" height="5" fill="#18d0b8"/>
+      </g>
+      <g fill="#ffc83d">
+        <polygon points="126,78 132,84 126,90 120,84"/><polygon points="126,140 132,146 126,152 120,146"/>
+        <polygon points="280,78 286,84 280,90 274,84"/><polygon points="280,140 286,146 280,152 274,146"/>
+      </g>
+      <!-- hero card -->
+      <polygon points="146,8 268,8 268,204 254,218 146,218" fill="#ffc83d"/>
+      <polygon points="150,12 264,12 264,202 252,214 150,214" fill="#ffffff"/>
+      <rect x="158" y="20" width="98" height="58" fill="#3fb6ff"/>
+      <polygon points="207,26 228,49 207,72 186,49" fill="#9ff6ff"/>
+      <polygon points="207,26 228,49 207,49" fill="#ffffff"/>
+      <polygon points="186,49 207,49 207,72" fill="#18d0b8"/>
+      <rect x="158" y="88" width="16" height="12" fill="#ff6b5b"/><rect x="180" y="88" width="76" height="12" fill="#2f55a8"/>
+      <rect x="158" y="108" width="16" height="12" fill="#18d0b8"/><rect x="180" y="108" width="62" height="12" fill="#2f55a8"/>
+      <rect x="158" y="128" width="16" height="12" fill="#ffc83d"/><rect x="180" y="128" width="70" height="12" fill="#2f55a8"/>
+      <rect x="158" y="148" width="16" height="12" fill="#6fdc5a"/><rect x="180" y="148" width="54" height="12" fill="#2f55a8"/>
+      <rect x="158" y="168" width="16" height="12" fill="#3fb6ff"/><rect x="180" y="168" width="66" height="12" fill="#2f55a8"/>
+      <rect x="158" y="188" width="40" height="14" fill="#1a1300"/>
+      <polygon points="164,190 168,195 164,200 160,195" fill="#ffc83d"/><polygon points="176,190 180,195 176,200 172,195" fill="#ffc83d"/><polygon points="188,190 192,195 188,200 184,195" fill="#ffc83d"/>
+    </svg>
+    <div class="s8-build">
+      <div class="s8-tier"><svg width="56" height="62" viewBox="0 0 56 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="28,1 55,16 55,46 28,61 1,46 1,16" fill="#24325f"/><rect x="19" y="18" width="18" height="26" fill="#dfe8ff"/></svg><div class="s8-tl">T1</div></div>
+      <svg class="s8-arr" width="16" height="18" viewBox="0 0 16 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="0,0 16,9 0,18 5,9" fill="#ffc83d"/></svg>
+      <div class="s8-tier"><svg width="56" height="62" viewBox="0 0 56 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="28,1 55,16 55,46 28,61 1,46 1,16" fill="#24325f"/><rect x="18" y="16" width="20" height="30" fill="#dfe8ff"/><rect x="21" y="20" width="14" height="7" fill="#3fb6ff"/><rect x="21" y="31" width="12" height="3" fill="#2f55a8"/><rect x="21" y="37" width="9" height="3" fill="#2f55a8"/></svg><div class="s8-tl">T2</div></div>
+      <svg class="s8-arr" width="16" height="18" viewBox="0 0 16 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="0,0 16,9 0,18 5,9" fill="#ffc83d"/></svg>
+      <div class="s8-tier"><svg width="56" height="62" viewBox="0 0 56 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="28,1 55,16 55,46 28,61 1,46 1,16" fill="#24325f"/><line x1="20" y1="31" x2="36" y2="31" stroke="#ffc83d" stroke-width="2" fill="none"/><rect x="10" y="20" width="14" height="22" fill="#dfe8ff"/><rect x="12" y="23" width="10" height="6" fill="#18d0b8"/><rect x="32" y="20" width="14" height="22" fill="#dfe8ff"/><rect x="34" y="23" width="10" height="6" fill="#ff6b5b"/></svg><div class="s8-tl">T3</div></div>
+      <svg class="s8-arr" width="16" height="18" viewBox="0 0 16 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="0,0 16,9 0,18 5,9" fill="#ffc83d"/></svg>
+      <div class="s8-tier"><svg width="56" height="62" viewBox="0 0 56 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="28,1 55,16 55,46 28,61 1,46 1,16" fill="#24325f"/><rect x="13" y="15" width="13" height="15" fill="#3fb6ff"/><rect x="30" y="15" width="13" height="15" fill="#18d0b8"/><rect x="13" y="33" width="13" height="15" fill="#ff6b5b"/><rect x="30" y="33" width="13" height="15" fill="#6fdc5a"/></svg><div class="s8-tl">T4</div></div>
+      <svg class="s8-arr" width="16" height="18" viewBox="0 0 16 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="0,0 16,9 0,18 5,9" fill="#ffc83d"/></svg>
+      <div class="s8-tier s8-max"><svg width="56" height="62" viewBox="0 0 56 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="28,1 55,16 55,46 28,61 1,46 1,16" fill="#ffc83d"/><polygon points="28,5 51,18 51,44 28,57 5,44 5,18" fill="#3a2a6e"/><g stroke="#ffc83d" stroke-width="2" fill="none"><line x1="28" y1="31" x2="14" y2="20"/><line x1="28" y1="31" x2="42" y2="20"/><line x1="28" y1="31" x2="14" y2="42"/><line x1="28" y1="31" x2="42" y2="42"/></g><rect x="22" y="23" width="12" height="16" fill="#ffffff"/><rect x="10" y="16" width="8" height="8" fill="#3fb6ff"/><rect x="38" y="16" width="8" height="8" fill="#18d0b8"/><rect x="10" y="38" width="8" height="8" fill="#ff6b5b"/><rect x="38" y="38" width="8" height="8" fill="#6fdc5a"/></svg><div class="s8-tl">T5</div></div>
+    </div>
+  </div></div>
+
+  <!-- boss -->
+  <div class="s8-panel s8-boss"><div class="s8-pin">
+    <svg width="108" height="126" viewBox="0 0 108 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon points="0,126 0,40 14,40 14,126" fill="#3a1830"/>
+      <polygon points="94,126 94,40 108,40 108,126" fill="#3a1830"/>
+      <polygon points="4,40 7,30 10,40" fill="#ff6b5b"/>
+      <polygon points="98,40 101,30 104,40" fill="#ff6b5b"/>
+      <polygon points="54,4 82,22 92,60 84,126 24,126 16,60 26,22" fill="#241030"/>
+      <polygon points="54,4 82,22 92,60 84,126 54,126" fill="#33163f"/>
+      <polygon points="16,60 6,52 24,40 30,62" fill="#4a1c3c"/>
+      <polygon points="92,60 102,52 84,40 78,62" fill="#5a2244"/>
+      <polygon points="38,126 38,90 54,78 70,90 70,126" fill="#0c0618"/>
+      <polygon points="38,40 70,40 66,50 42,50" fill="#ff6b5b"/>
+      <polygon points="44,43 64,43 62,47 46,47" fill="#ffe0d8"/>
+      <polygon points="54,10 60,22 54,30 48,22" fill="#c7302a"/>
+      <g fill="#ff6b5b" opacity="0.8"><rect x="44" y="96" width="4" height="4"/><rect x="60" y="96" width="4" height="4"/><rect x="52" y="104" width="4" height="4"/></g>
+    </svg>
+    <div class="s8-bossinfo">
+      <span class="s8-raid">RAID BOSS</span>
+      <div class="s8-bossname">The Agent at the Gate</div>
+      <div class="s8-hp"><span class="s8-hpl">HP</span><div class="s8-hpb"><i></i></div></div>
+    </div>
+  </div></div>
+
+  <!-- trophy -->
+  <div class="s8-panel s8-trophy"><div class="s8-pin">
+    <svg width="78" height="88" viewBox="0 0 78 88" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon points="39,2 76,23 76,65 39,86 2,65 2,23" fill="#e8a417"/>
+      <polygon points="39,2 76,23 76,65 39,44" fill="#ffc83d"/>
+      <polygon points="39,8 70,26 70,62 39,80 8,62 8,26" fill="#3a2a6e"/>
+      <polygon points="24,26 54,26 52,42 44,50 34,50 26,42" fill="#ffc83d"/>
+      <polygon points="39,26 54,26 52,42 44,50 39,50" fill="#ffe07a"/>
+      <polygon points="35,50 43,50 44,58 34,58" fill="#e8a417"/>
+      <polygon points="28,58 50,58 52,64 26,64" fill="#ffc83d"/>
+      <polygon points="39,30 42,36 48,37 43,41 44,47 39,44 34,47 35,41 30,37 36,36" fill="#fff1b0"/>
+    </svg>
+    <div>
+      <div class="s8-trl">TROPHY UNLOCKED</div>
+      <div class="s8-trt">Launched a $XXM+ product from zero</div>
+    </div>
+  </div></div>
+</section>

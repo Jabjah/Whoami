@@ -1,0 +1,411 @@
+<!-- fonts: Chakra+Petch:wght@500;600;700 | Barlow:wght@500;600;700 -->
+<style>
+.s15{width:1600px;height:900px;position:relative;overflow:hidden;box-sizing:border-box;
+  --navy:#08102b;--navy2:#0f1a44;--line:#1f2d63;--gold:#ffc83d;--gold2:#e2a215;--goldhi:#ffe594;
+  --sky:#45b8ff;--teal:#1fd3bd;--coral:#ff6f5e;--leaf:#79dd5c;--ink:#f3f6ff;--mute:#aebbe4;
+  background:radial-gradient(ellipse 760px 620px at 300px 560px,#1b3a8a 0%,#10204f 48%,#08102b 80%),#08102b;
+  color:var(--ink);font-family:"Barlow",Arial,sans-serif;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.s15 .s15-d{font-family:"Chakra Petch","Barlow",sans-serif}
+/* HUD */
+.s15 .s15-hud{position:absolute;left:0;top:0;width:1600px;height:60px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:26px;
+  background:linear-gradient(180deg,#060c22,#0b1638);border-bottom:2px solid var(--gold2);z-index:6}
+.s15 .s15-lv{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:26px;letter-spacing:1px;color:#1a1300;height:42px;display:flex;align-items:center;padding:0 36px 0 24px;
+  background:linear-gradient(180deg,var(--goldhi),var(--gold) 55%,var(--gold2));clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,12px 50%)}
+.s15 .s15-chap{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:20px;letter-spacing:2px;color:var(--mute)}
+.s15 .s15-pips{display:flex;align-items:center;gap:12px}
+.s15 .s15-pip{width:18px;height:18px;box-sizing:border-box;transform:rotate(45deg);background:#1d2a58;border:2px solid #394c86}
+.s15 .s15-pip.s15-done{background:var(--teal);border-color:#9af3e5}
+.s15 .s15-pip.s15-on{width:26px;height:26px;background:var(--gold);border-color:#fff1c2;box-shadow:0 0 14px 3px rgba(255,200,61,.65)}
+.s15 .s15-sp{flex:1}
+.s15 .s15-hudcore{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:20px;letter-spacing:1px}
+.s15 .s15-lock{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;letter-spacing:3px;color:#1a1300;height:42px;display:flex;align-items:center;gap:10px;padding:0 30px;
+  background:linear-gradient(90deg,var(--gold2),var(--goldhi),var(--gold));clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+/* left: identity + hero */
+.s15 .s15-shards{position:absolute;left:0;top:60px;width:640px;height:840px}
+.s15 .s15-id{position:absolute;left:40px;top:78px;width:600px;z-index:3}
+.s15 .s15-eyebrow{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:20px;letter-spacing:3px;color:var(--gold)}
+.s15 .s15-name{margin-top:4px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:54px;line-height:1;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:0 3px 0 #08102b,0 0 22px rgba(69,184,255,.45)}
+.s15 .s15-class{margin-top:8px;font-weight:600;font-size:22px;color:#dce6ff}
+.s15 .s15-roles{margin-top:10px;display:flex;gap:10px}
+.s15 .s15-chip{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:2px;padding:3px 16px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.s15 .s15-chip-a{background:var(--sky);color:#06142e}
+.s15 .s15-chip-b{background:var(--teal);color:#04201c}
+.s15 .s15-hero{position:absolute;left:10px;top:222px;width:620px;height:672px;z-index:2;filter:drop-shadow(0 0 16px rgba(69,184,255,.28))}
+.s15 .s15-skin{position:absolute;left:440px;top:806px;z-index:4;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:2px;color:var(--goldhi);
+  padding:4px 16px;border:2px solid var(--gold2);background:rgba(8,16,43,.85);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.s15 .s15-orb1{animation:s15-bob 5s ease-in-out infinite}
+.s15 .s15-orb2{animation:s15-bob 5s ease-in-out -1.25s infinite}
+.s15 .s15-orb3{animation:s15-bob 5s ease-in-out -2.5s infinite}
+.s15 .s15-orb4{animation:s15-bob 5s ease-in-out -3.75s infinite}
+/* panels */
+.s15 .s15-panel{position:absolute;box-sizing:border-box;padding:2px;z-index:3;
+  background:linear-gradient(155deg,var(--goldhi),var(--gold2) 35%,#5d420e 65%,var(--gold) 100%);
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.s15 .s15-in{width:100%;height:100%;box-sizing:border-box;padding:12px 18px;background:linear-gradient(180deg,rgba(16,28,72,.97),rgba(8,15,40,.97));
+  clip-path:polygon(17px 0,100% 0,100% calc(100% - 17px),calc(100% - 17px) 100%,0 100%,0 17px)}
+.s15 .s15-ph{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.s15 .s15-ph::before{content:"";width:12px;height:12px;transform:rotate(45deg);background:var(--gold)}
+.s15 .s15-ph::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,rgba(255,200,61,.6),rgba(255,200,61,0))}
+/* ratings */
+.s15 .s15-ratings{left:648px;top:76px;width:446px;height:812px}
+.s15 .s15-rows{margin-top:6px}
+.s15 .s15-row{height:73px;box-sizing:border-box;padding-top:8px;border-bottom:1px solid rgba(120,145,220,.16)}
+.s15 .s15-row:last-child{border-bottom:0}
+.s15 .s15-rl{display:flex;align-items:center;gap:8px;height:30px}
+.s15 .s15-lab{font-weight:600;font-size:21px;color:#e6edff;white-space:nowrap}
+.s15 .s15-val{margin-left:auto;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:25px;color:#fff}
+.s15 .s15-tag{font-family:"Barlow",sans-serif;font-weight:700;font-size:20px;line-height:1;padding:3px 8px;white-space:nowrap;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.s15 .s15-tag-sig{background:var(--gold);color:#241900}
+.s15 .s15-tag-up{background:var(--leaf);color:#0b2406}
+.s15 .s15-tag-self{background:rgba(255,255,255,.14);color:#dfe7ff}
+.s15 .s15-bar{position:relative;margin-top:10px;height:13px;background:#18245a;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);overflow:hidden}
+.s15 .s15-bar i{position:absolute;left:0;top:0;bottom:0;display:block;background:linear-gradient(90deg,#2f8de0,var(--sky) 60%,var(--teal))}
+.s15 .s15-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(8,16,43,.85) calc(10% - 2px) 10%)}
+.s15 .s15-sig .s15-lab{color:#fff;font-weight:700}
+.s15 .s15-sig .s15-val{color:var(--gold);font-size:28px;text-shadow:0 0 12px rgba(255,200,61,.6)}
+.s15 .s15-sig .s15-bar{height:15px;box-shadow:0 0 0 1px rgba(255,200,61,.5)}
+.s15 .s15-sig .s15-bar i{background:linear-gradient(90deg,var(--gold2),var(--gold) 55%,var(--goldhi))}
+.s15 .s15-lvl .s15-bar i{background:linear-gradient(90deg,#3aa83b,var(--leaf));overflow:hidden}
+.s15 .s15-lvl .s15-bar i::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:s15-shine 3.2s ease-in-out infinite}
+.s15 .s15-lvl .s15-ghost{position:absolute;top:0;bottom:0;left:60%;width:10%;background:repeating-linear-gradient(135deg,rgba(121,221,92,.45) 0 4px,transparent 4px 8px)}
+.s15 .s15-se .s15-bar i{background:linear-gradient(90deg,#4f6bb8,#7b93d8)}
+/* abilities */
+.s15 .s15-abil{left:1112px;top:76px;width:472px;height:188px}
+.s15 .s15-keys{display:flex;justify-content:space-between;margin-top:8px;padding:0 4px}
+.s15 .s15-key{width:100px;display:flex;flex-direction:column;align-items:center}
+.s15 .s15-key svg{width:84px;height:92px;display:block}
+.s15 .s15-kn{margin-top:2px;font-weight:700;font-size:20px;color:#e6edff;white-space:nowrap}
+.s15 .s15-ult .s15-kn{color:var(--gold)}
+.s15 .s15-ultglow{animation:s15-pulse 3.6s ease-in-out infinite}
+/* core item */
+.s15 .s15-core{left:1112px;top:276px;width:472px;height:336px}
+.s15 .s15-ctitle{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px}
+.s15 .s15-cname{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:27px;color:#fff}
+.s15 .s15-crank{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;color:var(--teal);letter-spacing:1px}
+.s15 .s15-cart{display:block;width:432px;height:146px;margin-top:4px}
+.s15 .s15-path{display:flex;align-items:flex-start;justify-content:space-between;margin-top:4px}
+.s15 .s15-step{display:flex;flex-direction:column;align-items:center;width:70px}
+.s15 .s15-step svg{width:58px;height:46px;display:block}
+.s15 .s15-step span{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;color:var(--mute)}
+.s15 .s15-step.s15-top span{color:var(--gold)}
+.s15 .s15-arrow{width:16px;height:46px;display:flex;align-items:center;justify-content:center;color:var(--gold2);font-size:20px}
+/* raid boss */
+.s15 .s15-boss{left:1112px;top:624px;width:472px;height:152px}
+.s15 .s15-boss .s15-in{display:flex;gap:14px;padding:10px 18px}
+.s15 .s15-bsil{width:112px;height:128px;flex:none}
+.s15 .s15-bbody{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.s15 .s15-btag{align-self:flex-start;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:3px;color:#2a0703;background:var(--coral);padding:2px 12px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.s15 .s15-bname{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:26px;color:#fff;line-height:1.05}
+.s15 .s15-hp{position:relative;height:18px;background:#2a0f1c;border:1px solid rgba(255,111,94,.6);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.s15 .s15-hp i{position:absolute;left:0;top:0;bottom:0;width:88%;display:block;background:linear-gradient(90deg,#c92d3b,var(--coral))}
+.s15 .s15-hpl{display:flex;justify-content:space-between;font-weight:700;font-size:20px;color:#ffc2b9}
+/* trophy */
+.s15 .s15-troph{left:1112px;top:788px;width:472px;height:100px}
+.s15 .s15-troph .s15-in{display:flex;align-items:center;gap:16px;padding:8px 20px}
+.s15 .s15-troph svg{width:70px;height:78px;flex:none}
+.s15 .s15-tl{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:3px;color:var(--gold)}
+.s15 .s15-tt{font-weight:700;font-size:22px;color:#fff}
+@keyframes s15-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes s15-shine{0%{left:-40%}60%,100%{left:110%}}
+@keyframes s15-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .s15 .s15-orb1,.s15 .s15-orb2,.s15 .s15-orb3,.s15 .s15-orb4,.s15 .s15-ultglow,.s15 .s15-lvl .s15-bar i::after{animation:none}
+  .s15 .s15-ultglow{opacity:1}
+}
+</style>
+<section class="s15">
+  <div class="s15-hud">
+    <div class="s15-lv">LV 36</div>
+    <div class="s15-chap">CHAPTER</div>
+    <div class="s15-pips">
+      <span class="s15-pip s15-done"></span><span class="s15-pip s15-on"></span><span class="s15-pip"></span><span class="s15-pip"></span><span class="s15-pip"></span><span class="s15-pip"></span><span class="s15-pip"></span><span class="s15-pip"></span><span class="s15-pip"></span>
+    </div>
+    <div class="s15-sp"></div>
+    <div class="s15-hudcore">
+      <svg width="78" height="36" viewBox="0 0 78 36"><path d="M18 18 L39 10 M39 10 L60 18 M18 18 L39 26 L60 18" fill="none" stroke="#ffc83d" stroke-width="2"/><rect x="2" y="9" width="20" height="18" rx="2" fill="#10204f" stroke="#45b8ff" stroke-width="2"/><rect x="29" y="2" width="20" height="16" rx="2" fill="#10204f" stroke="#1fd3bd" stroke-width="2"/><rect x="29" y="20" width="20" height="14" rx="2" fill="#10204f" stroke="#1fd3bd" stroke-width="2"/><rect x="56" y="9" width="20" height="18" rx="2" fill="#10204f" stroke="#45b8ff" stroke-width="2"/><rect x="6" y="14" width="12" height="2.5" fill="#45b8ff"/><rect x="6" y="20" width="8" height="2.5" fill="#45b8ff"/><rect x="60" y="14" width="12" height="2.5" fill="#45b8ff"/><rect x="60" y="20" width="8" height="2.5" fill="#45b8ff"/></svg>
+      <span>THE LIVING CATALOG</span>
+    </div>
+    <div class="s15-lock"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M4 9 V6 C4 2.5 6.2 1 9 1 C11.8 1 14 2.5 14 6 V9" fill="none" stroke="#1a1300" stroke-width="2.4"/><rect x="1" y="9" width="16" height="12" rx="2" fill="#1a1300"/></svg>LOCKED IN</div>
+  </div>
+
+  <svg class="s15-shards" viewBox="0 0 640 840">
+    <defs>
+      <linearGradient id="s15-sh1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#45b8ff" stop-opacity=".34"/><stop offset="1" stop-color="#45b8ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="s15-sh2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fd3bd" stop-opacity=".26"/><stop offset="1" stop-color="#1fd3bd" stop-opacity="0"/></linearGradient>
+      <linearGradient id="s15-sh3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffc83d" stop-opacity=".18"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></linearGradient>
+    </defs>
+    <polygon points="40,330 250,190 330,470 120,620" fill="url(#s15-sh1)"/>
+    <polygon points="380,200 620,300 560,560 340,470" fill="url(#s15-sh2)"/>
+    <polygon points="170,560 420,520 500,780 230,800" fill="url(#s15-sh3)"/>
+    <polygon points="260,260 470,260 575,440 470,620 260,620 155,440" fill="none" stroke="#ffc83d" stroke-opacity=".16" stroke-width="2"/>
+  </svg>
+
+  <div class="s15-id">
+    <div class="s15-eyebrow">CHAMPION &middot; THE PRODUCT MANAGER</div>
+    <div class="s15-name">Brian Jolliffe</div>
+    <div class="s15-class">Product Manager &middot; Catalog, Commerce and AI</div>
+    <div class="s15-roles"><span class="s15-chip s15-chip-a">STRATEGIST</span><span class="s15-chip s15-chip-b">SUPPORT</span></div>
+  </div>
+
+  <svg class="s15-hero" viewBox="0 0 620 672">
+    <defs>
+      <radialGradient id="s15-plg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#45b8ff" stop-opacity=".55"/><stop offset="1" stop-color="#45b8ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="s15-palm" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#bfe9ff" stop-opacity=".55"/><stop offset="1" stop-color="#45b8ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="s15-orbbg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#2a3d7e"/><stop offset="1" stop-color="#0a1233"/></radialGradient>
+      <linearGradient id="s15-gem" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3f7cf4"/><stop offset=".55" stop-color="#6f86ee"/><stop offset="1" stop-color="#a77ae0"/></linearGradient>
+      <linearGradient id="s15-cpA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d8bf0"/><stop offset="1" stop-color="#18c7b6"/></linearGradient>
+      <linearGradient id="s15-cpB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f6a13a"/><stop offset="1" stop-color="#ee4f9b"/></linearGradient>
+      <linearGradient id="s15-jean" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a4888"/><stop offset=".5" stop-color="#3a5ea4"/><stop offset="1" stop-color="#223b72"/></linearGradient>
+      <linearGradient id="s15-hood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f9ab0"/><stop offset=".6" stop-color="#7d889e"/><stop offset="1" stop-color="#626d85"/></linearGradient>
+    </defs>
+
+    <!-- plinth -->
+    <ellipse cx="250" cy="622" rx="190" ry="40" fill="url(#s15-plg)"/>
+    <path d="M140 626 L184 604 L316 604 L360 626 L360 646 L316 668 L184 668 L140 646 Z" fill="#0c1640"/>
+    <path d="M140 626 L184 604 L316 604 L360 626 L316 648 L184 648 Z" fill="#1a2d6c" stroke="#ffc83d" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M140 626 L184 648 L316 648 L360 626" fill="none" stroke="#e2a215" stroke-width="1.5"/>
+    <path d="M184 648 L184 668 M316 648 L316 668" fill="none" stroke="#e2a215" stroke-width="1.5"/>
+    <path d="M206 626 L250 612 L294 626 L250 640 Z" fill="none" stroke="#45b8ff" stroke-opacity=".6" stroke-width="2"/>
+
+    <!-- legs -->
+    <path d="M182 356 C184 430 188 520 190 596 L236 596 C238 524 244 446 250 396 C255 446 262 524 266 596 L312 596 C314 520 318 430 320 356 Z" fill="url(#s15-jean)" stroke="#0a0f2a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M250 372 L250 398" fill="none" stroke="#0a0f2a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M200 470 C208 476 220 476 228 470 M274 476 C284 482 296 482 304 474" fill="none" stroke="#1b2f5e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M196 400 C198 460 200 520 202 586" fill="none" stroke="#5a7cc0" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M300 400 C302 460 302 520 300 586" fill="none" stroke="#5a7cc0" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+    <!-- sneakers -->
+    <path d="M190 592 C178 598 160 604 158 614 C158 620 164 622 172 622 L238 622 C242 612 240 600 236 592 Z" fill="#f3f5fa" stroke="#0a0f2a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M160 616 L240 616" fill="none" stroke="#c4cbda" stroke-width="5"/>
+    <path d="M196 600 C204 606 216 608 230 604" fill="none" stroke="#ff6f5e" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M266 592 C264 600 262 612 266 622 L332 622 C340 622 344 618 342 612 C338 602 322 596 312 592 Z" fill="#f3f5fa" stroke="#0a0f2a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M264 616 L342 616" fill="none" stroke="#c4cbda" stroke-width="5"/>
+    <path d="M274 604 C288 608 300 606 308 600" fill="none" stroke="#ff6f5e" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- neck + tee -->
+    <path d="M234 132 L234 166 C240 174 260 174 266 166 L266 132 Z" fill="#d39a7c" stroke="#0a0f2a" stroke-width="2.5"/>
+    <path d="M226 160 C236 172 264 172 274 160 L274 180 L226 180 Z" fill="#1c2a5a"/>
+    <!-- hoodie torso -->
+    <path d="M205 158 C186 162 168 170 160 186 C152 204 156 240 166 272 C172 300 176 334 178 368 L322 368 C324 334 328 300 334 272 C344 240 348 204 340 186 C332 170 314 162 295 158 C284 170 268 176 250 176 C232 176 216 170 205 158 Z" fill="url(#s15-hood)" stroke="#0a0f2a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M178 348 L322 348 L322 368 L178 368 Z" fill="#5f6a82" stroke="#0a0f2a" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- hood rim -->
+    <path d="M200 160 C210 180 230 190 250 190 C270 190 290 180 300 160 C294 150 286 147 280 148 C272 166 262 172 250 172 C238 172 228 166 220 148 C214 147 206 150 200 160 Z" fill="#6a7590" stroke="#0a0f2a" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- zip + strings -->
+    <path d="M250 190 L250 348" fill="none" stroke="#3a4560" stroke-width="3" stroke-linecap="round"/>
+    <rect x="246" y="196" width="8" height="14" rx="2" fill="#c9d0dd" stroke="#0a0f2a" stroke-width="1.5"/>
+    <path d="M236 184 C235 198 233 210 232 224 M264 184 C265 198 267 210 268 224" fill="none" stroke="#eef1f7" stroke-width="3" stroke-linecap="round"/>
+    <!-- swag print -->
+    <path d="M296 202 L310 210 L310 226 L296 234 L282 226 L282 210 Z" fill="#45b8ff" fill-opacity=".85" stroke="#eef1f7" stroke-width="2"/>
+    <path d="M296 210 L302 218 L296 226 L290 218 Z" fill="#ffc83d"/>
+    <text x="296" y="258" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="20" fill="#eef1f7" fill-opacity=".9">PM</text>
+    <!-- hoodie folds -->
+    <path d="M186 250 C196 262 204 270 214 274 M318 296 C310 306 300 312 290 314 M206 322 C220 330 236 334 246 334" fill="none" stroke="#5a647c" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- head -->
+    <path d="M215 96 C205 92 201 104 204 114 C206 122 212 125 217 120 Z" fill="#e5b08f" stroke="#0a0f2a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M285 96 C295 92 299 104 296 114 C294 122 288 125 283 120 Z" fill="#d39a7c" stroke="#0a0f2a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M214 86 C213 112 218 134 232 148 C240 156 260 156 268 148 C282 134 287 112 286 86 C285 64 270 52 250 52 C230 52 215 64 214 86 Z" fill="#efc2a2" stroke="#0a0f2a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M276 72 C284 84 286 104 282 118 C280 104 278 88 270 74 Z" fill="#d9a283" fill-opacity=".7"/>
+    <!-- beard -->
+    <path d="M214 98 C215 124 222 142 236 152 C242 158 258 158 264 152 C278 142 285 124 286 98 C283 112 279 120 273 124 C266 128 260 123 250 123 C240 123 234 128 227 124 C221 120 217 112 214 98 Z" fill="#6d4a33" stroke="#0a0f2a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M224 132 C226 138 230 142 234 146 M276 132 C274 138 270 142 266 146 M246 150 L246 155 M254 150 L254 155" fill="none" stroke="#4c3222" stroke-width="2" stroke-linecap="round"/>
+    <!-- mouth: half smile -->
+    <path d="M239 134 C246 139 256 139 263 131 C262 136 256 141 249 141 C244 141 241 138 239 134 Z" fill="#a85f52" stroke="#0a0f2a" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M242 135 C248 137 255 136 260 133" fill="none" stroke="#f4f0ea" stroke-width="2" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M251 98 C250 105 248 110 245 115 C248 119 254 119 257 116" fill="none" stroke="#b57a5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- eyes -->
+    <ellipse cx="234" cy="101" rx="3.6" ry="3.2" fill="#2a1e18"/>
+    <ellipse cx="266" cy="101" rx="3.6" ry="3.2" fill="#2a1e18"/>
+    <circle cx="235.2" cy="99.8" r="1.1" fill="#ffffff"/>
+    <circle cx="267.2" cy="99.8" r="1.1" fill="#ffffff"/>
+    <path d="M228 98 C231 96 237 96 240 98 M260 98 C263 96 269 96 272 98" fill="none" stroke="#0a0f2a" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M236 110 C240 112 244 111 246 109 M262 109 C264 111 268 112 271 110" fill="none" stroke="#c98f72" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- brows -->
+    <path d="M221 89 C227 82 238 81 245 86 C238 85 228 86 221 89 Z" fill="#5a3b28" stroke="#5a3b28" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M256 85 C263 80 274 81 280 88 C272 85 263 84 256 85 Z" fill="#5a3b28" stroke="#5a3b28" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- glasses -->
+    <rect x="221" y="92" width="26" height="18" rx="3.5" fill="#bfe6ff" fill-opacity=".14" stroke="#15151c" stroke-width="3.4"/>
+    <rect x="253" y="92" width="26" height="18" rx="3.5" fill="#bfe6ff" fill-opacity=".14" stroke="#15151c" stroke-width="3.4"/>
+    <path d="M247 97 C249 94.5 251 94.5 253 97 M221 96 L213 94 M279 96 L287 94" fill="none" stroke="#15151c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M225 95 L231 95 M257 95 L263 95" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- hair -->
+    <path d="M213 98 C208 78 210 58 223 46 C236 33 258 27 279 33 C295 37 306 49 303 61 C301 69 295 73 290 75 C290 84 289 92 287 98 C284 84 280 74 272 70 C262 66 248 68 238 64 C228 70 220 80 217 98 Z" fill="#6a4630" stroke="#0a0f2a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M226 56 C242 40 266 35 290 45 M234 63 C252 50 274 48 297 58 M220 74 C224 64 232 58 242 56" fill="none" stroke="#9a6c4a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M242 46 C258 38 276 38 288 42" fill="none" stroke="#4a2f1f" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- laptop tucked -->
+    <g transform="rotate(14 164 252)">
+      <rect x="102" y="236" width="126" height="32" rx="5" fill="#c3cad8" stroke="#0a0f2a" stroke-width="2.8"/>
+      <path d="M104 252 L226 252" fill="none" stroke="#8e98ac" stroke-width="2"/>
+      <circle cx="114" cy="244" r="2.4" fill="#45b8ff"/>
+    </g>
+    <!-- arm with laptop (viewer left) -->
+    <path d="M168 176 C148 186 136 214 134 248 C132 272 134 292 140 306 C148 326 162 348 172 366 L202 356 C194 336 180 312 174 296 C170 280 174 256 182 236 C186 216 186 196 178 180 Z" fill="url(#s15-hood)" stroke="#0a0f2a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M168 352 L200 342 L204 358 L174 370 Z" fill="#5f6a82" stroke="#0a0f2a" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M146 232 C150 252 152 270 150 290 M150 312 C156 322 160 330 166 338" fill="none" stroke="#5a647c" stroke-width="2" stroke-linecap="round"/>
+    <!-- book -->
+    <g transform="rotate(-7 166 426)">
+      <rect x="116" y="362" width="100" height="134" rx="3" fill="#f6eedb" stroke="#0a0f2a" stroke-width="3"/>
+      <rect x="116" y="362" width="10" height="134" fill="#e2d6bb"/>
+      <text x="171" y="436" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="20" textLength="82" lengthAdjust="spacingAndGlyphs" fill="#1a2350">INSPIRED</text>
+      <path d="M140 446 L202 446" fill="none" stroke="#1a2350" stroke-width="2"/>
+    </g>
+    <!-- hand gripping book -->
+    <path d="M176 366 C184 358 196 356 204 360 C210 364 212 372 210 380 C208 386 202 388 198 384 C196 378 192 374 186 374 C182 374 178 372 176 366 Z" fill="#efc2a2" stroke="#0a0f2a" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M200 364 C204 368 206 374 205 380 M192 362 C196 366 198 372 198 378" fill="none" stroke="#c98f72" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- extended arm (viewer right) -->
+    <path d="M330 178 C352 186 366 210 372 240 C378 262 386 278 396 284 C416 288 436 286 452 282 L456 314 C436 318 410 320 388 316 C368 312 352 294 346 268 C340 248 338 228 336 210 Z" fill="url(#s15-hood)" stroke="#0a0f2a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M444 283 L456 281 L460 315 L447 317 Z" fill="#5f6a82" stroke="#0a0f2a" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M360 238 C364 254 370 268 380 278 M404 302 C418 304 430 304 440 302" fill="none" stroke="#5a647c" stroke-width="2" stroke-linecap="round"/>
+    <!-- palm glow -->
+    <ellipse cx="488" cy="232" rx="104" ry="82" fill="url(#s15-palm)"/>
+    <!-- open palm, up -->
+    <path d="M457 286 C470 282 488 284 504 288 C514 290 518 297 511 301 C496 306 478 310 463 314 C459 314 457 312 457 310 Z" fill="#efc2a2" stroke="#0a0f2a" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M464 290 C467 278 475 272 483 274 C487 276 486 282 480 287 Z" fill="#efc2a2" stroke="#0a0f2a" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M486 294 L508 295 M484 299 L506 300 M470 300 C476 302 482 302 488 300" fill="none" stroke="#c98f72" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- orbit -->
+    <ellipse cx="488" cy="238" rx="84" ry="50" fill="none" stroke="#bfe9ff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 7"/>
+    <ellipse cx="488" cy="238" rx="84" ry="50" fill="none" stroke="#45b8ff" stroke-opacity=".18" stroke-width="7"/>
+
+    <!-- orb 1: knot blossom -->
+    <g class="s15-orb1"><g transform="translate(406 238)">
+      <circle r="26" fill="#45b8ff" fill-opacity=".22"/>
+      <circle r="22" fill="url(#s15-orbbg)" stroke="#e8f2ff" stroke-width="2"/>
+      <g fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round">
+        <rect x="-3.6" y="-13" width="7.2" height="15" rx="3.6" transform="rotate(0) translate(2.6 0)"/>
+        <rect x="-3.6" y="-13" width="7.2" height="15" rx="3.6" transform="rotate(60) translate(2.6 0)"/>
+        <rect x="-3.6" y="-13" width="7.2" height="15" rx="3.6" transform="rotate(120) translate(2.6 0)"/>
+        <rect x="-3.6" y="-13" width="7.2" height="15" rx="3.6" transform="rotate(180) translate(2.6 0)"/>
+        <rect x="-3.6" y="-13" width="7.2" height="15" rx="3.6" transform="rotate(240) translate(2.6 0)"/>
+        <rect x="-3.6" y="-13" width="7.2" height="15" rx="3.6" transform="rotate(300) translate(2.6 0)"/>
+      </g>
+    </g></g>
+    <!-- orb 2: terracotta spark -->
+    <g class="s15-orb2"><g transform="translate(446 196)">
+      <circle r="26" fill="#d97757" fill-opacity=".25"/>
+      <circle r="22" fill="url(#s15-orbbg)" stroke="#f3c9b6" stroke-width="2"/>
+      <g fill="#e07a54">
+        <path d="M-1.6 -1 L0 -15 L1.6 -1 Z" transform="rotate(0)"/>
+        <path d="M-1.5 -1 L0 -12 L1.5 -1 Z" transform="rotate(30)"/>
+        <path d="M-1.6 -1 L0 -14 L1.6 -1 Z" transform="rotate(62)"/>
+        <path d="M-1.5 -1 L0 -11 L1.5 -1 Z" transform="rotate(92)"/>
+        <path d="M-1.6 -1 L0 -15 L1.6 -1 Z" transform="rotate(120)"/>
+        <path d="M-1.5 -1 L0 -12 L1.5 -1 Z" transform="rotate(152)"/>
+        <path d="M-1.6 -1 L0 -14 L1.6 -1 Z" transform="rotate(182)"/>
+        <path d="M-1.5 -1 L0 -11 L1.5 -1 Z" transform="rotate(212)"/>
+        <path d="M-1.6 -1 L0 -15 L1.6 -1 Z" transform="rotate(240)"/>
+        <path d="M-1.5 -1 L0 -12 L1.5 -1 Z" transform="rotate(272)"/>
+        <path d="M-1.6 -1 L0 -14 L1.6 -1 Z" transform="rotate(302)"/>
+        <path d="M-1.5 -1 L0 -11 L1.5 -1 Z" transform="rotate(332)"/>
+        <circle r="3.2" fill="#e07a54"/>
+      </g>
+    </g></g>
+    <!-- orb 3: four-point star -->
+    <g class="s15-orb3"><g transform="translate(530 196)">
+      <circle r="26" fill="#6f86ee" fill-opacity=".25"/>
+      <circle r="22" fill="url(#s15-orbbg)" stroke="#d4dcff" stroke-width="2"/>
+      <path d="M0 -15 C1.2 -5 5 -1.2 15 0 C5 1.2 1.2 5 0 15 C-1.2 5 -5 1.2 -15 0 C-5 -1.2 -1.2 -5 0 -15 Z" fill="url(#s15-gem)"/>
+    </g></g>
+    <!-- orb 4: ribbon -->
+    <g class="s15-orb4"><g transform="translate(570 238)">
+      <circle r="26" fill="#18c7b6" fill-opacity=".22"/>
+      <circle r="22" fill="url(#s15-orbbg)" stroke="#cdf3ee" stroke-width="2"/>
+      <path d="M-13 9 C-14 2 -11 -6 -6 -11 C-3 -14 1 -13 2 -9 L-2 6 C-3 10 -6 12 -9 12 C-11 12 -13 11 -13 9 Z" fill="url(#s15-cpA)"/>
+      <path d="M13 -9 C14 -2 11 6 6 11 C3 14 -1 13 -2 9 L2 -6 C3 -10 6 -12 9 -12 C11 -12 13 -11 13 -9 Z" fill="url(#s15-cpB)"/>
+    </g></g>
+  </svg>
+  <div class="s15-skin">SKIN: CLASSIC</div>
+
+  <!-- ratings -->
+  <div class="s15-panel s15-ratings"><div class="s15-in">
+    <div class="s15-ph">Champion Ratings</div>
+    <div class="s15-rows">
+      <div class="s15-row s15-sig"><div class="s15-rl"><span class="s15-lab">Problem Solving</span><span class="s15-tag s15-tag-sig">SIGNATURE</span><span class="s15-val">95</span></div><div class="s15-bar"><i style="width:95%"></i></div></div>
+      <div class="s15-row s15-sig"><div class="s15-rl"><span class="s15-lab">Curiosity</span><span class="s15-tag s15-tag-sig">SIGNATURE</span><span class="s15-val">95</span></div><div class="s15-bar"><i style="width:95%"></i></div></div>
+      <div class="s15-row"><div class="s15-rl"><span class="s15-lab">Catalog and Commerce Data</span><span class="s15-val">90</span></div><div class="s15-bar"><i style="width:90%"></i></div></div>
+      <div class="s15-row"><div class="s15-rl"><span class="s15-lab">Product Sense</span><span class="s15-val">88</span></div><div class="s15-bar"><i style="width:88%"></i></div></div>
+      <div class="s15-row"><div class="s15-rl"><span class="s15-lab">Data-Driven Decisions</span><span class="s15-val">88</span></div><div class="s15-bar"><i style="width:88%"></i></div></div>
+      <div class="s15-row"><div class="s15-rl"><span class="s15-lab">AI Product Building</span><span class="s15-val">85</span></div><div class="s15-bar"><i style="width:85%"></i></div></div>
+      <div class="s15-row"><div class="s15-rl"><span class="s15-lab">Partner and Stakeholder Leadership</span><span class="s15-val">75</span></div><div class="s15-bar"><i style="width:75%"></i></div></div>
+      <div class="s15-row"><div class="s15-rl"><span class="s15-lab">Go-to-Market</span><span class="s15-val">72</span></div><div class="s15-bar"><i style="width:72%"></i></div></div>
+      <div class="s15-row s15-lvl"><div class="s15-rl"><span class="s15-lab">Evals at Scale</span><span class="s15-tag s15-tag-up">&#9650; LEVELLING UP</span><span class="s15-val">60</span></div><div class="s15-bar"><span class="s15-ghost"></span><i style="width:60%"></i></div></div>
+      <div class="s15-row s15-se"><div class="s15-rl"><span class="s15-lab">Software Engineering</span><span class="s15-tag s15-tag-self">self-taught</span><span class="s15-val">40</span></div><div class="s15-bar"><i style="width:40%"></i></div></div>
+    </div>
+  </div></div>
+
+  <!-- abilities -->
+  <div class="s15-panel s15-abil"><div class="s15-in">
+    <div class="s15-ph">Abilities</div>
+    <div class="s15-keys">
+      <div class="s15-key"><svg viewBox="0 0 84 92"><path d="M42 4 L76 23 L76 61 L42 80 L8 61 L8 23 Z" fill="#132559" stroke="#45b8ff" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="38" r="12" fill="none" stroke="#e6edff" stroke-width="4"/><path d="M47 47 L58 58" fill="none" stroke="#e6edff" stroke-width="5" stroke-linecap="round"/><path d="M30 70 L54 70 L58 90 L26 90 Z" fill="#45b8ff"/><text x="42" y="87" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="20" fill="#06142e">Q</text></svg><span class="s15-kn">Ask Why</span></div>
+      <div class="s15-key"><svg viewBox="0 0 84 92"><path d="M42 4 L76 23 L76 61 L42 80 L8 61 L8 23 Z" fill="#132559" stroke="#1fd3bd" stroke-width="3" stroke-linejoin="round"/><path d="M26 34 L42 26 L58 34 L58 52 L42 60 L26 52 Z" fill="none" stroke="#e6edff" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 34 L42 42 L58 34 M42 42 L42 60" fill="none" stroke="#e6edff" stroke-width="3" stroke-linejoin="round"/><path d="M30 70 L54 70 L58 90 L26 90 Z" fill="#1fd3bd"/><text x="42" y="87" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="20" fill="#04201c">W</text></svg><span class="s15-kn">Ship It</span></div>
+      <div class="s15-key"><svg viewBox="0 0 84 92"><path d="M42 4 L76 23 L76 61 L42 80 L8 61 L8 23 Z" fill="#132559" stroke="#79dd5c" stroke-width="3" stroke-linejoin="round"/><path d="M24 30 L60 30 M24 42 L60 42 M24 54 L60 54" fill="none" stroke="#e6edff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="30" r="4.5" fill="#79dd5c"/><circle cx="32" cy="42" r="4.5" fill="#79dd5c"/><circle cx="32" cy="54" r="4.5" fill="#79dd5c"/><path d="M30 70 L54 70 L58 90 L26 90 Z" fill="#79dd5c"/><text x="42" y="87" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="20" fill="#0b2406">E</text></svg><span class="s15-kn">Align</span></div>
+      <div class="s15-key s15-ult"><svg viewBox="0 0 84 92"><path class="s15-ultglow" d="M42 0 L80 21 L80 63 L42 84 L4 63 L4 21 Z" fill="#ffc83d" fill-opacity=".35"/><path d="M42 4 L76 23 L76 61 L42 80 L8 61 L8 23 Z" fill="#3a2a07" stroke="#ffc83d" stroke-width="3.5" stroke-linejoin="round"/><path d="M42 20 C50 28 54 38 52 50 L32 50 C30 38 34 28 42 20 Z" fill="#ffe594" stroke="#ffc83d" stroke-width="2" stroke-linejoin="round"/><circle cx="42" cy="36" r="4" fill="#3a2a07"/><path d="M32 46 L26 56 L34 54 Z M52 46 L58 56 L50 54 Z" fill="#ffc83d"/><path d="M37 54 C38 60 40 64 42 66 C44 64 46 60 47 54 Z" fill="#ff6f5e"/><path d="M30 70 L54 70 L58 90 L26 90 Z" fill="#ffc83d"/><text x="42" y="87" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="20" fill="#1a1300">R</text></svg><span class="s15-kn">Launch</span></div>
+    </div>
+  </div></div>
+
+  <!-- core item -->
+  <div class="s15-panel s15-core"><div class="s15-in">
+    <div class="s15-ph">Core Item</div>
+    <div class="s15-ctitle"><span class="s15-cname">The Living Catalog</span><span class="s15-crank">TIER V</span></div>
+    <svg class="s15-cart" viewBox="0 0 432 146">
+      <path d="M216 73 L70 30 M216 73 L70 116 M216 73 L362 30 M216 73 L362 116 M70 30 L70 116 M362 30 L362 116 M70 30 L20 73 M70 116 L20 73 M362 30 L412 73 M362 116 L412 73" fill="none" stroke="#ffc83d" stroke-opacity=".7" stroke-width="2"/>
+      <circle cx="20" cy="73" r="6" fill="#1fd3bd"/><circle cx="412" cy="73" r="6" fill="#1fd3bd"/>
+      <g fill="#10204f" stroke="#45b8ff" stroke-width="2">
+        <rect x="46" y="12" width="48" height="36" rx="3"/><rect x="46" y="98" width="48" height="36" rx="3"/>
+        <rect x="338" y="12" width="48" height="36" rx="3"/><rect x="338" y="98" width="48" height="36" rx="3"/>
+      </g>
+      <g fill="#45b8ff">
+        <rect x="52" y="20" width="30" height="4"/><rect x="52" y="30" width="22" height="4"/><rect x="52" y="38" width="26" height="4"/>
+        <rect x="52" y="106" width="30" height="4"/><rect x="52" y="116" width="22" height="4"/><rect x="52" y="124" width="26" height="4"/>
+        <rect x="344" y="20" width="30" height="4"/><rect x="344" y="30" width="22" height="4"/><rect x="344" y="38" width="26" height="4"/>
+        <rect x="344" y="106" width="30" height="4"/><rect x="344" y="116" width="22" height="4"/><rect x="344" y="124" width="26" height="4"/>
+      </g>
+      <rect x="146" y="4" width="140" height="138" rx="6" fill="#0d1a48" stroke="#ffc83d" stroke-width="3"/>
+      <rect x="146" y="4" width="140" height="28" rx="6" fill="#ffc83d"/>
+      <rect x="146" y="24" width="140" height="8" fill="#ffc83d"/>
+      <rect x="158" y="12" width="46" height="10" rx="2" fill="#3a2a07"/>
+      <path d="M266 10 L274 17 L266 24 L258 17 Z" fill="#3a2a07"/>
+      <g fill="#1fd3bd"><rect x="158" y="44" width="10" height="10" rx="2"/><rect x="158" y="68" width="10" height="10" rx="2"/><rect x="158" y="92" width="10" height="10" rx="2"/><rect x="158" y="116" width="10" height="10" rx="2"/></g>
+      <g fill="#aebbe4"><rect x="176" y="46" width="40" height="6" rx="2"/><rect x="176" y="70" width="32" height="6" rx="2"/><rect x="176" y="94" width="44" height="6" rx="2"/><rect x="176" y="118" width="28" height="6" rx="2"/></g>
+      <g fill="#45b8ff"><rect x="228" y="46" width="46" height="6" rx="2"/><rect x="228" y="70" width="38" height="6" rx="2"/><rect x="228" y="94" width="42" height="6" rx="2"/><rect x="228" y="118" width="30" height="6" rx="2"/></g>
+    </svg>
+    <div class="s15-path">
+      <div class="s15-step"><svg viewBox="0 0 58 46"><rect x="17" y="8" width="24" height="30" rx="2" fill="#10204f" stroke="#aebbe4" stroke-width="2"/></svg><span>I</span></div>
+      <div class="s15-arrow">&#9656;</div>
+      <div class="s15-step"><svg viewBox="0 0 58 46"><rect x="17" y="8" width="24" height="30" rx="2" fill="#10204f" stroke="#45b8ff" stroke-width="2"/><rect x="21" y="15" width="16" height="3" fill="#45b8ff"/><rect x="21" y="22" width="12" height="3" fill="#45b8ff"/><rect x="21" y="29" width="14" height="3" fill="#45b8ff"/></svg><span>II</span></div>
+      <div class="s15-arrow">&#9656;</div>
+      <div class="s15-step"><svg viewBox="0 0 58 46"><path d="M22 23 L36 23" fill="none" stroke="#ffc83d" stroke-width="2"/><rect x="4" y="10" width="18" height="26" rx="2" fill="#10204f" stroke="#45b8ff" stroke-width="2"/><rect x="36" y="10" width="18" height="26" rx="2" fill="#10204f" stroke="#45b8ff" stroke-width="2"/></svg><span>III</span></div>
+      <div class="s15-arrow">&#9656;</div>
+      <div class="s15-step"><svg viewBox="0 0 58 46"><path d="M18 12 L40 12 M18 34 L40 34 M14 16 L14 30 M44 16 L44 30" fill="none" stroke="#ffc83d" stroke-width="2"/><g fill="#10204f" stroke="#1fd3bd" stroke-width="2"><rect x="6" y="4" width="16" height="16" rx="2"/><rect x="36" y="4" width="16" height="16" rx="2"/><rect x="6" y="26" width="16" height="16" rx="2"/><rect x="36" y="26" width="16" height="16" rx="2"/></g></svg><span>IV</span></div>
+      <div class="s15-arrow">&#9656;</div>
+      <div class="s15-step s15-top"><svg viewBox="0 0 58 46"><path d="M29 23 L8 8 M29 23 L50 8 M29 23 L8 38 M29 23 L50 38 M8 8 L8 38 M50 8 L50 38" fill="none" stroke="#ffc83d" stroke-width="2"/><g fill="#10204f" stroke="#45b8ff" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="44" y="2" width="12" height="12" rx="2"/><rect x="2" y="32" width="12" height="12" rx="2"/><rect x="44" y="32" width="12" height="12" rx="2"/></g><rect x="20" y="12" width="18" height="22" rx="2" fill="#ffc83d"/></svg><span>V</span></div>
+    </div>
+  </div></div>
+
+  <!-- raid boss -->
+  <div class="s15-panel s15-boss"><div class="s15-in">
+    <svg class="s15-bsil" viewBox="0 0 112 128">
+      <path d="M6 126 L6 40 M20 126 L20 34 M92 126 L92 34 M106 126 L106 40" fill="none" stroke="#3b2348" stroke-width="5" stroke-linecap="round"/>
+      <path d="M56 10 C40 10 30 22 30 36 L30 50 C22 54 14 64 14 80 L14 126 L98 126 L98 80 C98 64 90 54 82 50 L82 36 C82 22 72 10 56 10 Z" fill="#050817" stroke="#ff6f5e" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M56 2 L56 10 M48 4 L56 10 L64 4" fill="none" stroke="#ff6f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M38 34 C46 30 66 30 74 34 L72 40 C64 37 48 37 40 40 Z" fill="#ff6f5e"/>
+      <path d="M30 70 L82 70 M30 86 L82 86 M30 102 L82 102 M42 62 L42 126 M56 62 L56 126 M70 62 L70 126" fill="none" stroke="#ff6f5e" stroke-opacity=".55" stroke-width="2"/>
+      <circle cx="56" cy="94" r="7" fill="#ff6f5e"/>
+    </svg>
+    <div class="s15-bbody">
+      <span class="s15-btag">RAID BOSS</span>
+      <div class="s15-bname">The Agent at the Gate</div>
+      <div class="s15-hp"><i></i></div>
+      <div class="s15-hpl"><span>HP</span><span>88%</span></div>
+    </div>
+  </div></div>
+
+  <!-- trophy -->
+  <div class="s15-panel s15-troph"><div class="s15-in">
+    <svg viewBox="0 0 70 78"><path d="M18 6 L52 6 L52 28 C52 40 44 48 35 48 C26 48 18 40 18 28 Z" fill="#ffc83d" stroke="#ffe594" stroke-width="2" stroke-linejoin="round"/><path d="M18 12 C6 12 6 30 20 34 M52 12 C64 12 64 30 50 34" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/><path d="M30 48 L40 48 L42 60 L28 60 Z" fill="#e2a215"/><path d="M20 60 L50 60 L54 72 L16 72 Z" fill="#e2a215" stroke="#ffe594" stroke-width="1.5" stroke-linejoin="round"/><path d="M35 14 L39 24 L35 34 L31 24 Z" fill="#fff6d6"/></svg>
+    <div><div class="s15-tl">TROPHY</div><div class="s15-tt">Launched a $XXM+ product from zero</div></div>
+  </div></div>
+</section>

@@ -47,6 +47,12 @@ for key, slug, letter, name, rec, what, plus, minus in opts:
     <div class="frame">{src}</div>
   </article>""")
 
+by = {}
+for f in fonts:
+    name = f.split(":")[0]
+    if name not in by or len(f) > len(by[name]):
+        by[name] = f
+fonts = list(by.values())
 head = (here / "_head.html").read_text()
 head = head.replace("__FONTS__", "&".join("family=" + f for f in fonts))
 head = head.replace("<title>Whoami Style Options</title>", "<title>Whoami Style Round Two</title>")

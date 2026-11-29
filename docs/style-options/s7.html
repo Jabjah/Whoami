@@ -1,0 +1,622 @@
+<!-- fonts: Bangers | Archivo:wdth,wght@62..125,500..900 -->
+<style>
+.s7{
+  --ink:#14203F; --sky:#5EC4FF; --teal:#CFF6EE; --sun:#FFC93C; --sunD:#F29B1F;
+  --coral:#F2553F; --coralD:#C23A2C; --leaf:#3DBA5C; --leafD:#258A40;
+  --blue:#2F6FE0; --blueD:#1E479C; --vio:#5A3FA6; --vioD:#2E1C66; --paper:#FFFDF4;
+  width:1600px; height:900px; position:relative; overflow:hidden;
+  color:var(--ink); font-family:'Archivo', 'Arial Narrow', sans-serif;
+  background:
+    radial-gradient(circle, rgba(255,255,255,.32) 1.6px, transparent 1.8px) 0 0/12px 12px,
+    linear-gradient(180deg, #4FB9FA 0%, #8ED9FF 42%, #CFF6EE 100%);
+}
+.s7 .s7-bg{position:absolute; left:0; top:0; width:1600px; height:900px; display:block;}
+
+/* HUD */
+.s7 .s7-hud{position:absolute; left:0; top:0; width:1600px; height:56px; box-sizing:border-box; padding:0 26px;
+  display:flex; align-items:center; gap:22px; background:var(--ink); color:#FFFFFF; border-bottom:4px solid var(--sun); z-index:5;}
+.s7 .s7-lv{font-family:'Bangers', cursive; font-size:32px; letter-spacing:1px; line-height:1; color:var(--ink); background:var(--sun);
+  padding:5px 16px 3px; border:3px solid #FFFFFF; border-radius:6px; transform:skewX(-10deg); box-shadow:4px 4px 0 var(--coral);}
+.s7 .s7-hlab{font-size:20px; font-weight:800; font-stretch:80%; letter-spacing:1.5px; text-transform:uppercase; color:#BFE9FF;}
+.s7 .s7-pips{display:flex; align-items:center; gap:9px;}
+.s7 .s7-pip{width:18px; height:18px; border-radius:50%; border:3px solid #FFFFFF; box-sizing:border-box; background:transparent;}
+.s7 .s7-pip--done{background:var(--sun); border-color:var(--sun);}
+.s7 .s7-pip--on{width:28px; height:28px; background:var(--coral); border-color:#FFFFFF; box-shadow:0 0 0 4px rgba(242,85,63,.45);
+  animation:s7-ping 1.4s ease-out 4;}
+.s7 .s7-hspace{flex:1;}
+.s7 .s7-htitle{font-family:'Bangers', cursive; font-size:28px; letter-spacing:3px; color:var(--sun);}
+.s7 .s7-hcat{display:flex; align-items:center; gap:10px; font-size:20px; font-weight:800; font-stretch:80%; letter-spacing:1px; text-transform:uppercase;}
+.s7 .s7-hcat svg{width:48px; height:34px; display:block;}
+
+/* Identity */
+.s7 .s7-id{position:absolute; left:34px; top:72px; transform:rotate(-2deg); transform-origin:left top; z-index:3;}
+.s7 .s7-name{margin:0; font-family:'Bangers', cursive; font-weight:400; font-size:86px; line-height:1; letter-spacing:2px; color:#FFFFFF;
+  text-shadow:3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink), 2px 2px 0 var(--ink), -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 8px 8px 0 var(--coral), 10px 10px 0 var(--ink);}
+.s7 .s7-cap{display:inline-block; margin-top:12px; background:var(--sun); color:var(--ink); border:3px solid var(--ink);
+  padding:6px 16px; font-size:24px; font-weight:800; font-stretch:85%; box-shadow:5px 5px 0 var(--ink); transform:rotate(1deg);}
+
+/* SFX burst */
+.s7 .s7-burst{position:absolute; left:606px; top:70px; width:264px; height:180px; z-index:3; transform:rotate(-6deg);
+  animation:s7-pop .7s cubic-bezier(.3,1.7,.5,1) .15s both;}
+.s7 .s7-sfx{font-family:'Bangers', cursive;}
+
+/* Hero */
+.s7 .s7-hero{position:absolute; left:96px; top:160px; width:576px; height:672px; z-index:2; overflow:visible;}
+.s7 .s7-cape{transform-box:view-box; transform-origin:262px 300px; animation:s7-flutter 1.5s ease-in-out 3 both;}
+.s7 .s7-glowc{transform-box:fill-box; transform-origin:center; animation:s7-glow 1.6s ease-in-out 6 alternate;}
+
+/* Trophy */
+.s7 .s7-trophy{position:absolute; left:600px; top:758px; width:268px; height:108px; box-sizing:border-box; z-index:4;
+  display:flex; align-items:center; gap:10px; padding:6px 12px 6px 8px; background:var(--sun); border:4px solid var(--ink);
+  box-shadow:0 0 0 7px #FFFFFF, 9px 9px 0 7px rgba(20,32,63,.4); transform:rotate(2deg);}
+.s7 .s7-trophy svg{width:60px; height:74px; flex:none; display:block;}
+.s7 .s7-tk{font-family:'Bangers', cursive; font-size:24px; letter-spacing:1.5px; color:var(--coralD); line-height:1;}
+.s7 .s7-tt{font-size:20px; font-weight:800; font-stretch:80%; line-height:1.1; color:var(--ink); margin-top:2px;}
+
+/* Panels */
+.s7 .s7-panel{position:absolute; box-sizing:border-box; border:4px solid var(--ink); z-index:4;
+  box-shadow:0 0 0 8px #FFFFFF, 10px 10px 0 8px rgba(20,32,63,.42); overflow:hidden;}
+.s7 .s7-grid{left:888px; top:78px; width:664px; height:528px; transform:rotate(-1deg); background:var(--paper);}
+.s7 .s7-ph{display:flex; align-items:center; justify-content:space-between; height:50px; box-sizing:border-box; padding:0 18px;
+  background:var(--ink); color:var(--sun);}
+.s7 .s7-pt{font-family:'Bangers', cursive; font-size:34px; letter-spacing:2px; line-height:1;}
+.s7 .s7-leg{display:flex; align-items:center; gap:8px; color:#FFFFFF; font-size:20px; font-weight:800; font-stretch:80%; letter-spacing:1px; text-transform:uppercase;}
+.s7 .s7-leg svg{width:24px; height:24px; display:block;}
+.s7 .s7-rows{padding:7px 14px 0;}
+.s7 .s7-row{display:grid; grid-template-columns:300px 1fr 58px; column-gap:12px; align-items:center; height:42px; padding:0 8px; margin-bottom:4px; border-radius:6px;}
+.s7 .s7-row--sig{background:linear-gradient(90deg, #FFE27A 0%, #FFF3C4 100%); box-shadow:inset 0 0 0 3px var(--ink);}
+.s7 .s7-lbl{display:flex; align-items:center; gap:8px; font-size:21px; font-weight:800; font-stretch:78%; white-space:nowrap; line-height:1;}
+.s7 .s7-star{width:24px; height:24px; flex:none; display:block;}
+.s7 .s7-tag{display:inline-block; font-size:20px; font-weight:900; font-stretch:70%; letter-spacing:.5px; line-height:1; padding:3px 7px 2px;
+  border-radius:4px; color:#FFFFFF; background:var(--leafD); border:2px solid var(--ink); transform:rotate(-2deg);}
+.s7 .s7-bar{position:relative; display:block; height:26px; border:3px solid var(--ink); border-radius:5px; background:#E2F3F7; box-shadow:3px 3px 0 var(--ink);}
+.s7 .s7-bar::after{content:""; position:absolute; left:0; top:0; right:0; bottom:0; border-radius:2px; pointer-events:none;
+  background:repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), rgba(20,32,63,.32) calc(10% - 2px) 10%);}
+.s7 .s7-fill{position:absolute; left:0; top:0; bottom:0; width:var(--v); box-sizing:border-box; border-right:3px solid var(--ink);
+  background:radial-gradient(circle, rgba(20,32,63,.22) 1.1px, transparent 1.3px) 0 0/6px 6px, linear-gradient(180deg, #4F8FF0 0%, var(--blue) 55%, var(--blueD) 100%);
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.4); transform-origin:left center; animation:s7-fill .85s cubic-bezier(.2,.9,.3,1.08) var(--d) both;}
+.s7 .s7-row--sig .s7-fill{background:radial-gradient(circle, rgba(20,32,63,.22) 1.1px, transparent 1.3px) 0 0/6px 6px, linear-gradient(180deg, #FF8466 0%, var(--coral) 55%, var(--coralD) 100%);}
+.s7 .s7-row--up .s7-fill{background:radial-gradient(circle, rgba(20,32,63,.2) 1.1px, transparent 1.3px) 0 0/6px 6px, linear-gradient(180deg, #6BD486 0%, var(--leaf) 55%, var(--leafD) 100%);}
+.s7 .s7-ghost{position:absolute; left:60%; top:0; bottom:0; width:10%; box-sizing:border-box; border-right:3px dashed var(--ink);
+  background:repeating-linear-gradient(-45deg, var(--leaf) 0 5px, #C9F2D3 5px 10px); background-size:14px 14px; animation:s7-stripe .7s linear infinite;}
+.s7 .s7-up{position:absolute; left:calc(70% + 4px); top:-7px; width:30px; height:34px; z-index:2; animation:s7-bob .8s ease-in-out infinite alternate;}
+.s7 .s7-self{position:absolute; left:calc(40% + 12px); top:-1px; z-index:2; font-size:20px; font-weight:800; font-style:italic; font-stretch:80%; line-height:20px;
+  padding:0 9px 1px; color:var(--ink); background:#FFFFFF; border:2px dashed var(--ink); border-radius:12px; transform:rotate(-2deg);}
+.s7 .s7-val{font-family:'Bangers', cursive; font-size:34px; line-height:1; text-align:right; letter-spacing:1px;}
+.s7 .s7-row--sig .s7-val{color:var(--coral); text-shadow:2px 2px 0 var(--ink); font-size:38px;}
+
+/* Catalog panel */
+.s7 .s7-cat{left:888px; top:632px; width:364px; height:236px; transform:rotate(1.2deg); background:#FFFFFF;}
+.s7 .s7-ch{display:flex; align-items:center; justify-content:space-between; height:40px; box-sizing:border-box; padding:0 12px; background:var(--leafD); color:#FFFFFF;}
+.s7 .s7-ct{font-family:'Bangers', cursive; font-size:28px; letter-spacing:1.5px; line-height:1; text-shadow:2px 2px 0 var(--ink);}
+.s7 .s7-tier{font-family:'Bangers', cursive; font-size:22px; letter-spacing:1px; color:var(--ink); background:var(--sun); border:2px solid var(--ink); padding:2px 9px 0; border-radius:4px; transform:rotate(2deg);}
+.s7 .s7-cbig{display:block; width:356px; height:110px; background:radial-gradient(ellipse at 50% 55%, #FFF1B0 0%, #E9FBF6 70%);}
+.s7 .s7-strip{display:flex; align-items:flex-end; justify-content:space-between; height:74px; box-sizing:border-box; padding:4px 10px 6px; border-top:3px solid var(--ink); background:#EAF7FB;}
+.s7 .s7-t{display:flex; flex-direction:column; align-items:center; gap:1px;}
+.s7 .s7-t svg{width:46px; height:38px; display:block;}
+.s7 .s7-tn{font-family:'Bangers', cursive; font-size:22px; line-height:1; letter-spacing:1px; color:var(--ink);}
+.s7 .s7-t--max svg{background:var(--sun); border:2px solid var(--ink); border-radius:6px; box-shadow:2px 2px 0 var(--ink);}
+.s7 .s7-t--max .s7-tn{color:var(--coralD);}
+.s7 .s7-arrow{width:14px; height:14px; display:block; margin-bottom:34px;}
+
+/* Villain */
+.s7 .s7-vil{left:1272px; top:632px; width:288px; height:236px; transform:rotate(-1.6deg); background:linear-gradient(180deg, #3B2680 0%, var(--vio) 100%);}
+.s7 .s7-vsvg{display:block; width:280px; height:168px;}
+.s7 .s7-vtag{position:absolute; left:8px; top:8px; font-family:'Bangers', cursive; font-size:22px; letter-spacing:2px; line-height:1;
+  color:#FFFFFF; background:var(--coral); border:2px solid var(--ink); padding:3px 9px 1px; transform:rotate(-3deg);}
+.s7 .s7-vname{height:60px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; background:var(--ink); border-top:3px solid #A88BFF;
+  font-family:'Bangers', cursive; font-size:27px; letter-spacing:1px; color:#FFFFFF; white-space:nowrap; line-height:1;}
+
+@keyframes s7-fill{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@keyframes s7-pop{0%{transform:scale(.2) rotate(-30deg); opacity:0;}100%{transform:rotate(-6deg); opacity:1;}}
+@keyframes s7-flutter{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-4deg) skewY(2deg);}}
+@keyframes s7-glow{from{transform:scale(.92); opacity:.8;}to{transform:scale(1.08); opacity:1;}}
+@keyframes s7-ping{0%{box-shadow:0 0 0 0 rgba(242,85,63,.75);}100%{box-shadow:0 0 0 12px rgba(242,85,63,0);}}
+@keyframes s7-stripe{from{background-position:0 0;}to{background-position:14px 0;}}
+@keyframes s7-bob{from{transform:translateY(2px);}to{transform:translateY(-4px);}}
+@media (prefers-reduced-motion: reduce){
+  .s7 .s7-burst, .s7 .s7-fill, .s7 .s7-cape, .s7 .s7-glowc, .s7 .s7-pip--on, .s7 .s7-ghost, .s7 .s7-up{animation:none !important;}
+}
+</style>
+<section class="s7">
+  <svg class="s7-bg" viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true">
+    <defs>
+      <pattern id="s7-shelf" width="34" height="30" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="34" height="30" fill="#FFFFFF" fill-opacity="0"/>
+        <rect x="4" y="6" width="11" height="18" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-opacity=".45" stroke-width="1.5"/>
+        <rect x="6" y="8" width="7" height="6" fill="#FF9A85"/>
+        <rect x="19" y="10" width="11" height="14" rx="2" fill="#FFE58A" stroke="#14203F" stroke-opacity=".45" stroke-width="1.5"/>
+        <rect x="0" y="25" width="34" height="3" fill="#14203F" fill-opacity=".35"/>
+      </pattern>
+      <pattern id="s7-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="7" height="7" fill="#FFFFFF" fill-opacity="0"/>
+        <circle cx="3.5" cy="3.5" r="1.6" fill="#14203F" fill-opacity=".38"/>
+      </pattern>
+    </defs>
+    <!-- clouds -->
+    <path d="M40 330 C18 330 18 300 46 298 C50 270 96 268 104 290 C120 276 150 286 148 308 C170 310 170 334 148 334 Z" fill="#FFFFFF" stroke="#14203F" stroke-width="3" stroke-opacity=".6"/>
+    <path d="M690 300 C672 300 672 276 694 274 C698 252 734 250 742 268 C756 258 780 266 778 284 C796 286 796 306 778 306 Z" fill="#FFFFFF" stroke="#14203F" stroke-width="3" stroke-opacity=".6"/>
+    <path d="M1150 70 C1130 70 1130 44 1156 42 C1160 18 1200 16 1208 36 C1222 26 1248 34 1246 52 C1264 54 1264 74 1246 74 Z" fill="#FFFFFF" stroke="#14203F" stroke-width="3" stroke-opacity=".6"/>
+    <!-- far skyline of shelf towers -->
+    <g stroke="#14203F" stroke-opacity=".45" stroke-width="3">
+      <rect x="0" y="540" width="96" height="272" fill="#92D4EA"/>
+      <rect x="90" y="470" width="84" height="342" fill="#86CDE6"/>
+      <rect x="186" y="520" width="110" height="292" fill="#92D4EA"/>
+      <rect x="310" y="430" width="78" height="382" fill="#86CDE6"/>
+      <rect x="400" y="505" width="104" height="307" fill="#92D4EA"/>
+      <rect x="520" y="410" width="96" height="402" fill="#86CDE6"/>
+      <rect x="630" y="470" width="120" height="342" fill="#92D4EA"/>
+      <rect x="764" y="370" width="100" height="442" fill="#86CDE6"/>
+      <rect x="880" y="450" width="110" height="362" fill="#92D4EA"/>
+      <rect x="1004" y="392" width="92" height="420" fill="#86CDE6"/>
+      <rect x="1110" y="462" width="130" height="350" fill="#92D4EA"/>
+      <rect x="1254" y="404" width="96" height="408" fill="#86CDE6"/>
+      <rect x="1362" y="470" width="116" height="342" fill="#92D4EA"/>
+      <rect x="1490" y="420" width="110" height="392" fill="#86CDE6"/>
+    </g>
+    <g>
+      <rect x="8" y="556" width="80" height="250" fill="url(#s7-shelf)"/>
+      <rect x="98" y="486" width="68" height="320" fill="url(#s7-shelf)"/>
+      <rect x="196" y="536" width="92" height="270" fill="url(#s7-shelf)"/>
+      <rect x="318" y="446" width="62" height="360" fill="url(#s7-shelf)"/>
+      <rect x="410" y="520" width="86" height="286" fill="url(#s7-shelf)"/>
+      <rect x="528" y="426" width="80" height="380" fill="url(#s7-shelf)"/>
+      <rect x="640" y="486" width="102" height="320" fill="url(#s7-shelf)"/>
+      <rect x="772" y="386" width="84" height="420" fill="url(#s7-shelf)"/>
+      <rect x="890" y="466" width="92" height="340" fill="url(#s7-shelf)"/>
+      <rect x="1012" y="408" width="76" height="398" fill="url(#s7-shelf)"/>
+      <rect x="1120" y="478" width="112" height="328" fill="url(#s7-shelf)"/>
+      <rect x="1262" y="420" width="80" height="386" fill="url(#s7-shelf)"/>
+      <rect x="1372" y="486" width="98" height="320" fill="url(#s7-shelf)"/>
+      <rect x="1500" y="436" width="92" height="370" fill="url(#s7-shelf)"/>
+    </g>
+    <!-- rooftop product-card billboards -->
+    <g stroke="#14203F" stroke-width="3" stroke-opacity=".6">
+      <rect x="548" y="410" width="4" height="0" fill="#14203F"/>
+      <line x1="556" y1="410" x2="556" y2="392" fill="none"/>
+      <line x1="580" y1="410" x2="580" y2="392" fill="none"/>
+      <rect x="538" y="336" width="60" height="58" rx="5" fill="#FFFFFF"/>
+      <rect x="546" y="344" width="44" height="20" fill="#FFC93C"/>
+      <rect x="546" y="370" width="34" height="5" fill="#F2553F"/>
+      <rect x="546" y="380" width="24" height="5" fill="#3DBA5C"/>
+      <line x1="790" y1="370" x2="790" y2="330" fill="none"/>
+      <circle cx="790" cy="326" r="6" fill="#F2553F"/>
+      <line x1="349" y1="430" x2="349" y2="396" fill="none"/>
+      <circle cx="349" cy="392" r="5" fill="#FFC93C"/>
+    </g>
+    <!-- energy slash -->
+    <polygon points="0,700 1600,70 1600,190 0,840" fill="#FFE36A" fill-opacity=".9"/>
+    <polygon points="0,752 1600,112 1600,146 0,790" fill="#FFFFFF"/>
+    <polyline points="0,700 1600,70" fill="none" stroke="#14203F" stroke-width="3" stroke-opacity=".5"/>
+    <polyline points="0,840 1600,190" fill="none" stroke="#14203F" stroke-width="3" stroke-opacity=".5"/>
+    <!-- near skyline -->
+    <g stroke="#14203F" stroke-opacity=".7" stroke-width="3">
+      <rect x="0" y="650" width="128" height="162" fill="#E4F9FF"/>
+      <rect x="138" y="700" width="110" height="112" fill="#D2F2FA"/>
+      <rect x="600" y="660" width="150" height="152" fill="#E4F9FF"/>
+      <rect x="760" y="706" width="110" height="106" fill="#D2F2FA"/>
+      <rect x="1090" y="650" width="150" height="162" fill="#E4F9FF"/>
+      <rect x="1400" y="690" width="200" height="122" fill="#D2F2FA"/>
+    </g>
+    <g>
+      <rect x="10" y="666" width="108" height="140" fill="url(#s7-shelf)"/>
+      <rect x="148" y="714" width="90" height="92" fill="url(#s7-shelf)"/>
+      <rect x="610" y="676" width="130" height="130" fill="url(#s7-shelf)"/>
+      <rect x="770" y="720" width="90" height="86" fill="url(#s7-shelf)"/>
+    </g>
+    <!-- speed lines -->
+    <g fill-opacity=".6">
+      <polygon points="210,340 0,150 0,196" fill="#FFFFFF"/>
+      <polygon points="190,420 0,330 0,356" fill="#FFFFFF"/>
+      <polygon points="200,520 0,560 0,590" fill="#FFFFFF"/>
+      <polygon points="230,610 0,830 0,872" fill="#FFFFFF"/>
+      <polygon points="270,270 70,0 112,0" fill="#FFFFFF"/>
+      <polygon points="350,250 290,56 314,56" fill="#FFFFFF"/>
+      <polygon points="560,330 880,120 880,146" fill="#FFFFFF"/>
+      <polygon points="600,470 880,420 880,446" fill="#FFFFFF"/>
+      <polygon points="590,600 880,690 880,724" fill="#FFFFFF"/>
+    </g>
+    <!-- street -->
+    <rect x="0" y="808" width="1600" height="92" fill="#86DCC9"/>
+    <rect x="0" y="806" width="1600" height="5" fill="#14203F" fill-opacity=".75"/>
+    <rect x="0" y="852" width="1600" height="92" fill="#6FCDB8"/>
+    <rect x="40" y="836" width="60" height="6" fill="#FFFFFF" fill-opacity=".8"/>
+    <rect x="300" y="838" width="60" height="6" fill="#FFFFFF" fill-opacity=".8"/>
+  </svg>
+
+  <header class="s7-hud">
+    <span class="s7-lv">LV 36</span>
+    <span class="s7-hlab">Chapter 2 / 9</span>
+    <span class="s7-pips">
+      <span class="s7-pip s7-pip--done"></span>
+      <span class="s7-pip s7-pip--on"></span>
+      <span class="s7-pip"></span><span class="s7-pip"></span><span class="s7-pip"></span><span class="s7-pip"></span><span class="s7-pip"></span><span class="s7-pip"></span><span class="s7-pip"></span>
+    </span>
+    <span class="s7-hspace"></span>
+    <span class="s7-htitle">CHARACTER SHEET</span>
+    <span class="s7-hspace"></span>
+    <span class="s7-hcat">
+      <svg viewBox="0 0 48 34" aria-hidden="true">
+        <line x1="14" y1="17" x2="36" y2="9" stroke="#3DBA5C" stroke-width="3" fill="none"/>
+        <line x1="14" y1="17" x2="36" y2="26" stroke="#3DBA5C" stroke-width="3" fill="none"/>
+        <rect x="3" y="4" width="20" height="26" rx="3" fill="#FFFFFF" stroke="#FFC93C" stroke-width="2.5"/>
+        <rect x="6" y="7" width="14" height="8" fill="#FFC93C"/>
+        <rect x="6" y="18" width="12" height="3" fill="#F2553F"/>
+        <rect x="6" y="24" width="9" height="3" fill="#3DBA5C"/>
+        <rect x="32" y="2" width="12" height="15" rx="2" fill="#FFFFFF"/>
+        <rect x="32" y="19" width="12" height="14" rx="2" fill="#FFFFFF"/>
+      </svg>
+      Catalog core &middot; Tier 5
+    </span>
+  </header>
+
+  <div class="s7-id">
+    <h1 class="s7-name">Brian Jolliffe</h1>
+    <div class="s7-cap">Product Manager &middot; Catalog, Commerce and AI</div>
+  </div>
+
+  <svg class="s7-burst" viewBox="0 0 270 184" aria-label="Level 36">
+    <polygon points="135,2 158,40 196,10 192,50 248,30 220,66 268,78 226,96 262,128 214,124 230,172 182,140 160,182 134,146 104,180 92,140 44,168 56,124 4,128 44,98 0,72 50,64 28,22 84,46 96,6 116,40" fill="#F2553F" stroke="#14203F" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="135,20 153,50 184,26 181,58 225,42 203,71 241,81 208,95 237,121 198,118 211,156 173,130 155,164 134,135 110,162 101,130 62,153 72,118 30,121 62,97 27,76 67,70 49,36 94,55 104,23 120,50" fill="#FFC93C" stroke="#14203F" stroke-width="3" stroke-linejoin="round"/>
+    <text class="s7-sfx" x="139" y="88" text-anchor="middle" font-size="44" fill="#14203F">LEVEL</text>
+    <text class="s7-sfx" x="135" y="84" text-anchor="middle" font-size="44" fill="#FFFFFF" stroke="#14203F" stroke-width="2.5" paint-order="stroke">LEVEL</text>
+    <text class="s7-sfx" x="141" y="148" text-anchor="middle" font-size="70" fill="#14203F">36!</text>
+    <text class="s7-sfx" x="136" y="143" text-anchor="middle" font-size="70" fill="#F2553F" stroke="#14203F" stroke-width="3" paint-order="stroke">36!</text>
+  </svg>
+
+  <svg class="s7-hero" viewBox="0 -60 600 700" aria-label="Hero in a three-point landing holding a glowing catalog crystal">
+    <defs>
+      <radialGradient id="s7-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+        <stop offset="35%" stop-color="#B8FFF4" stop-opacity=".9"/>
+        <stop offset="70%" stop-color="#FFE36A" stop-opacity=".45"/>
+        <stop offset="100%" stop-color="#FFE36A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="s7-crys" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E9FFFB"/>
+        <stop offset="55%" stop-color="#6FE3E0"/>
+        <stop offset="100%" stop-color="#2BB3C9"/>
+      </linearGradient>
+    </defs>
+    <g stroke="#14203F" stroke-linejoin="round" stroke-linecap="round">
+      <!-- ground impact -->
+      <ellipse cx="320" cy="624" rx="260" ry="24" fill="#14203F" fill-opacity=".22" stroke="none"/>
+      <ellipse cx="320" cy="620" rx="230" ry="18" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+      <path d="M300 624 L250 638 L196 632 L160 642" fill="none" stroke-width="4"/>
+      <path d="M350 624 L404 640 L470 634 L520 644" fill="none" stroke-width="4"/>
+      <path d="M318 626 L322 646" fill="none" stroke-width="3"/>
+      <!-- debris cards -->
+      <rect x="66" y="520" width="24" height="30" rx="3" fill="#FFFFFF" stroke-width="3" transform="rotate(-24 78 535)"/>
+      <rect x="70" y="524" width="16" height="8" fill="#FFC93C" stroke="none" transform="rotate(-24 78 535)"/>
+      <rect x="530" y="520" width="22" height="28" rx="3" fill="#FFFFFF" stroke-width="3" transform="rotate(20 541 534)"/>
+      <rect x="534" y="524" width="14" height="8" fill="#F2553F" stroke="none" transform="rotate(20 541 534)"/>
+      <rect x="560" y="440" width="18" height="22" rx="3" fill="#FFFFFF" stroke-width="3" transform="rotate(34 569 451)"/>
+      <rect x="30" y="420" width="18" height="22" rx="3" fill="#FFFFFF" stroke-width="3" transform="rotate(-30 39 431)"/>
+      <circle cx="110" cy="606" r="14" fill="#FFFFFF" stroke-width="3"/>
+      <circle cx="90" cy="612" r="10" fill="#FFFFFF" stroke-width="3"/>
+      <circle cx="540" cy="608" r="14" fill="#FFFFFF" stroke-width="3"/>
+      <circle cx="562" cy="614" r="9" fill="#FFFFFF" stroke-width="3"/>
+
+      <!-- crystal glow -->
+      <circle class="s7-glowc" cx="480" cy="8" r="92" fill="url(#s7-glow)" stroke="none"/>
+
+      <!-- cape -->
+      <g class="s7-cape">
+        <path d="M262 232 C200 214 140 170 70 96 L96 158 L28 150 L84 214 L14 238 L92 268 L40 318 C130 320 200 336 262 352 Z" fill="#FFC93C" stroke-width="5"/>
+        <path d="M262 262 C210 252 150 244 92 268 L40 318 C130 320 200 336 262 352 Z" fill="#F29B1F" stroke="none"/>
+        <path d="M262 262 C210 252 150 244 92 268 L40 318 C130 320 200 336 262 352 Z" fill="url(#s7-dots)" stroke="none"/>
+        <path d="M262 232 C200 214 140 170 70 96 L96 158 L28 150 L84 214 L14 238 L92 268 L40 318 C130 320 200 336 262 352 Z" fill="none" stroke-width="5"/>
+        <path d="M84 214 C150 236 200 244 250 248" fill="none" stroke-width="3"/>
+        <path d="M112 146 C150 186 192 212 232 226" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+      </g>
+
+      <!-- back (kneeling) leg -->
+      <path d="M212 492 L256 512 L212 592 L172 578 Z" fill="#2F6FE0" stroke-width="5"/>
+      <path d="M240 506 L256 512 L212 592 L198 586 Z" fill="#1E479C" stroke="none"/>
+      <path d="M240 506 L256 512 L212 592 L198 586 Z" fill="url(#s7-dots)" stroke="none"/>
+      <path d="M212 492 L256 512 L212 592 L172 578 Z" fill="none" stroke-width="5"/>
+      <path d="M166 562 L218 576 L214 622 L122 622 L140 594 Z" fill="#FFC93C" stroke-width="5"/>
+      <path d="M200 572 L218 576 L214 622 L190 622 Z" fill="#F29B1F" stroke="none"/>
+      <path d="M166 562 L218 576 L214 622 L122 622 L140 594 Z" fill="none" stroke-width="5"/>
+      <path d="M162 574 L216 588" fill="none" stroke-width="4"/>
+      <path d="M262 378 L312 392 L256 512 L212 492 Z" fill="#2F6FE0" stroke-width="5"/>
+      <path d="M296 388 L312 392 L256 512 L240 506 Z" fill="#1E479C" stroke="none"/>
+      <path d="M296 388 L312 392 L256 512 L240 506 Z" fill="url(#s7-dots)" stroke="none"/>
+      <path d="M262 378 L312 392 L256 512 L212 492 Z" fill="none" stroke-width="5"/>
+      <circle cx="234" cy="502" r="18" fill="#FFC93C" stroke-width="4"/>
+      <path d="M254 400 L222 474" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M186 590 L150 604" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+
+      <!-- torso -->
+      <path d="M232 240 Q300 214 372 236 L354 300 L340 356 L266 356 L250 300 Z" fill="#F2553F" stroke-width="5"/>
+      <path d="M334 228 Q356 230 372 236 L354 300 L340 356 L314 356 Q334 300 334 228 Z" fill="#C23A2C" stroke="none"/>
+      <path d="M334 228 Q356 230 372 236 L354 300 L340 356 L314 356 Q334 300 334 228 Z" fill="url(#s7-dots)" stroke="none"/>
+      <path d="M232 240 Q300 214 372 236 L354 300 L340 356 L266 356 L250 300 Z" fill="none" stroke-width="5"/>
+      <path d="M246 258 Q252 292 264 332" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M284 330 L318 330" fill="none" stroke-width="3"/>
+
+      <!-- trunks + belt -->
+      <path d="M262 376 L346 376 L352 402 L304 416 L256 402 Z" fill="#2F6FE0" stroke-width="5"/>
+      <path d="M264 348 L342 348 L348 380 L260 380 Z" fill="#FFC93C" stroke-width="5"/>
+      <rect x="290" y="351" width="26" height="26" rx="4" fill="#FFFFFF" stroke-width="3"/>
+      <rect x="295" y="356" width="16" height="6" fill="#F2553F" stroke="none"/>
+      <rect x="295" y="366" width="12" height="4" fill="#14203F" stroke="none"/>
+
+      <!-- front leg -->
+      <path d="M320 384 L364 380 L476 450 L446 500 Z" fill="#2F6FE0" stroke-width="5"/>
+      <path d="M330 404 L446 500 L458 480 Z" fill="#1E479C" stroke="none"/>
+      <path d="M330 404 L446 500 L458 480 Z" fill="url(#s7-dots)" stroke="none"/>
+      <path d="M320 384 L364 380 L476 450 L446 500 Z" fill="none" stroke-width="5"/>
+      <path d="M346 392 L434 448" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M440 476 L482 470 L480 572 L444 574 Z" fill="#2F6FE0" stroke-width="5"/>
+      <path d="M466 472 L482 470 L480 572 L466 573 Z" fill="#1E479C" stroke="none"/>
+      <path d="M466 472 L482 470 L480 572 L466 573 Z" fill="url(#s7-dots)" stroke="none"/>
+      <path d="M440 476 L482 470 L480 572 L444 574 Z" fill="none" stroke-width="5"/>
+      <path d="M436 548 L486 546 L496 596 L514 622 L418 622 L428 590 Z" fill="#FFC93C" stroke-width="5"/>
+      <path d="M472 548 L486 546 L496 596 L514 622 L482 622 Z" fill="#F29B1F" stroke="none"/>
+      <path d="M436 548 L486 546 L496 596 L514 622 L418 622 L428 590 Z" fill="none" stroke-width="5"/>
+      <path d="M434 560 L488 558" fill="none" stroke-width="4"/>
+      <path d="M440 572 L432 606" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <circle cx="460" cy="476" r="19" fill="#FFC93C" stroke-width="4"/>
+      <path d="M452 468 Q458 462 466 464" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+
+      <!-- arm: fist on hip -->
+      <path d="M226 238 L262 262 L212 370 L176 352 Z" fill="#F2553F" stroke-width="5"/>
+      <path d="M250 252 L262 262 L212 370 L198 362 Z" fill="#C23A2C" stroke="none"/>
+      <path d="M250 252 L262 262 L212 370 L198 362 Z" fill="url(#s7-dots)" stroke="none"/>
+      <path d="M226 238 L262 262 L212 370 L176 352 Z" fill="none" stroke-width="5"/>
+      <path d="M180 348 L214 374 L256 352 L240 326 Z" fill="#FFC93C" stroke-width="5"/>
+      <path d="M170 338 L196 330 L214 380 L186 386 Z" fill="#FFC93C" stroke-width="5"/>
+      <path d="M236 330 C250 316 278 326 276 344 C276 362 254 370 242 362 Z" fill="#FFC93C" stroke-width="5"/>
+      <path d="M252 336 L266 340" fill="none" stroke-width="3"/>
+      <path d="M216 260 L188 334" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+
+      <!-- raised arm -->
+      <path d="M352 230 L390 256 L454 186 L420 158 Z" fill="#F2553F" stroke-width="5"/>
+      <path d="M390 256 L454 186 L442 176 L380 246 Z" fill="#C23A2C" stroke="none"/>
+      <path d="M390 256 L454 186 L442 176 L380 246 Z" fill="url(#s7-dots)" stroke="none"/>
+      <path d="M352 230 L390 256 L454 186 L420 158 Z" fill="none" stroke-width="5"/>
+      <path d="M362 226 L412 172" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M426 158 L454 180 L494 110 L462 94 Z" fill="#FFC93C" stroke-width="5"/>
+      <path d="M408 166 L456 198 L470 174 L422 144 Z" fill="#FFC93C" stroke-width="5"/>
+      <path d="M452 104 C446 76 502 66 506 92 L502 118 C494 128 462 126 456 118 Z" fill="#FFC93C" stroke-width="5"/>
+      <path d="M462 96 L496 92" fill="none" stroke-width="3"/>
+      <path d="M462 108 L498 104" fill="none" stroke-width="3"/>
+
+      <!-- catalog crystal -->
+      <g stroke="#FFFFFF" stroke-width="3" fill="none">
+        <path d="M480 -62 L480 -86"/>
+        <path d="M530 -30 L552 -44"/>
+        <path d="M430 -30 L408 -44"/>
+        <path d="M536 20 L560 28"/>
+        <path d="M424 20 L400 28"/>
+      </g>
+      <polygon points="480,-46 512,-20 512,30 480,62 448,30 448,-20" fill="url(#s7-crys)" stroke-width="5"/>
+      <polygon points="480,-46 512,-20 512,30 480,62" fill="#2BB3C9" fill-opacity=".45" stroke="none"/>
+      <path d="M456 -14 L470 -30" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <rect x="465" y="-16" width="30" height="40" rx="4" fill="#FFFFFF" stroke-width="3"/>
+      <rect x="469" y="-12" width="22" height="12" fill="#FFC93C" stroke="none"/>
+      <rect x="469" y="4" width="20" height="4" fill="#F2553F" stroke="none"/>
+      <rect x="469" y="12" width="14" height="4" fill="#3DBA5C" stroke="none"/>
+      <polygon points="548,-6 552,4 562,8 552,12 548,22 544,12 534,8 544,4" fill="#FFFFFF" stroke-width="2.5"/>
+      <polygon points="414,46 417,53 424,56 417,59 414,66 411,59 404,56 411,53" fill="#FFFFFF" stroke-width="2.5"/>
+      <polygon points="520,-60 523,-53 530,-50 523,-47 520,-40 517,-47 510,-50 517,-53" fill="#FFFFFF" stroke-width="2.5"/>
+
+      <!-- neck + head -->
+      <rect x="284" y="222" width="34" height="24" fill="#F2553F" stroke-width="4"/>
+      <path d="M254 172 L232 154 L244 198 Z" fill="#FFC93C" stroke-width="4"/>
+      <path d="M346 172 L370 152 L356 198 Z" fill="#FFC93C" stroke-width="4"/>
+      <path d="M254 180 C254 124 346 124 346 180 C346 216 326 240 300 242 C274 240 254 216 254 180 Z" fill="#F2553F" stroke-width="5"/>
+      <path d="M318 132 C338 140 346 158 346 180 C346 216 326 240 300 242 C320 228 332 196 318 132 Z" fill="#C23A2C" stroke="none"/>
+      <path d="M318 132 C338 140 346 158 346 180 C346 216 326 240 300 242 C320 228 332 196 318 132 Z" fill="url(#s7-dots)" stroke="none"/>
+      <path d="M254 180 C254 124 346 124 346 180 C346 216 326 240 300 242 C274 240 254 216 254 180 Z" fill="none" stroke-width="5"/>
+      <path d="M270 204 L330 204 C328 226 316 238 300 240 C284 238 272 226 270 204 Z" fill="#F4BE98" stroke-width="3"/>
+      <path d="M318 206 L330 204 C328 226 316 238 300 240 C312 230 318 220 318 206 Z" fill="#D9946E" stroke="none"/>
+      <path d="M290 224 Q302 230 314 222" fill="none" stroke-width="3.5"/>
+      <path d="M258 166 L342 166 C342 186 336 200 326 206 L274 206 C264 200 258 186 258 166 Z" fill="#E6FDFF" stroke-width="5"/>
+      <path d="M266 173 L334 173 C332 186 328 194 322 198 L278 198 C272 194 268 186 266 173 Z" fill="#3FD0E0" stroke="none"/>
+      <path d="M274 180 L292 180" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M278 189 L284 189" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <rect x="290" y="134" width="20" height="26" rx="3" fill="#FFC93C" stroke-width="3"/>
+      <rect x="294" y="140" width="12" height="4" fill="#14203F" stroke="none"/>
+      <rect x="294" y="148" width="8" height="4" fill="#14203F" stroke="none"/>
+      <path d="M266 152 Q274 138 286 134" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+
+      <!-- chest emblem: product card glyph -->
+      <circle cx="302" cy="288" r="34" fill="#FFC93C" stroke-width="5"/>
+      <path d="M280 304 L272 312" fill="none" stroke-width="3"/>
+      <path d="M324 304 L332 312" fill="none" stroke-width="3"/>
+      <circle cx="270" cy="314" r="5" fill="#3DBA5C" stroke-width="2.5"/>
+      <circle cx="334" cy="314" r="5" fill="#3DBA5C" stroke-width="2.5"/>
+      <rect x="287" y="266" width="30" height="42" rx="4" fill="#FFFFFF" stroke-width="3.5"/>
+      <rect x="291" y="270" width="22" height="13" fill="#F2553F" stroke="none"/>
+      <rect x="291" y="288" width="20" height="4" fill="#14203F" stroke="none"/>
+      <rect x="291" y="296" width="14" height="4" fill="#3DBA5C" stroke="none"/>
+    </g>
+  </svg>
+
+  <div class="s7-trophy">
+    <svg viewBox="0 0 72 88" aria-hidden="true">
+      <polygon points="18,2 32,2 40,38 26,38" fill="#F2553F" stroke="#14203F" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="54,2 40,2 32,38 46,38" fill="#2F6FE0" stroke="#14203F" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="36" cy="58" r="27" fill="#F29B1F" stroke="#14203F" stroke-width="4"/>
+      <circle cx="36" cy="58" r="19" fill="#FFE36A" stroke="#14203F" stroke-width="2.5"/>
+      <polygon points="36,45 40,54 49,55 42,61 44,70 36,65 28,70 30,61 23,55 32,54" fill="#FFFFFF" stroke="#14203F" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M18 48 Q22 38 32 35" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="s7-tk">TROPHY</div>
+      <div class="s7-tt">Launched a $XXM+ product from zero</div>
+    </div>
+  </div>
+
+  <div class="s7-panel s7-grid">
+    <div class="s7-ph">
+      <span class="s7-pt">POWER GRID</span>
+      <span class="s7-leg">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1 15,8.5 23,9 17,14.5 19,22.5 12,18 5,22.5 7,14.5 1,9 9,8.5" fill="#FFC93C" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        Signature power
+      </span>
+    </div>
+    <div class="s7-rows">
+      <div class="s7-row s7-row--sig" style="--v:95%;--d:.25s">
+        <span class="s7-lbl"><svg class="s7-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1 15,8.5 23,9 17,14.5 19,22.5 12,18 5,22.5 7,14.5 1,9 9,8.5" fill="#F2553F" stroke="#14203F" stroke-width="2" stroke-linejoin="round"/></svg>Problem Solving</span>
+        <span class="s7-bar"><span class="s7-fill"></span></span>
+        <span class="s7-val">95</span>
+      </div>
+      <div class="s7-row s7-row--sig" style="--v:95%;--d:.32s">
+        <span class="s7-lbl"><svg class="s7-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1 15,8.5 23,9 17,14.5 19,22.5 12,18 5,22.5 7,14.5 1,9 9,8.5" fill="#F2553F" stroke="#14203F" stroke-width="2" stroke-linejoin="round"/></svg>Curiosity</span>
+        <span class="s7-bar"><span class="s7-fill"></span></span>
+        <span class="s7-val">95</span>
+      </div>
+      <div class="s7-row" style="--v:90%;--d:.39s">
+        <span class="s7-lbl">Catalog and Commerce Data</span>
+        <span class="s7-bar"><span class="s7-fill"></span></span>
+        <span class="s7-val">90</span>
+      </div>
+      <div class="s7-row" style="--v:88%;--d:.46s">
+        <span class="s7-lbl">Product Sense</span>
+        <span class="s7-bar"><span class="s7-fill"></span></span>
+        <span class="s7-val">88</span>
+      </div>
+      <div class="s7-row" style="--v:88%;--d:.53s">
+        <span class="s7-lbl">Data-Driven Decisions</span>
+        <span class="s7-bar"><span class="s7-fill"></span></span>
+        <span class="s7-val">88</span>
+      </div>
+      <div class="s7-row" style="--v:85%;--d:.60s">
+        <span class="s7-lbl">AI Product Building</span>
+        <span class="s7-bar"><span class="s7-fill"></span></span>
+        <span class="s7-val">85</span>
+      </div>
+      <div class="s7-row" style="--v:75%;--d:.67s">
+        <span class="s7-lbl">Partner and Stakeholder Leadership</span>
+        <span class="s7-bar"><span class="s7-fill"></span></span>
+        <span class="s7-val">75</span>
+      </div>
+      <div class="s7-row" style="--v:72%;--d:.74s">
+        <span class="s7-lbl">Go-to-Market</span>
+        <span class="s7-bar"><span class="s7-fill"></span></span>
+        <span class="s7-val">72</span>
+      </div>
+      <div class="s7-row s7-row--up" style="--v:60%;--d:.81s">
+        <span class="s7-lbl">Evals at Scale <span class="s7-tag">LEVELLING UP</span></span>
+        <span class="s7-bar"><span class="s7-ghost"></span><span class="s7-fill"></span>
+          <svg class="s7-up" viewBox="0 0 30 34" aria-hidden="true"><polygon points="15,2 28,17 20,17 20,32 10,32 10,17 2,17" fill="#3DBA5C" stroke="#14203F" stroke-width="3" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="s7-val">60</span>
+      </div>
+      <div class="s7-row" style="--v:40%;--d:.88s">
+        <span class="s7-lbl">Software Engineering</span>
+        <span class="s7-bar"><span class="s7-fill"></span><span class="s7-self">self-taught</span></span>
+        <span class="s7-val">40</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="s7-panel s7-cat">
+    <div class="s7-ch"><span class="s7-ct">CATALOG CORE</span><span class="s7-tier">TIER 5 &middot; MAX</span></div>
+    <svg class="s7-cbig" viewBox="0 0 356 110" aria-label="Connected catalog, tier 5">
+      <g stroke-linecap="round">
+        <path d="M150 55 L106 52 M150 40 L58 26 M150 72 L58 84 M206 40 L298 26 M206 72 L298 84 M206 55 L250 52 M58 26 L58 84 M298 26 L298 84 M106 52 L58 26" fill="none" stroke="#14203F" stroke-width="8"/>
+        <path d="M150 55 L106 52 M150 40 L58 26 M150 72 L58 84 M206 40 L298 26 M206 72 L298 84 M206 55 L250 52 M58 26 L58 84 M298 26 L298 84 M106 52 L58 26" fill="none" stroke="#3DBA5C" stroke-width="4"/>
+      </g>
+      <g stroke="#14203F" stroke-width="2.5" stroke-linejoin="round">
+        <rect x="44" y="8" width="28" height="36" rx="3" fill="#FFFFFF"/><rect x="48" y="12" width="20" height="10" fill="#FF9A85" stroke="none"/><rect x="48" y="27" width="16" height="3" fill="#14203F" stroke="none"/><rect x="48" y="34" width="11" height="3" fill="#3DBA5C" stroke="none"/>
+        <rect x="44" y="66" width="28" height="36" rx="3" fill="#FFFFFF"/><rect x="48" y="70" width="20" height="10" fill="#7FC8FF" stroke="none"/><rect x="48" y="85" width="16" height="3" fill="#14203F" stroke="none"/><rect x="48" y="92" width="11" height="3" fill="#3DBA5C" stroke="none"/>
+        <rect x="92" y="34" width="28" height="36" rx="3" fill="#FFFFFF"/><rect x="96" y="38" width="20" height="10" fill="#FFC93C" stroke="none"/><rect x="96" y="53" width="16" height="3" fill="#14203F" stroke="none"/><rect x="96" y="60" width="11" height="3" fill="#F2553F" stroke="none"/>
+        <rect x="236" y="34" width="28" height="36" rx="3" fill="#FFFFFF"/><rect x="240" y="38" width="20" height="10" fill="#FF9A85" stroke="none"/><rect x="240" y="53" width="16" height="3" fill="#14203F" stroke="none"/><rect x="240" y="60" width="11" height="3" fill="#3DBA5C" stroke="none"/>
+        <rect x="284" y="8" width="28" height="36" rx="3" fill="#FFFFFF"/><rect x="288" y="12" width="20" height="10" fill="#FFC93C" stroke="none"/><rect x="288" y="27" width="16" height="3" fill="#14203F" stroke="none"/><rect x="288" y="34" width="11" height="3" fill="#F2553F" stroke="none"/>
+        <rect x="284" y="66" width="28" height="36" rx="3" fill="#FFFFFF"/><rect x="288" y="70" width="20" height="10" fill="#7FC8FF" stroke="none"/><rect x="288" y="85" width="16" height="3" fill="#14203F" stroke="none"/><rect x="288" y="92" width="11" height="3" fill="#3DBA5C" stroke="none"/>
+        <!-- master card -->
+        <rect x="146" y="8" width="64" height="94" rx="6" fill="#FFC93C" stroke-width="4"/>
+        <rect x="152" y="14" width="52" height="82" rx="4" fill="#FFFFFF" stroke-width="2.5"/>
+        <rect x="157" y="19" width="42" height="26" rx="2" fill="#7FC8FF" stroke="none"/>
+        <polygon points="166,40 178,26 190,40" fill="#FFFFFF" stroke-width="2"/>
+        <circle cx="160" cy="55" r="3.5" fill="#F2553F" stroke="none"/><rect x="167" y="53" width="30" height="4" fill="#14203F" stroke="none"/>
+        <circle cx="160" cy="66" r="3.5" fill="#3DBA5C" stroke="none"/><rect x="167" y="64" width="24" height="4" fill="#14203F" stroke="none"/>
+        <circle cx="160" cy="77" r="3.5" fill="#2F6FE0" stroke="none"/><rect x="167" y="75" width="28" height="4" fill="#14203F" stroke="none"/>
+        <circle cx="160" cy="88" r="3.5" fill="#F29B1F" stroke="none"/><rect x="167" y="86" width="18" height="4" fill="#14203F" stroke="none"/>
+        <circle cx="128" cy="54" r="5" fill="#FFC93C"/><circle cx="228" cy="54" r="5" fill="#FFC93C"/>
+        <circle cx="58" cy="55" r="5" fill="#FFC93C"/><circle cx="298" cy="55" r="5" fill="#FFC93C"/>
+        <polygon points="226,4 229,11 236,14 229,17 226,24 223,17 216,14 223,11" fill="#FFFFFF"/>
+        <polygon points="128,84 131,91 138,94 131,97 128,104 125,97 118,94 125,91" fill="#FFFFFF"/>
+      </g>
+    </svg>
+    <div class="s7-strip">
+      <div class="s7-t">
+        <svg viewBox="0 0 46 38" aria-hidden="true"><rect x="15" y="5" width="16" height="22" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2.5"/><rect x="18" y="8" width="10" height="7" fill="#FF9A85"/></svg>
+        <span class="s7-tn">T1</span>
+      </div>
+      <svg class="s7-arrow" viewBox="0 0 14 14" aria-hidden="true"><polygon points="2,1 13,7 2,13" fill="#14203F"/></svg>
+      <div class="s7-t">
+        <svg viewBox="0 0 46 38" aria-hidden="true"><rect x="13" y="3" width="20" height="30" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2.5"/><rect x="16" y="6" width="14" height="8" fill="#FF9A85"/><rect x="16" y="18" width="12" height="3" fill="#F2553F"/><rect x="16" y="24" width="9" height="3" fill="#3DBA5C"/></svg>
+        <span class="s7-tn">T2</span>
+      </div>
+      <svg class="s7-arrow" viewBox="0 0 14 14" aria-hidden="true"><polygon points="2,1 13,7 2,13" fill="#14203F"/></svg>
+      <div class="s7-t">
+        <svg viewBox="0 0 46 38" aria-hidden="true"><rect x="20" y="2" width="16" height="22" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2"/><rect x="15" y="7" width="16" height="22" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2"/><rect x="10" y="12" width="16" height="22" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2.5"/><rect x="13" y="15" width="10" height="6" fill="#FFC93C"/><rect x="13" y="25" width="9" height="3" fill="#3DBA5C"/></svg>
+        <span class="s7-tn">T3</span>
+      </div>
+      <svg class="s7-arrow" viewBox="0 0 14 14" aria-hidden="true"><polygon points="2,1 13,7 2,13" fill="#14203F"/></svg>
+      <div class="s7-t">
+        <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="16" y1="19" x2="30" y2="19" stroke="#3DBA5C" stroke-width="4" fill="none"/><rect x="3" y="7" width="15" height="22" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2.5"/><rect x="28" y="7" width="15" height="22" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2.5"/><rect x="6" y="10" width="9" height="6" fill="#FF9A85"/><rect x="31" y="10" width="9" height="6" fill="#7FC8FF"/></svg>
+        <span class="s7-tn">T4</span>
+      </div>
+      <svg class="s7-arrow" viewBox="0 0 14 14" aria-hidden="true"><polygon points="2,1 13,7 2,13" fill="#14203F"/></svg>
+      <div class="s7-t s7-t--max">
+        <svg viewBox="0 0 46 38" aria-hidden="true"><path d="M23 19 L8 8 M23 19 L38 8 M23 19 L8 30 M23 19 L38 30" stroke="#3DBA5C" stroke-width="3" fill="none"/><rect x="3" y="3" width="10" height="11" rx="1.5" fill="#FFFFFF" stroke="#14203F" stroke-width="1.8"/><rect x="33" y="3" width="10" height="11" rx="1.5" fill="#FFFFFF" stroke="#14203F" stroke-width="1.8"/><rect x="3" y="24" width="10" height="11" rx="1.5" fill="#FFFFFF" stroke="#14203F" stroke-width="1.8"/><rect x="33" y="24" width="10" height="11" rx="1.5" fill="#FFFFFF" stroke="#14203F" stroke-width="1.8"/><rect x="16" y="9" width="14" height="20" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2.5"/><rect x="18" y="11" width="10" height="6" fill="#F2553F"/></svg>
+        <span class="s7-tn">T5</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="s7-panel s7-vil">
+    <svg class="s7-vsvg" viewBox="0 0 280 168" aria-label="The Agent at the Gate">
+      <defs>
+        <linearGradient id="s7-gate" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E6DBFF"/>
+          <stop offset="100%" stop-color="#9B7BFF"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="12" rx="70" ry="26" fill="#2E1C66"/>
+      <ellipse cx="250" cy="16" rx="80" ry="30" fill="#2E1C66"/>
+      <ellipse cx="150" cy="0" rx="70" ry="18" fill="#3B2680"/>
+      <g stroke="#A88BFF" stroke-width="2" stroke-opacity=".5" fill="none">
+        <path d="M20 60 L12 80 M36 96 L28 116 M250 120 L242 140 M262 74 L254 94 M232 40 L226 56"/>
+      </g>
+      <polygon points="222,6 242,6 232,34 248,34 214,82 224,46 210,46" fill="#FFE98A" stroke="#14203F" stroke-width="2" stroke-linejoin="round"/>
+      <!-- automaton gatekeeper -->
+      <g stroke="#A88BFF" stroke-width="3" stroke-linejoin="round">
+        <polygon points="44,112 66,82 58,62 26,92" fill="#2A1B58"/>
+        <polygon points="236,112 214,82 222,62 254,92" fill="#2A1B58"/>
+        <polygon points="66,82 214,82 238,112 216,168 64,168 42,112" fill="#1E1342"/>
+        <rect x="128" y="68" width="24" height="16" fill="#1E1342"/>
+        <polygon points="114,22 166,22 178,46 168,72 112,72 102,46" fill="#1E1342"/>
+        <path d="M140 22 L140 8" fill="none"/>
+        <circle cx="140" cy="6" r="5" fill="#FF4F6D"/>
+        <path d="M110 168 L110 128 Q140 98 170 128 L170 168 Z" fill="url(#s7-gate)"/>
+        <rect x="132" y="138" width="16" height="22" rx="2" fill="#FFFFFF" stroke="#14203F" stroke-width="2"/>
+      </g>
+      <rect x="133" y="139" width="14" height="7" fill="#FFC93C"/>
+      <g stroke="#1E1342" stroke-width="4" fill="none">
+        <path d="M122 168 L122 120 M134 168 L134 108 M146 168 L146 108 M158 168 L158 120"/>
+      </g>
+      <rect x="102" y="36" width="76" height="20" rx="10" fill="#FF4F6D" fill-opacity=".35"/>
+      <rect x="110" y="41" width="60" height="10" rx="5" fill="#FF4F6D" stroke="#FFFFFF" stroke-width="1.5"/>
+      <rect x="116" y="43" width="18" height="3" fill="#FFFFFF"/>
+      <!-- barrier arm (boom) -->
+      <polygon points="48,110 10,114 10,128 50,124" fill="#1E1342" stroke="#A88BFF" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="0" y="130" width="62" height="12" fill="#FFFFFF" stroke="#14203F" stroke-width="2"/>
+      <rect x="6" y="130" width="10" height="12" fill="#F2553F"/>
+      <rect x="26" y="130" width="10" height="12" fill="#F2553F"/>
+      <rect x="46" y="130" width="10" height="12" fill="#F2553F"/>
+      <!-- raised halting hand -->
+      <polygon points="230,104 258,74 268,84 240,114" fill="#1E1342" stroke="#A88BFF" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="252" y="46" width="24" height="30" rx="5" fill="#1E1342" stroke="#A88BFF" stroke-width="3"/>
+      <path d="M258 46 L258 38 M264 46 L264 36 M270 46 L270 38" fill="none" stroke="#A88BFF" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <span class="s7-vtag">VILLAIN</span>
+    <div class="s7-vname">The Agent at the Gate</div>
+  </div>
+</section>
