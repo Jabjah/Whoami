@@ -65,7 +65,8 @@ export type VisualName =
   | 'vantageResult'
   | 'clusterIntro'
   | 'pushLive'
-  | 'aiShoppingEvidence';
+  | 'aiShoppingEvidence'
+  | 'coOp';
 
 /** Icons for large icon lines: any Icon name, plus glyphs drawn in the screen itself. */
 export type LineIconName = IconName | 'graph';
@@ -569,7 +570,7 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'Next quest',
         headline: "Let's build it together.",
-        motif: true,
+        visual: 'coOp',
       },
       {
         kicker: '',
@@ -747,6 +748,13 @@ export const visualText = {
       ],
     },
     source: 'AI-referred visits to U.S. retail sites · Source: Adobe Digital Insights, data to Sep 2026',
+  },
+  /** "Let's build it together": a two-player co-op invite. Player 2 is the open slot. */
+  coOp: {
+    mode: 'CO-OP MODE',
+    player1: { label: 'PLAYER 1', name: profile.name, level: `LV ${heroNow.level}`, ready: 'READY' },
+    player2: { label: 'PLAYER 2', join: 'PRESS START TO JOIN' },
+    objective: { kicker: 'OBJECTIVE', label: 'The AI catalog' },
   },
 };
 

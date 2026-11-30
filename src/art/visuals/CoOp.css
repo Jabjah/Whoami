@@ -1,0 +1,178 @@
+/* CoOp ("Let's build it together"): base = finished frame. Player 2 is the brightest thing here. */
+.vis-coop__slot,
+.vis-coop__obj {
+  transform-box: view-box;
+}
+
+/* --- header */
+.vis-coop__mode {
+  fill: var(--vis-gold);
+  font-family: var(--vis-font-comic);
+  font-size: 38px;
+  letter-spacing: 3px;
+}
+.vis-coop__diamond {
+  fill: var(--vis-gold);
+}
+
+/* --- player cards */
+.vis-coop__card {
+  fill: var(--vis-navy-2);
+  fill-opacity: 0.55;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.45;
+  stroke-width: 2;
+}
+.vis-coop__card--p2 {
+  fill: rgba(127, 233, 255, 0.08);
+  stroke: var(--vis-cyan-2);
+  stroke-opacity: 1;
+  stroke-width: 3.5;
+  stroke-dasharray: 14 9;
+}
+.vis-coop__label {
+  fill: var(--vis-cyan-2);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 2px;
+  fill-opacity: 0.8;
+}
+.vis-coop__label--p2 {
+  fill: var(--vis-cyan);
+  fill-opacity: 1;
+}
+.vis-coop__name {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 27px;
+}
+.vis-coop__lv {
+  fill: var(--vis-cyan-2);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 19px;
+}
+.vis-coop__ready {
+  fill: var(--vis-gold);
+}
+.vis-coop__ready-txt {
+  fill: var(--vis-ink);
+  font-family: var(--vis-font-mono);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+/* --- Player 2: the empty seat */
+.vis-coop__ghost circle,
+.vis-coop__ghost path {
+  fill: rgba(127, 233, 255, 0.12);
+  stroke: var(--vis-cyan);
+  stroke-width: 3;
+  stroke-dasharray: 9 7;
+  stroke-linejoin: round;
+}
+.vis-coop__join-box {
+  fill: rgba(127, 233, 255, 0.24);
+  stroke: var(--vis-cyan-2);
+  stroke-width: 2.5;
+}
+.vis-coop__join-txt {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+/* --- connectors and the objective */
+.vis-coop__link {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.55;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vis-coop__link--p2 {
+  stroke-opacity: 0.9;
+}
+.vis-coop__meet {
+  fill: var(--vis-gold);
+}
+.vis-coop__obj-card {
+  fill: var(--vis-navy-2);
+  fill-opacity: 0.55;
+  stroke: var(--vis-gold);
+  stroke-opacity: 0.6;
+  stroke-width: 2;
+}
+.vis-coop__obj-kicker {
+  fill: var(--vis-gold);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+.vis-coop__obj-label {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 28px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-coop__slot {
+    animation: vis-coop-slide 620ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-coop__link {
+    stroke-dasharray: 1;
+    animation: vis-coop-draw 700ms var(--vis-out) var(--d, 700ms) both;
+  }
+  .vis-coop__obj {
+    animation: vis-coop-rise 520ms var(--vis-out) var(--d, 1150ms) both;
+  }
+  /* the invitation blinks slowly, forever, once the visual has played in */
+  .vis-coop__join {
+    animation: vis-coop-blink 2400ms ease-in-out 1500ms infinite;
+  }
+}
+
+@keyframes vis-coop-slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dx, 0px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vis-coop-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-coop-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vis-coop-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
