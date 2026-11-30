@@ -300,8 +300,8 @@ export const stats: Stat[] = [
 export const achievements: Achievement[] = [
   { id: 'launch', art: 'zero-to-product', label: 'Zero to $XXM+ product', figures: ['0', '$XXM+'] },
   { id: 'platform', art: 'campaigns', label: 'Ad campaigns at scale', figures: ['100K+', '$XXXM'] },
-  { id: 'enrichment', art: 'enrichment', label: 'AI catalog enrichment → acquisition talks', figures: [] },
-  { id: 'agentic', art: 'agents', label: 'Launched agentic products', figures: [] },
+  { id: 'enrichment', art: 'enrichment', label: 'AI catalog enrichment product', figures: [] },
+  { id: 'agentic', art: 'agents', label: 'Built an agentic platform', figures: [] },
 ];
 
 /** The quiet row of two small captions under the trophy tiles. */

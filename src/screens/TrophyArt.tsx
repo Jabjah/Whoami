@@ -125,7 +125,7 @@ export function TrophyArt({ achievement }: { achievement: Achievement }): ReactE
           <ProductCard />
           <Arrow />
           <span className="tart__badge">
-            <Icon name="handshake" size={104} />
+            <Icon name="ai" size={104} />
           </span>
         </div>
       );
