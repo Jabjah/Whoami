@@ -12,7 +12,7 @@
 /* --- column headers */
 .vis-ba__title {
   font-family: var(--vis-font-comic);
-  font-size: 34px;
+  font-size: 46px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -127,13 +127,13 @@
   fill: #aab4c6;
   font-family: var(--vis-font-cond);
   font-weight: 500;
-  font-size: 23px;
+  font-size: 28px;
 }
 .vis-ba__after {
   fill: var(--vis-gold-2);
   font-family: var(--vis-font-cond);
   font-weight: 800;
-  font-size: 25px;
+  font-size: 29px;
 }
 .vis-ba__row-arrow {
   fill: none;

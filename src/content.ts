@@ -17,29 +17,30 @@ export type StageIndex = 0 | 1 | 2 | 3;
 
 /** Icon names drawn by src/art/Icon.tsx. */
 export type IconName =
-  | 'retailer'
-  | 'analysts'
-  | 'engineers'
-  | 'sales'
-  | 'company'
-  | 'product-team'
-  | 'launch'
-  | 'migrate'
-  | 'ai'
-  | 'handshake'
-  | 'chart'
-  | 'team'
-  | 'agent'
-  | 'web'
-  | 'game'
-  | 'app'
-  | 'skill'
-  | 'video'
-  | 'doc'
-  | 'star';
+  | "retailer"
+  | "analysts"
+  | "engineers"
+  | "sales"
+  | "company"
+  | "product-team"
+  | "launch"
+  | "migrate"
+  | "ai"
+  | "handshake"
+  | "chart"
+  | "team"
+  | "agent"
+  | "web"
+  | "game"
+  | "app"
+  | "skill"
+  | "video"
+  | "doc"
+  | "star";
 
 /** Villain illustrations drawn by src/art/BossSilhouette.tsx (the picture of a threat). */
-export type BossId = 'walled-marketplace' | 'rising-models' | 'agent-at-the-gate';
+export type BossId =
+  "walled-marketplace" | "rising-models" | "agent-at-the-gate";
 
 /** Kept for src/art/visuals/index.ts, which keys its legacy map by plain strings. */
 export type VisualKey = string;
@@ -49,28 +50,29 @@ export type VisualKey = string;
  * (key with a capital first letter). A key whose component is not there yet renders nothing.
  */
 export type VisualName =
-  | 'manualGrind'
-  | 'slideBuilder'
-  | 'matchConfidence'
-  | 'filterVanish'
-  | 'purpleCollapse'
-  | 'platformLoop'
-  | 'migrationFlow'
-  | 'insightPipeline'
-  | 'creativeFanOut'
-  | 'idMismatch'
-  | 'confidenceApi'
-  | 'oneLogin'
-  | 'launchPlan'
-  | 'vantageResult'
-  | 'clusterIntro'
-  | 'pushLive'
-  | 'aiShoppingEvidence'
-  | 'beforeAfter'
-  | 'coOp';
+  | "manualGrind"
+  | "slideBuilder"
+  | "matchConfidence"
+  | "filterVanish"
+  | "purpleCollapse"
+  | "platformLoop"
+  | "migrationFlow"
+  | "insightPipeline"
+  | "creativeFanOut"
+  | "idMismatch"
+  | "confidenceApi"
+  | "oneLogin"
+  | "launchPlan"
+  | "vantageResult"
+  | "clusterIntro"
+  | "pushLive"
+  | "aiShoppingEvidence"
+  | "beforeAfter"
+  | "coOp"
+  | "plan90";
 
 /** Icons for large icon lines: any Icon name, plus glyphs drawn in the screen itself. */
-export type LineIconName = IconName | 'graph';
+export type LineIconName = IconName | "graph";
 
 /** One large line with an icon (e.g. "What I learned"). */
 export interface IconLine {
@@ -79,14 +81,14 @@ export interface IconLine {
 }
 
 /** Simple pictures built in the screen from existing pieces (no art component). */
-export type FigureName = 'retailer-flow';
+export type FigureName = "retailer-flow";
 
 export interface LevelUp {
   stage: StageIndex;
   level: number;
 }
 
-export type LogoName = 'npd' | 'cluster' | 'vantage';
+export type LogoName = "npd" | "cluster" | "vantage";
 
 export interface Beat {
   /** Tiny label above the headline. */
@@ -131,15 +133,15 @@ export interface Beat {
 }
 
 export type ScreenId =
-  | 'title'
-  | 'about'
-  | 'character'
-  | 'rewind'
-  | 'chapter-1'
-  | 'chapter-2'
-  | 'chapter-3'
-  | 'final'
-  | 'side-quests';
+  | "title"
+  | "about"
+  | "character"
+  | "rewind"
+  | "chapter-1"
+  | "chapter-2"
+  | "chapter-3"
+  | "final"
+  | "side-quests";
 
 export interface Screen {
   /** Name in the HUD strip. */
@@ -150,7 +152,8 @@ export interface Screen {
 }
 
 /** Drawings in src/art/AboutArt.tsx ("Who I am"). */
-export type AboutArtName = 'family' | 'dog' | 'cats' | 'travel' | 'games' | 'reading' | 'lifting' | 'ai';
+export type AboutArtName =
+  "family" | "dog" | "cats" | "travel" | "games" | "reading" | "lifting" | "ai";
 
 /** One illustrated tile on "Who I am": a drawing and a one-to-three-word label, nothing else. */
 export interface AboutTile {
@@ -169,7 +172,8 @@ export interface Stat {
 }
 
 /** The small picture drawn in each trophy tile on "PM skills" beat 2 (src/screens/TrophyArt.tsx). */
-export type TrophyArtName = 'zero-to-product' | 'campaigns' | 'enrichment' | 'teams';
+export type TrophyArtName =
+  "zero-to-product" | "campaigns" | "enrichment" | "teams";
 
 export interface Achievement {
   id: string;
@@ -217,7 +221,11 @@ export interface Theme {
 
 /** A card as a one-step detail. */
 function cardStep(card: Card): DetailStep {
-  return { headline: card.heading ?? card.label, visual: card.visual, lines: card.details };
+  return {
+    headline: card.heading ?? card.label,
+    visual: card.visual,
+    lines: card.details,
+  };
 }
 
 export interface SideQuest {
@@ -234,8 +242,8 @@ export interface KeyHint {
 // ---------------------------------------------------------------- profile
 
 export const profile = {
-  name: 'Brian Jolliffe',
-  classLine: 'Product Manager · Catalog, Commerce and AI',
+  name: "Brian Jolliffe",
+  classLine: "Product Manager · Catalog, Commerce and AI",
 };
 
 /** The hero as he is now (cover, "PM skills", "What's next"). */
@@ -247,29 +255,29 @@ export const heroStart: LevelUp = { stage: 0, level: 13 };
 
 export const stats: Stat[] = [
   {
-    id: 'curiosity',
-    label: 'Curiosity',
+    id: "curiosity",
+    label: "Curiosity",
     value: 95,
     signature: true,
   },
   {
-    id: 'catalog-data',
-    label: 'Catalog and Commerce Data',
+    id: "catalog-data",
+    label: "Catalog and Commerce Data",
     value: 90,
   },
   {
-    id: 'ai-product',
-    label: 'AI Product Building',
+    id: "ai-product",
+    label: "AI Product Building",
     value: 85,
   },
   {
-    id: 'enterprise',
-    label: 'Enterprise Launches and Partners',
+    id: "enterprise",
+    label: "Enterprise Launches and Partners",
     value: 85,
   },
   {
-    id: 'evals',
-    label: 'Evals',
+    id: "evals",
+    label: "Evals",
     value: 80,
   },
 ];
@@ -277,13 +285,28 @@ export const stats: Stat[] = [
 // ---------------------------------------------------------------- achievements ("PM skills" beat 2)
 
 /** The small heading above the 2×2 trophy grid on "PM skills" beat 2. */
-export const achievementsHeading = 'Unlocked';
+export const achievementsHeading = "Unlocked";
 
 export const achievements: Achievement[] = [
-  { id: 'launch', art: 'zero-to-product', label: 'New product, built from zero', figures: ['0', '$XXM+'] },
-  { id: 'platform', art: 'campaigns', label: 'Enterprise-scale products that perform', figures: ['100K+', '$XXXM'] },
-  { id: 'enrichment', art: 'enrichment', label: 'AI catalog enrichment', figures: [] },
-  { id: 'teams', art: 'teams', label: 'Many teams, one platform', figures: [] },
+  {
+    id: "launch",
+    art: "zero-to-product",
+    label: "New product, built from zero",
+    figures: ["0", "$XXM+"],
+  },
+  {
+    id: "platform",
+    art: "campaigns",
+    label: "Enterprise-scale products that perform",
+    figures: ["100K+", "$XXXM"],
+  },
+  {
+    id: "enrichment",
+    art: "enrichment",
+    label: "AI catalog enrichment",
+    figures: [],
+  },
+  { id: "teams", art: "teams", label: "Many teams, one platform", figures: [] },
 ];
 
 // ---------------------------------------------------------------- openable cards
@@ -291,18 +314,24 @@ export const achievements: Achievement[] = [
 /** The two quieter, openable chips on side quests (click, or keys 1 and 2); also the steps of Chapter 3's last theme. */
 export const featuredSideQuests: FeaturedSideQuest[] = [
   {
-    id: 'strategist',
-    icon: 'agent',
-    label: 'Strategist',
-    visual: 'insightPipeline',
-    details: ['Analyst agents propose, a validator checks, a judge ranks.', 'In the platform, and to other agents through MCP.'],
+    id: "strategist",
+    icon: "agent",
+    label: "Strategist",
+    visual: "insightPipeline",
+    details: [
+      "Analyst agents propose, a validator checks, a judge ranks.",
+      "In the platform, and to other agents through MCP.",
+    ],
   },
   {
-    id: 'activate',
-    icon: 'app',
-    label: 'Activate',
-    visual: 'creativeFanOut',
-    details: ['One catalog image becomes creative in every format.', 'I built the working concept to show engineering how.'],
+    id: "activate",
+    icon: "app",
+    label: "Activate",
+    visual: "creativeFanOut",
+    details: [
+      "One catalog image becomes creative in every format.",
+      "I built the working concept to show engineering how.",
+    ],
   },
 ];
 
@@ -310,11 +339,11 @@ export const featuredSideQuests: FeaturedSideQuest[] = [
 
 export const screens: Record<ScreenId, Screen> = {
   title: {
-    name: 'Title',
-    crumb: '',
+    name: "Title",
+    crumb: "",
     beats: [
       {
-        kicker: '',
+        kicker: "",
         headline: profile.name,
         sub: profile.classLine,
       },
@@ -322,137 +351,141 @@ export const screens: Record<ScreenId, Screen> = {
   },
 
   about: {
-    name: 'Who I am',
-    crumb: 'Who I am',
+    name: "Who I am",
+    crumb: "Who I am",
     beats: [
       {
-        kicker: '',
-        headline: 'Off the clock',
+        kicker: "",
+        headline: "Off the clock",
       },
     ],
   },
 
   character: {
-    name: 'PM skills',
-    crumb: 'PM skills',
+    name: "PM skills",
+    crumb: "PM skills",
     beats: [
       {
-        kicker: 'Character sheet',
-        headline: 'PM skills',
+        kicker: "Character sheet",
+        headline: "PM skills",
       },
       // beat 2: the bars move left and the achievements appear on the right
       {
-        kicker: 'Character sheet',
-        headline: 'PM skills',
+        kicker: "Character sheet",
+        headline: "PM skills",
       },
     ],
   },
 
   rewind: {
-    name: 'Rewind',
-    crumb: 'Rewind',
+    name: "Rewind",
+    crumb: "Rewind",
     beats: [
       {
-        kicker: 'Rewind',
+        kicker: "Rewind",
         headline: "Let's rewind a few levels.",
       },
     ],
   },
 
-  'chapter-1': {
-    name: 'Chapter 1',
-    crumb: 'Chapter 1 · NPD Group',
+  "chapter-1": {
+    name: "Chapter 1",
+    crumb: "Chapter 1 · NPD Group",
     beats: [
       {
-        kicker: 'Where I learned retail strategy',
-        logo: 'npd',
+        kicker: "Where I learned retail strategy",
+        logo: "npd",
         headline: "Director, leading the teams behind retail's biggest names",
-        figure: 'retailer-flow',
-        chips: ['Amazon', 'Best Buy', 'Sephora', 'Nordstrom', 'Canadian Tire'],
+        figure: "retailer-flow",
+        chips: ["Amazon", "Best Buy", "Sephora", "Nordstrom", "Canadian Tire"],
         cards: [
           {
-            id: 'insight-finder',
-            icon: 'doc',
-            label: 'Insight Finder',
-            heading: 'Insight Finder: two CSVs in, insights out',
-            visual: 'slideBuilder',
-            details: ['Every insight used to be pulled by hand.', 'Hundreds of hours a month became one.'],
+            id: "insight-finder",
+            icon: "doc",
+            label: "Insight Finder",
+            heading: "Insight Finder: two CSVs in, insights out",
+            visual: "slideBuilder",
+            details: [
+              "Every insight used to be pulled by hand.",
+              "Hundreds of hours a month became one.",
+            ],
           },
         ],
         levelUp: { stage: 1, level: 21 },
       },
       {
-        kicker: 'New opportunity',
+        kicker: "New opportunity",
         headline: "Marketplaces were growing. Our data couldn't see them.",
-        sub: 'Cluster could.',
-        picture: 'walled-marketplace',
+        sub: "Cluster could.",
+        picture: "walled-marketplace",
       },
     ],
   },
 
-  'chapter-2': {
-    name: 'Chapter 2',
-    crumb: 'Chapter 2 · Cluster',
+  "chapter-2": {
+    name: "Chapter 2",
+    crumb: "Chapter 2 · Cluster",
     beats: [
       {
-        kicker: 'Chapter 2 · Cluster',
-        headline: 'My journey at Cluster',
-        logo: 'cluster',
-        sub: 'Head of Sales Engineering',
+        kicker: "Chapter 2 · Cluster",
+        headline: "My journey at Cluster",
+        logo: "cluster",
+        sub: "Head of Sales Engineering",
         levelUp: { stage: 2, level: 29 },
         themes: [
           {
-            id: 'api-first',
-            icon: 'engineers',
-            title: 'API-first product',
-            line: 'Marketplace sales and catalog data, sold through partner-facing APIs.',
+            id: "api-first",
+            icon: "engineers",
+            title: "API-first product",
+            line: "Marketplace sales and catalog data, sold through partner-facing APIs.",
             steps: [
               {
-                headline: 'Marketplace sales and catalog data, sold by API',
-                sub: 'My job: turn it into something people want',
-                visual: 'clusterIntro',
+                headline: "Marketplace sales and catalog data, sold by API",
+                sub: "My job: turn it into something people want",
+                visual: "clusterIntro",
               },
             ],
           },
           {
-            id: 'identity',
-            icon: 'analysts',
-            title: 'Identity resolution',
-            line: 'Same product, different IDs. Matched with a match-confidence API.',
+            id: "identity",
+            icon: "analysts",
+            title: "Identity resolution",
+            line: "Same product, different IDs. Matched with a match-confidence API.",
             steps: [
               {
-                headline: 'Same product, different IDs',
+                headline: "Same product, different IDs",
                 sub: "UPC, GTIN and EAN don't guarantee a match",
-                visual: 'idMismatch',
-                lines: ['Hardest case: Facebook Marketplace'],
+                visual: "idMismatch",
+                lines: ["Hardest case: Facebook Marketplace"],
               },
               {
-                headline: 'A match-confidence API',
-                sub: 'Scores every match on how unique its signals are',
-                visual: 'confidenceApi',
+                headline: "A match-confidence API",
+                sub: "Scores every match on how unique its signals are",
+                visual: "confidenceApi",
               },
             ],
           },
           {
-            id: 'enrichment',
-            icon: 'ai',
-            title: 'AI catalog enrichment',
+            id: "enrichment",
+            icon: "ai",
+            title: "AI catalog enrichment",
             line: "Messy catalog data standardised, then mapped into each retailer's catalog with machine learning.",
             steps: [
               {
-                headline: 'Retail sites run on structured catalog data',
-                sub: 'Without it, marketplace products vanish from filters',
-                visual: 'filterVanish',
+                headline: "Retail sites run on structured catalog data",
+                sub: "Without it, marketplace products vanish from filters",
+                visual: "filterVanish",
               },
               {
-                headline: 'Standardise the mess',
-                sub: 'Eighteen purples become one',
-                visual: 'purpleCollapse',
+                headline: "Standardise the mess",
+                sub: "Eighteen purples become one",
+                visual: "purpleCollapse",
               },
               {
-                headline: "Structured data, pushed straight into the retailer's site",
+                headline:
+                  "Structured data, pushed straight into the retailer's site",
                 sub: "Through Mirakl's APIs. Switch it on, perform better.",
-                visual: 'pushLive',
+                visual: "pushLive",
               },
             ],
           },
@@ -461,47 +494,47 @@ export const screens: Record<ScreenId, Screen> = {
     ],
   },
 
-  'chapter-3': {
-    name: 'Chapter 3',
-    crumb: 'Chapter 3 · Vantage',
+  "chapter-3": {
+    name: "Chapter 3",
+    crumb: "Chapter 3 · Vantage",
     beats: [
       {
-        kicker: 'Chapter 3 · Vantage',
-        headline: 'Launching retail media for Home Depot',
-        logo: 'vantage',
-        sub: 'Hired as PM1. Led product, design and project management.',
+        kicker: "Chapter 3 · Vantage",
+        headline: "Launching retail media for Home Depot",
+        logo: "vantage",
+        sub: "Hired as PM1. Led product, design and project management.",
         levelUp: { stage: 3, level: 36 },
         themes: [
           {
-            id: 'zero-to-product',
-            icon: 'launch',
-            title: 'Zero to a $XXM+ product',
-            line: 'Enterprise scale. Company grew 2X to 1XX people.',
+            id: "zero-to-product",
+            icon: "launch",
+            title: "Zero to a $XXM+ product",
+            line: "Enterprise scale. Company grew 2X to 1XX people.",
             steps: [
               {
-                headline: 'Zero to a $XXM+ product',
-                visual: 'vantageResult',
+                headline: "Zero to a $XXM+ product",
+                visual: "vantageResult",
               },
             ],
           },
           {
-            id: 'go-to-market',
-            icon: 'handshake',
-            title: 'Go-to-market with the partner',
-            line: '50,000+ campaigns and $XXXM migrated, on a tight timeline',
+            id: "go-to-market",
+            icon: "handshake",
+            title: "Go-to-market with the partner",
+            line: "50,000+ campaigns and $XXXM migrated, on a tight timeline",
             steps: [
               {
-                headline: 'A high-stakes launch, run jointly with the partner',
-                sub: '50,000+ campaigns and $XXXM migrated, on a tight timeline',
-                visual: 'launchPlan',
+                headline: "A high-stakes launch, run jointly with the partner",
+                sub: "50,000+ campaigns and $XXXM migrated, on a tight timeline",
+                visual: "launchPlan",
               },
             ],
           },
           {
-            id: 'agentic',
-            icon: 'agent',
-            title: 'Agentic Insights and Activation',
-            line: 'Strategist: agentic insights. Activate: one catalog image, every format.',
+            id: "agentic",
+            icon: "agent",
+            title: "Agentic Insights and Activation",
+            line: "Strategist: agentic insights. Activate: one catalog image, every format.",
             steps: [
               cardStep(featuredSideQuests[0]!),
               cardStep(featuredSideQuests[1]!),
@@ -517,60 +550,41 @@ export const screens: Record<ScreenId, Screen> = {
     crumb: "What's next",
     beats: [
       {
-        kicker: 'Why now',
-        headline: 'AI-referred shoppers already convert 90% better.',
-        sub: 'My bet: within five years, agents do most of the shopping.',
-        visual: 'aiShoppingEvidence',
+        kicker: "Why now",
+        headline: "AI-referred shoppers already convert 90% better.",
+        sub: "My bet: within five years, agents do most of the shopping.",
+        visual: "aiShoppingEvidence",
       },
       {
-        kicker: 'Which means',
+        kicker: "Which means",
         headline: "The catalog becomes the retailer's voice.",
-        visual: 'beforeAfter',
+        visual: "beforeAfter",
       },
       {
-        kicker: 'Where I would start',
-        headline: 'Three questions for the first 90 days',
-        themes: [
-          {
-            id: 'missing',
-            icon: 'doc',
-            title: "What's missing?",
-            line: 'Day 30. What an agent needs from the catalog that a shopper never did.',
-          },
-          {
-            id: 'first',
-            icon: 'launch',
-            title: 'What do we fix first?',
-            line: 'Day 60. The gaps that hurt the answer most.',
-          },
-          {
-            id: 'proof',
-            icon: 'chart',
-            title: 'How do we know it worked?',
-            line: 'Day 90. Proof that the answer got better.',
-          },
-        ],
+        kicker: "Where I would start",
+        headline: "Three questions for the first 90 days",
+        visual: "plan90",
       },
       {
-        kicker: 'Next quest',
+        kicker: "Next quest",
         headline: "Let's build it together.",
-        visual: 'coOp',
+        visual: "coOp",
       },
       {
-        kicker: '',
-        headline: 'On to the next level.',
+        kicker: "",
+        headline: "On to the next level.",
         ending: { level: 37 },
       },
     ],
   },
 
-  'side-quests': {
-    name: 'Side quests',
-    crumb: 'Side quests',
+  "side-quests": {
+    name: "Side quests",
+    crumb: "Side quests",
     beats: [
       {
-        kicker: 'Side quests',
-        headline: 'Side quests',
+        kicker: "Side quests",
+        headline: "Side quests",
       },
     ],
   },
@@ -580,118 +594,169 @@ export const screens: Record<ScreenId, Screen> = {
 
 /** Eight things, drawn: the first three are the large top row, the rest the hobby row. */
 export const aboutTiles: AboutTile[] = [
-  { id: 'family', art: 'family', label: 'Husband and dad' },
-  { id: 'dog', art: 'dog', label: 'One mini Aussie' },
-  { id: 'cats', art: 'cats', label: 'Two cats' },
-  { id: 'ai', art: 'ai', label: 'AI experiments' },
-  { id: 'travel', art: 'travel', label: 'Travel' },
-  { id: 'games', art: 'games', label: 'Video games' },
-  { id: 'reading', art: 'reading', label: 'Reading' },
-  { id: 'lifting', art: 'lifting', label: 'Weightlifting' },
+  { id: "family", art: "family", label: "Husband and dad" },
+  { id: "dog", art: "dog", label: "One mini Aussie" },
+  { id: "cats", art: "cats", label: "Two cats" },
+  { id: "ai", art: "ai", label: "AI experiments" },
+  { id: "travel", art: "travel", label: "Travel" },
+  { id: "games", art: "games", label: "Video games" },
+  { id: "reading", art: "reading", label: "Reading" },
+  { id: "lifting", art: "lifting", label: "Weightlifting" },
 ];
 
 // ---------------------------------------------------------------- side quests
 
-
 /** The four big, playful side-quest tiles. No sub-text. */
 export const sideQuests: SideQuest[] = [
-  { id: 'site', icon: 'web', label: 'jolliffe.app' },
-  { id: 'games', icon: 'game', label: 'Personal video games' },
-  { id: 'video', icon: 'video', label: 'AI video' },
-  { id: 'hackathon', icon: 'star', label: 'Hackathon winner' },
+  { id: "site", icon: "web", label: "jolliffe.app" },
+  { id: "games", icon: "game", label: "Personal video games" },
+  { id: "video", icon: "video", label: "AI video" },
+  { id: "hackathon", icon: "star", label: "Hackathon winner" },
 ];
 
 // ---------------------------------------------------------------- text inside the signature visuals
 
 export const visualText = {
-  slideBuilder: { inputs: ['CSV', 'CSV'], output: 'Slide' },
+  slideBuilder: { inputs: ["CSV", "CSV"], output: "Slide" },
   purpleCollapse: {
     spellings: [
-      'purple', 'Purpel', 'PRPL', 'violet', 'morado', 'lila',
-      'viola', 'indigo', 'periwinkle', 'lavender', 'plum', 'mauve',
-      'Royal Purple', 'Grape Crush', 'Midnight Orchid', 'purple/dk', 'Dk Purple', 'purplish',
+      "purple",
+      "Purpel",
+      "PRPL",
+      "violet",
+      "morado",
+      "lila",
+      "viola",
+      "indigo",
+      "periwinkle",
+      "lavender",
+      "plum",
+      "mauve",
+      "Royal Purple",
+      "Grape Crush",
+      "Midnight Orchid",
+      "purple/dk",
+      "Dk Purple",
+      "purplish",
     ],
-    family: 'Purple',
+    family: "Purple",
   },
-  matchConfidence: { score: 'match 94%' },
-  migrationFlow: { from: 'Incumbent platform', to: 'Vantage' },
+  matchConfidence: { score: "match 94%" },
+  migrationFlow: { from: "Incumbent platform", to: "Vantage" },
   insightPipeline: {
-    stages: ['Analysts', 'Validator', 'Judge'],
-    verbs: ['propose', 'check', 'rank'],
+    stages: ["Analysts", "Validator", "Judge"],
+    verbs: ["propose", "check", "rank"],
   },
-  manualGrind: { steps: ['Report builder', 'Copy', 'Paste', 'Chart'], caption: 'By hand, every month' },
+  manualGrind: {
+    steps: ["Report builder", "Copy", "Paste", "Chart"],
+    caption: "By hand, every month",
+  },
   filterVanish: {
-    filter: 'Colour: Purple',
-    tag: 'Marketplace',
-    lost: 'Lost sale',
-    caption: 'Invisible products. Lost sales.',
+    filter: "Colour: Purple",
+    tag: "Marketplace",
+    lost: "Lost sale",
+    caption: "Invisible products. Lost sales.",
   },
   schemaMap: {
-    from: 'Cluster catalog',
-    to: 'Retailer schema',
+    from: "Cluster catalog",
+    to: "Retailer schema",
     fields: [
-      ['color_family', 'Colour'],
-      ['material', 'Fabric'],
-      ['fit', 'Fit'],
+      ["color_family", "Colour"],
+      ["material", "Fabric"],
+      ["fit", "Fit"],
     ],
   },
   platformLoop: {
-    stages: ['Catalog and attribution in', 'Fresh data in the UI', 'Publish to ad servers', 'Measurement back as insights'],
-  },
-  idMismatch: { left: 'Retailer listing', right: 'Catalog entry', ids: ['UPC', 'GTIN', 'EAN', 'Model'] },
-  confidenceApi: {
-    inputs: ['GTIN', 'Model number', 'Product name'],
-    cases: [
-      ['UPC + model match', '100%'],
-      ['Title only', 'Not enough'],
+    stages: [
+      "Catalog and attribution in",
+      "Fresh data in the UI",
+      "Publish to ad servers",
+      "Measurement back as insights",
     ],
-    label: 'Match confidence',
-    check: 'Real GTIN check',
+  },
+  idMismatch: {
+    left: "Retailer listing",
+    right: "Catalog entry",
+    ids: ["UPC", "GTIN", "EAN", "Model"],
+  },
+  confidenceApi: {
+    inputs: ["GTIN", "Model number", "Product name"],
+    cases: [
+      ["UPC + model match", "100%"],
+      ["Title only", "Not enough"],
+    ],
+    label: "Match confidence",
+    check: "Real GTIN check",
   },
   schemaValues: {
-    caption: 'We say blue. They say teal.',
+    caption: "We say blue. They say teal.",
     pairs: [
-      ['Blue', 'Teal'],
-      ['Knit', 'Mesh knit'],
-      ['Regular', 'True to size'],
+      ["Blue", "Teal"],
+      ["Knit", "Mesh knit"],
+      ["Regular", "True to size"],
     ],
   },
   clusterIntro: {
-    product: 'Cluster',
-    feeds: ['Marketplace sales data', 'Catalog data'],
-    via: 'API',
-    role: 'Head of Sales Engineering',
-    output: 'Something people want',
+    product: "Cluster",
+    feeds: ["Marketplace sales data", "Catalog data"],
+    via: "API",
+    role: "Head of Sales Engineering",
+    output: "Something people want",
   },
   pushLive: {
-    from: 'Cluster catalog',
-    via: 'Mirakl APIs',
-    to: 'Retailer site',
-    caption: 'Products back in the filter',
+    from: "Cluster catalog",
+    via: "Mirakl APIs",
+    to: "Retailer site",
+    caption: "Products back in the filter",
   },
-  clusterResult: { gauges: ['Coverage', 'Precision'], partner: 'Mirakl', caption: 'Acquisition talks' },
+  clusterResult: {
+    gauges: ["Coverage", "Precision"],
+    partner: "Mirakl",
+    caption: "Acquisition talks",
+  },
   oneLogin: {
-    user: 'Advertiser',
-    door: 'One login',
-    systems: ['SSO', 'Brand-to-advertiser mapping', 'Automatic account creation', 'Creative tool via SDK'],
+    user: "Advertiser",
+    door: "One login",
+    systems: [
+      "SSO",
+      "Brand-to-advertiser mapping",
+      "Automatic account creation",
+      "Creative tool via SDK",
+    ],
   },
   launchPlan: {
-    rows: ['Migration rounds', 'Testing', 'Daily partner calls', 'External integrations', 'Teams'],
-    rounds: ['Round 1', 'Round 2', 'Round 3'],
-    integrations: ['Integration 1', 'Integration 2'],
-    teams: ['Engineering x3', 'Account', 'Support'],
+    rows: [
+      "Migration rounds",
+      "Testing",
+      "Daily partner calls",
+      "External integrations",
+      "Teams",
+    ],
+    rounds: ["Round 1", "Round 2", "Round 3"],
+    integrations: ["Integration 1", "Integration 2"],
+    teams: ["Engineering x3", "Account", "Support"],
   },
-  vantageResult: { from: 'Zero', to: '$XXM+', lines: ['Company 2X → 1XX people', 'Product team 1 → 8'] },
-  creativeFanOut: { ratios: ['1:1', '4:5', '9:16', '16:9'] },
+  vantageResult: {
+    from: "Zero",
+    to: "$XXM+",
+    lines: ["Company 2X → 1XX people", "Product team 1 → 8"],
+  },
+  creativeFanOut: { ratios: ["1:1", "4:5", "9:16", "16:9"] },
   /** "My bet": AI-referred visits to U.S. retail sites. Traffic is the setup; conversion is the story. */
   aiShoppingEvidence: {
     traffic: {
-      title: 'AI visits to U.S. retail sites',
-      note: 'Index, Oct 2024 = 1.0x',
-      callout: { value: 18.7, decimals: 1, prefix: '', suffix: 'x', label: 'AI visits since Oct 2024' },
-      baseline: '1.0x · Oct 2024',
-      estimated: 'estimated',
-      unit: 'x',
+      title: "AI visits to U.S. retail sites",
+      note: "Index, Oct 2024 = 1.0x",
+      callout: {
+        value: 18.7,
+        decimals: 1,
+        prefix: "",
+        suffix: "x",
+        label: "AI visits since Oct 2024",
+      },
+      baseline: "1.0x · Oct 2024",
+      estimated: "estimated",
+      unit: "x",
       yTicks: [0, 5, 10, 15, 20],
       /** The time axis runs from `start` to `end` (year, month 1–12). */
       start: { year: 2024, month: 10 },
@@ -713,10 +778,16 @@ export const visualText = {
       ],
     },
     conversion: {
-      title: 'Likelihood to convert, AI vs. non-AI visits',
-      callout: { value: 90, decimals: 0, prefix: '+', suffix: '%', label: 'more likely to convert · Sep 2026' },
-      zeroLabel: 'non-AI visits',
-      unit: '%',
+      title: "Likelihood to convert, AI vs. non-AI visits",
+      callout: {
+        value: 90,
+        decimals: 0,
+        prefix: "+",
+        suffix: "%",
+        label: "more likely to convert · Sep 2026",
+      },
+      zeroLabel: "non-AI visits",
+      unit: "%",
       /** Percent vs. non-AI visits, in time order. A label's last word is set on its own line. */
       bars: [
         { label: "Jan '25", value: -49 },
@@ -731,78 +802,106 @@ export const visualText = {
         { label: "Sep '26", value: 90 },
       ],
     },
-    source: 'AI-referred visits to U.S. retail sites · Source: Adobe Digital Insights, data to Sep 2026',
+    source:
+      "AI-referred visits to U.S. retail sites · Source: Adobe Digital Insights, data to Sep 2026",
   },
   /**
    * "The catalog becomes the retailer's voice": the market before and after agents.
    * Each flow step is an icon (drawn in BeforeAfter.tsx) and a label of one or two lines.
    */
   beforeAfter: {
-    before: {
-      title: 'E-commerce today',
-      flow: [
-        { icon: 'shopper', label: ['Shopper'] },
-        { icon: 'search', label: ['Search and', 'filters'] },
-        { icon: 'page', label: ['Product', 'page'] },
-        { icon: 'buy', label: ['Buy'] },
-      ],
-    },
-    after: {
-      title: 'Agentic commerce',
-      flow: [
-        { icon: 'shopper', label: ['Shopper'] },
-        { icon: 'agent', label: ['Agent'] },
-        { icon: 'catalog', label: ['Catalog'] },
-        { icon: 'buy', label: ['Buy'] },
-      ],
-    },
+    before: { title: "E-commerce today" },
+    after: { title: "Agentic commerce" },
     rows: [
-      { label: 'Marketing', before: 'Ads and SEO are your marketing.', after: 'Your catalog is your marketing.' },
-      { label: 'Sales', before: 'Your website is your sales engine.', after: 'Your catalog is your sales engine.' },
-      { label: 'Product', before: 'Your pages are your product.', after: 'Your data is your product.' },
+      {
+        before: "Ads and SEO are your marketing.",
+        after: "Your catalog is your marketing.",
+      },
+      {
+        before: "Your website is your sales engine.",
+        after: "Your catalog is your sales engine.",
+      },
+      {
+        before: "Your pages are your product.",
+        after: "Your data is your product.",
+      },
     ],
-    caption: 'Bad data used to drop you from the filter. Now it drops you from the answer.',
+  },
+  /** "Where I would start": a 30 / 60 / 90 timeline, one question per milestone. */
+  plan90: {
+    unit: "DAY",
+    steps: [
+      {
+        day: "30",
+        question: ["What's missing?"],
+        detail: [
+          "What an agent needs from",
+          "the catalog that a",
+          "shopper never did.",
+        ],
+      },
+      {
+        day: "60",
+        question: ["What do we fix first?"],
+        detail: ["The gaps that hurt", "the answer most."],
+      },
+      {
+        day: "90",
+        question: ["How do we know", "it worked?"],
+        detail: ["Proof that the answer", "got better."],
+      },
+    ],
   },
   /** "Let's build it together": a two-player co-op invite. Player 2 is the open slot. */
   coOp: {
-    mode: 'CO-OP MODE',
-    player1: { label: 'PLAYER 1', name: profile.name, level: `LV ${heroNow.level}`, ready: 'READY' },
-    player2: { label: 'PLAYER 2', join: 'PRESS START TO JOIN' },
-    objective: { kicker: 'OBJECTIVE', label: 'The AI catalog' },
+    mode: "CO-OP MODE",
+    player1: {
+      label: "PLAYER 1",
+      name: profile.name,
+      level: `LV ${heroNow.level}`,
+      ready: "READY",
+    },
+    player2: { label: "PLAYER 2", join: "PRESS START TO JOIN" },
+    objective: { kicker: "OBJECTIVE", label: "The AI catalog" },
   },
 };
 
 // ---------------------------------------------------------------- UI strings
 
 export const ui = {
-  logoAlt: { npd: 'NPD Group, now Circana', cluster: 'Cluster', vantage: 'Vantage' },
-  pressStart: 'Press start',
-  /** Shown beside the next level on the closing beat. */
-  loading: 'loading…',
-  levelPrefix: 'LV',
-  levelUp: 'Level up!',
-  statTags: {
-    signature: 'Signature',
+  logoAlt: {
+    npd: "NPD Group, now Circana",
+    cluster: "Cluster",
+    vantage: "Vantage",
   },
-  catalog: 'Catalog',
+  pressStart: "Press start",
+  /** Shown beside the next level on the closing beat. */
+  loading: "loading…",
+  levelPrefix: "LV",
+  levelUp: "Level up!",
+  statTags: {
+    signature: "Signature",
+  },
+  catalog: "Catalog",
   /** Roman numerals for catalog motif tiers 0–4. */
-  tiers: ['I', 'II', 'III', 'IV', 'V'],
+  tiers: ["I", "II", "III", "IV", "V"],
   /** Tiny label on the side-quest cards that open. */
-  openCard: 'Open',
+  openCard: "Open",
   /** Tiny tag on a roadmap theme tile that opens. */
-  openTheme: 'Open ▸',
+  openTheme: "Open ▸",
   hints: {
     /** The HUD hint for the number keys that open something here, e.g. "1 · open", "1 · 2 · open", "1–3 · open". */
     open: (keys: number[]): string => {
-      if (keys.length === 0) return '';
+      if (keys.length === 0) return "";
       const first = keys[0]!;
       const last = keys[keys.length - 1]!;
-      if (keys.length > 2 && last - first === keys.length - 1) return `${first}–${last} · open`;
-      return `${keys.join(' · ')} · open`;
+      if (keys.length > 2 && last - first === keys.length - 1)
+        return `${first}–${last} · open`;
+      return `${keys.join(" · ")} · open`;
     },
-    close: 'Esc · close',
+    close: "Esc · close",
     /** In an open detail with more than one step. */
-    steps: '← → · step   Esc · close',
+    steps: "← → · step   Esc · close",
   },
   /** The step counter in an open detail's kicker, e.g. "Identity resolution · 1/2". */
   stepCounter: (title: string, step: number, total: number): string =>
@@ -810,18 +909,21 @@ export const ui = {
   /** Tooltip and label on each progress diamond in the HUD. */
   jumpTo: (name: string): string => `Jump to ${name}`,
   buttons: {
-    prev: 'Previous',
-    next: 'Next',
+    prev: "Previous",
+    next: "Next",
   },
-  progressLabel: 'Progress',
-  keyHintsTitle: 'Controls',
+  progressLabel: "Progress",
+  keyHintsTitle: "Controls",
   keyHints: [
-    { keys: ['→', 'Space', 'Enter'], action: 'Next (next step in an open theme)' },
-    { keys: ['←'], action: 'Back (previous step in an open theme)' },
-    { keys: ['Esc', '↑'], action: 'Close' },
-    { keys: ['1–5'], action: 'Open a theme or card (on beats that have one)' },
-    { keys: ['S'], action: 'Side quests' },
-    { keys: ['Home'], action: 'Title' },
-    { keys: ['H'], action: 'Toggle this help' },
+    {
+      keys: ["→", "Space", "Enter"],
+      action: "Next (next step in an open theme)",
+    },
+    { keys: ["←"], action: "Back (previous step in an open theme)" },
+    { keys: ["Esc", "↑"], action: "Close" },
+    { keys: ["1–5"], action: "Open a theme or card (on beats that have one)" },
+    { keys: ["S"], action: "Side quests" },
+    { keys: ["Home"], action: "Title" },
+    { keys: ["H"], action: "Toggle this help" },
   ] satisfies KeyHint[],
 };

@@ -1,0 +1,86 @@
+/* Plan90 ("Where I would start"): base = finished frame. */
+.vis-p90__track {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.3;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-p90__track-on {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-p90__track-head {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.5;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-p90__unit {
+  fill: var(--vis-cyan-2);
+  fill-opacity: 0.8;
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 6px;
+}
+.vis-p90__day {
+  fill: var(--vis-gold);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 104px;
+  letter-spacing: -2px;
+}
+.vis-p90__node {
+  fill: var(--vis-gold);
+  stroke: var(--vis-navy-2);
+  stroke-width: 6;
+}
+.vis-p90__q {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 38px;
+}
+.vis-p90__detail {
+  fill: var(--vis-cyan-2);
+  fill-opacity: 0.85;
+  font-family: var(--vis-font-cond);
+  font-weight: 500;
+  font-size: 24px;
+}
+.vis-p90__step {
+  transform-box: view-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-p90.is-on .vis-p90__track-on {
+    stroke-dasharray: 1;
+    animation: vis-p90-draw 1300ms var(--vis-out) both;
+  }
+  .vis-p90.is-on .vis-p90__step {
+    animation: vis-p90-rise 420ms var(--vis-out) var(--d, 0ms) both;
+  }
+}
+@keyframes vis-p90-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-p90-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1260,6 +1260,7 @@
 }
 
 /* "The catalog becomes the retailer's voice": headline on top, the before/after fills the rest */
+.panel--visual-plan90 .panel__visual,
 .panel--visual-beforeAfter .panel__visual {
   width: 100cqw;
   height: 100cqh;
