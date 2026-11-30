@@ -25,7 +25,7 @@ function burstPoints(cx: number, cy: number, r1: number, r2: number, n: number):
 const BURST = burstPoints(132, 146, 62, 47, 12);
 
 /** A navy disc with an icon in it (the AI sparkle, an agent). */
-function Badge({ cx, cy, r, icon }: { cx: number; cy: number; r: number; icon: 'ai' | 'agent' }) {
+function Badge({ cx, cy, r, icon }: { cx: number; cy: number; r: number; icon: 'ai' | 'agent' | 'engineers' }) {
   const s = r * 1.3;
   return (
     <g className="tart__badge">
@@ -105,22 +105,21 @@ export function TrophyArt({ achievement }: { achievement: Achievement }): ReactE
           <Badge cx={160} cy={108} r={34} icon="ai" />
         </Svg>
       );
-    case 'agents':
-      // two agents, each with what it makes: a chart, an image
+    case 'teams':
+      // three teams feeding one shared platform
       return (
         <Svg>
-          <Badge cx={52} cy={54} r={32} icon="agent" />
-          <g transform="translate(84 66)">
-            <rect width="50" height="50" rx="5" className="tart__tile" />
-            <rect x="9" y="28" width="8" height="14" className="tart__bar" />
-            <rect x="21" y="19" width="8" height="23" className="tart__bar" />
-            <rect x="33" y="10" width="8" height="32" className="tart__bar" />
-          </g>
-          <Badge cx={152} cy={156} r={32} icon="agent" />
-          <g transform="translate(62 144)">
-            <rect width="50" height="50" rx="5" className="tart__tile" />
-            <path d="M7 42l11-13 8 8 7-7 10 12" className="tart__tile-line" />
-            <circle cx="35" cy="14" r="5" className="tart__tile-img" />
+          <path className="tart__arrow" d="M36 70v36q0 14 14 14h100q14 0 14-14V70M100 70v72" />
+          <Badge cx={36} cy={46} r={26} icon="engineers" />
+          <Badge cx={100} cy={46} r={26} icon="engineers" />
+          <Badge cx={164} cy={46} r={26} icon="engineers" />
+          <g transform="translate(30 142)">
+            <rect width="140" height="52" rx="6" className="tart__tile" />
+            <rect x="10" y="10" width="32" height="32" rx="3" className="tart__tile-img" />
+            <g className="tart__row">
+              <path d="M52 19h74" />
+              <path d="M52 33h52" />
+            </g>
           </g>
         </Svg>
       );

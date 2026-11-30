@@ -169,7 +169,7 @@ export interface Stat {
 }
 
 /** The small picture drawn in each trophy tile on "PM skills" beat 2 (src/screens/TrophyArt.tsx). */
-export type TrophyArtName = 'zero-to-product' | 'campaigns' | 'enrichment' | 'agents';
+export type TrophyArtName = 'zero-to-product' | 'campaigns' | 'enrichment' | 'teams';
 
 export interface Achievement {
   id: string;
@@ -283,7 +283,7 @@ export const achievements: Achievement[] = [
   { id: 'launch', art: 'zero-to-product', label: 'New product, built from zero', figures: ['0', '$XXM+'] },
   { id: 'platform', art: 'campaigns', label: 'Enterprise-scale products that perform', figures: ['100K+', '$XXXM'] },
   { id: 'enrichment', art: 'enrichment', label: 'AI catalog enrichment', figures: [] },
-  { id: 'agentic', art: 'agents', label: 'Built an agentic platform', figures: [] },
+  { id: 'teams', art: 'teams', label: 'Many teams, one platform', figures: [] },
 ];
 
 // ---------------------------------------------------------------- openable cards
