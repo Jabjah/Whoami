@@ -19,7 +19,7 @@ One clear point per press. The warm cover background is the world; everything el
 - **One panel at a time.** The content area (`src/components/Content.tsx`) shows one large panel per beat. Next replaces it with a 300ms slide (none under `prefers-reduced-motion`). A thin breadcrumb names the chapter, with one dot per beat.
 - **Roadmaps and openable detail.** Each career chapter is told in one or two slides. A roadmap beat (`themes`) shows the chapter's core themes as numbered tiles on a road; a theme with `steps` opens on request (click, or its number key 1–5) into the shared overlay, the hero still visible. Inside: → · Space · Enter · click go to the next step and the last step closes back to the roadmap (never advancing the deck); ← goes back a step (closes on the first); Esc closes; another number key switches theme. A beat can also carry `cards` (a small corner chip, one step). The HUD hint shows the keys (e.g. "1–3 · open").
 - **A warm start.** Press start opens "Who I am" first: one beat, a comic grid of small drawings (family, the dog, the cats, travel, video games, reading, weightlifting).
-- **Stats appear once**, on "PM skills". Nowhere else. They are a relative scale: bar lengths only (from `value` in `stats`), never printed numbers. Each row ends in small footnote chips (`sources`: `{ label, screen, beat }`) that jump to the beat where the skill was earned; a "↩ PM skills · B" chip then sits in the HUD, and B (or a click) returns to the beat you left. The return clears once used or on the title.
+- **Stats appear once**, on "PM skills". Nowhere else. They are a relative scale: bar lengths only (from `value` in `stats`), never printed numbers.
 - **Levelling up is the hero changing**: at a level-up beat the avatar changes stage, the level badge counts up and a small LEVEL UP burst appears.
 - White INK panels carry the story; navy SYSTEM panels carry data and the signature visuals.
 
@@ -27,7 +27,7 @@ One clear point per press. The warm cover background is the world; everything el
 | --- | --- |
 | `title` | 1 — cover, hero on the right, press start |
 | `about` | 1 — "Who I am": "Off the clock", seven illustrated tiles (family, dog, cats, then four hobbies) |
-| `character` | 1 — "PM skills": six skills on a relative scale (bars, no numbers) with footnote chips |
+| `character` | 1 — "PM skills": six skills on a relative scale (bars, no numbers) |
 | `quests` | 1 — "What I've unlocked": four big picture tiles (0 → $XXM+, 100K+ campaigns, catalog enrichment → acquisition talks, agentic products) and two small captions |
 | `rewind` | 1 — "Let's rewind a few levels." Badge rolls 36 → 13 |
 | `chapter-1` | 2 — NPD Group: Director, kicker "Where I learned retail strategy" (LV 21, beat 1) with the retailer hub, three "what I learned" lines and the Insight Finder card (key 1); marketplaces |
@@ -72,7 +72,6 @@ Theme values live in `src/styles/tokens.css`; shared INK and SYSTEM building blo
 | Esc · ↑ | Close an open theme or card |
 | 1–5 | Open a theme or card where a beat has one (or click it); another number switches theme |
 | S | Side quests from "PM skills", Chapter 3 or "What's next"; press again to return |
-| B | Back to "PM skills" after jumping from one of its footnotes |
 | Home | Back to the title |
 | H | Toggle the key-hint overlay |
 

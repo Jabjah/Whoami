@@ -171,7 +171,7 @@ export interface Stat {
   /** Sets the bar's length only (relative to the other skills); never printed. */
   value: number;
   /** Footnote chips at the right end of the row; a click jumps to that beat (B returns). */
-  sources: StatSource[];
+  sources?: StatSource[];
   /** One of the two signature stats. */
   signature?: true;
   /**
@@ -267,58 +267,37 @@ export const heroStart: LevelUp = { stage: 0, level: 13 };
 
 export const stats: Stat[] = [
   {
-    id: 'problem-solving',
-    label: 'Problem Solving',
-    value: 95,
-    signature: true,
-    sources: [
-      { label: 'NPD', screen: 'chapter-1', beat: 0 },
-      { label: 'Cluster', screen: 'chapter-2', beat: 0 },
-    ],
-  },
-  {
     id: 'curiosity',
     label: 'Curiosity',
     value: 95,
     signature: true,
-    sources: [
-      { label: 'Off the clock', screen: 'about', beat: 0 },
-      { label: 'Side quests', screen: 'side-quests', beat: 0 },
-    ],
+  },
+  {
+    id: 'problem-solving',
+    label: 'Problem Solving',
+    value: 95,
+    signature: true,
   },
   {
     id: 'catalog-data',
     label: 'Catalog and Commerce Data',
     value: 90,
-    sources: [
-      { label: 'NPD', screen: 'chapter-1', beat: 0 },
-      { label: 'Cluster', screen: 'chapter-2', beat: 0 },
-    ],
   },
   {
     id: 'ai-product',
     label: 'AI Product Building',
     value: 85,
-    sources: [
-      { label: 'Cluster', screen: 'chapter-2', beat: 0 },
-      { label: 'Vantage', screen: 'chapter-3', beat: 0 },
-    ],
   },
   {
     id: 'enterprise',
     label: 'Enterprise Launches and Partners',
     value: 85,
-    sources: [{ label: 'Vantage', screen: 'chapter-3', beat: 0 }],
   },
   {
     id: 'evals',
     label: 'Evals',
     value: 80,
     levelling: { label: 'Evals at Scale', value: 60 },
-    sources: [
-      { label: 'Cluster', screen: 'chapter-2', beat: 0 },
-      { label: 'Vantage', screen: 'chapter-3', beat: 0 },
-    ],
   },
 ];
 

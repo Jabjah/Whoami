@@ -1,6 +1,6 @@
-import clusterLogo from '../assets/logos/cluster.png';
-import npdLogo from '../assets/logos/npd.png';
-import vantageLogo from '../assets/logos/vantage.png';
+import clusterLogo from "../assets/logos/cluster.png";
+import npdLogo from "../assets/logos/npd.png";
+import vantageLogo from "../assets/logos/vantage.png";
 import {
   aboutTiles,
   achievementNotes,
@@ -17,27 +17,37 @@ import {
   type ScreenId,
   type Stat,
   type Theme,
-} from '../content';
-import { AboutArt } from '../art/AboutArt';
-import { BossSilhouette } from '../art/BossSilhouette';
-import { CatalogMotif } from '../art/CatalogMotif';
-import { Icon } from '../art/Icon';
-import { RetailerFlow } from './RetailerFlow';
-import { TrophyArt } from './TrophyArt';
-import { VisualBox, visualComponent } from './Visual';
-import './panels.css';
+} from "../content";
+import { AboutArt } from "../art/AboutArt";
+import { BossSilhouette } from "../art/BossSilhouette";
+import { CatalogMotif } from "../art/CatalogMotif";
+import { Icon } from "../art/Icon";
+import { RetailerFlow } from "./RetailerFlow";
+import { TrophyArt } from "./TrophyArt";
+import { VisualBox, visualComponent } from "./Visual";
+import "./panels.css";
 
 /*
  * One panel per press. Every panel is a pure function of its props (never of the nav
  * state), so the outgoing panel can keep rendering while it slides away.
  */
 
-const LOGOS: Record<LogoName, string> = { npd: npdLogo, cluster: clusterLogo, vantage: vantageLogo };
+const LOGOS: Record<LogoName, string> = {
+  npd: npdLogo,
+  cluster: clusterLogo,
+  vantage: vantageLogo,
+};
 
 /** The company's logo in the panel's top-right corner. */
 function BeatLogo({ name }: { name?: LogoName }) {
   if (!name) return null;
-  return <img className={`beat-logo beat-logo--${name}`} src={LOGOS[name]} alt={ui.logoAlt[name]} />;
+  return (
+    <img
+      className={`beat-logo beat-logo--${name}`}
+      src={LOGOS[name]}
+      alt={ui.logoAlt[name]}
+    />
+  );
 }
 
 function Kicker({ text }: { text: string }) {
@@ -64,7 +74,11 @@ function Lines({ lines }: { lines: string[] }) {
   return (
     <ul className="lines">
       {lines.map((line, i) => (
-        <li key={line} className="lines__line" style={{ animationDelay: `${150 + i * 140}ms` }}>
+        <li
+          key={line}
+          className="lines__line"
+          style={{ animationDelay: `${150 + i * 140}ms` }}
+        >
           {line}
         </li>
       ))}
@@ -74,7 +88,7 @@ function Lines({ lines }: { lines: string[] }) {
 
 /** A product-graph glyph (nodes and edges), in the Icon style; other names come from Icon. */
 function LineIcon({ name, size }: { name: LineIconName; size: number }) {
-  if (name !== 'graph') return <Icon name={name} size={size} />;
+  if (name !== "graph") return <Icon name={name} size={size} />;
   return (
     <svg
       width={size}
@@ -102,7 +116,11 @@ function IconLines({ lines }: { lines: IconLine[] }) {
   return (
     <ul className="ilines">
       {lines.map((l, i) => (
-        <li key={l.text} className="ilines__line" style={{ animationDelay: `${150 + i * 140}ms` }}>
+        <li
+          key={l.text}
+          className="ilines__line"
+          style={{ animationDelay: `${150 + i * 140}ms` }}
+        >
           <span className="ilines__icon">
             <LineIcon name={l.icon} size={40} />
           </span>
@@ -114,11 +132,23 @@ function IconLines({ lines }: { lines: IconLine[] }) {
 }
 
 /** A small openable chip in the panel's bottom-right corner (click or its number key). */
-function CornerCards({ cards, onOpen }: { cards: Card[]; onOpen: (i: number) => void }) {
+function CornerCards({
+  cards,
+  onOpen,
+}: {
+  cards: Card[];
+  onOpen: (i: number) => void;
+}) {
   return (
     <div className="corner-cards">
       {cards.map((c, i) => (
-        <button key={c.id} type="button" className="side__chip corner-cards__chip sys" data-no-advance onClick={() => onOpen(i)}>
+        <button
+          key={c.id}
+          type="button"
+          className="side__chip corner-cards__chip sys"
+          data-no-advance
+          onClick={() => onOpen(i)}
+        >
           <span className="side__chip-icon">
             <Icon name={c.icon} size={30} />
           </span>
@@ -174,27 +204,47 @@ function roadPath(boxes: TileBox[]): string {
       const bend = p.cx > 50 ? 99 : 1;
       return `C${bend} ${p.cy} ${bend} ${b.cy} ${b.cx} ${b.cy}`;
     })
-    .join(' ');
+    .join(" ");
 }
 
-const ROAD_FIELDS = ['teal', 'lilac', 'sunset', 'sky', 'mint'] as const;
+const ROAD_FIELDS = ["teal", "lilac", "sunset", "sky", "mint"] as const;
 
 /** A roadmap beat: kicker, headline, sub, then the themes as numbered tiles joined by a road. */
-function RoadmapPanel({ beat, themes, onOpen }: { beat: Beat; themes: Theme[]; onOpen: (i: number) => void }) {
+function RoadmapPanel({
+  beat,
+  themes,
+  onOpen,
+}: {
+  beat: Beat;
+  themes: Theme[];
+  onOpen: (i: number) => void;
+}) {
   const boxes = roadLayout(themes.length);
   const compact = themes.length > 3;
   return (
-    <section className={`panel panel--ink panel--tiles${beat.levelUp ? ' panel--levelup' : ''}`}>
+    <section
+      className={`panel panel--ink panel--tiles${beat.levelUp ? " panel--levelup" : ""}`}
+    >
       <BeatLogo name={beat.logo} />
       <div className="panel__text">
         <Kicker text={beat.kicker} />
         <h2 className="headline">{beat.headline}</h2>
         {beat.sub && <p className="sub">{beat.sub}</p>}
       </div>
-      <div className={`road${compact ? ' road--compact' : ''}`}>
-        <svg className="road__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {(['edge', 'bed', 'dash'] as const).map((layer) => (
-            <path key={layer} className={`road__${layer}`} d={roadPath(boxes)} vectorEffect="non-scaling-stroke" />
+      <div className={`road${compact ? " road--compact" : ""}`}>
+        <svg
+          className="road__svg"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {(["edge", "bed", "dash"] as const).map((layer) => (
+            <path
+              key={layer}
+              className={`road__${layer}`}
+              d={roadPath(boxes)}
+              vectorEffect="non-scaling-stroke"
+            />
           ))}
         </svg>
         {themes.map((t, i) => {
@@ -206,8 +256,8 @@ function RoadmapPanel({ beat, themes, onOpen }: { beat: Beat; themes: Theme[]; o
             width: `${box.w}%`,
             height: `${box.h}%`,
             animationDelay: `${120 + i * 110}ms`,
-            ['--field' as string]: `var(--field-${ROAD_FIELDS[i % ROAD_FIELDS.length]})`,
-            ['--tilt' as string]: `${i % 2 === 0 ? -1.2 : 1.2}deg`,
+            ["--field" as string]: `var(--field-${ROAD_FIELDS[i % ROAD_FIELDS.length]})`,
+            ["--tilt" as string]: `${i % 2 === 0 ? -1.2 : 1.2}deg`,
           };
           const inner = (
             <>
@@ -232,7 +282,12 @@ function RoadmapPanel({ beat, themes, onOpen }: { beat: Beat; themes: Theme[]; o
               {inner}
             </button>
           ) : (
-            <div key={t.id} className="ctiles__tile road__tile is-static" data-no-advance style={style}>
+            <div
+              key={t.id}
+              className="ctiles__tile road__tile is-static"
+              data-no-advance
+              style={style}
+            >
               {inner}
             </div>
           );
@@ -257,7 +312,13 @@ function EndingPanel({ beat, level }: { beat: Beat; level: number }) {
 }
 
 /** The story panel: kicker, one big headline, optional sub, one picture. */
-export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) => void }) {
+export function StoryPanel({
+  beat,
+  onOpen,
+}: {
+  beat: Beat;
+  onOpen: (i: number) => void;
+}) {
   if (beat.ending) return <EndingPanel beat={beat} level={beat.ending.level} />;
   if (beat.picture) {
     return (
@@ -268,25 +329,34 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
           <h2 className="headline headline--threat">{beat.headline}</h2>
           {beat.sub && <p className="sub sub--threat">{beat.sub}</p>}
         </div>
-        <div className={`threat__art${beat.caption ? ' threat__art--captioned' : ''}`}>
+        <div
+          className={`threat__art${beat.caption ? " threat__art--captioned" : ""}`}
+        >
           <BossSilhouette id={beat.picture} size={beat.caption ? 390 : 430} />
-          {beat.caption && <span className="threat__caption mono">{beat.caption}</span>}
+          {beat.caption && (
+            <span className="threat__caption mono">{beat.caption}</span>
+          )}
         </div>
       </section>
     );
   }
 
-  if (beat.themes) return <RoadmapPanel beat={beat} themes={beat.themes} onOpen={onOpen} />;
+  if (beat.themes)
+    return <RoadmapPanel beat={beat} themes={beat.themes} onOpen={onOpen} />;
 
   const hasVisual = Boolean(beat.visual && visualComponent(beat.visual));
   const hasPicture = hasVisual || Boolean(beat.figure);
-  const layout = beat.motif ? ' panel--motif' : hasPicture ? ' panel--with-picture' : ' panel--plain';
-  const figureLines = beat.figure === 'retailer-flow' && beat.iconLines;
+  const layout = beat.motif
+    ? " panel--motif"
+    : hasPicture
+      ? " panel--with-picture"
+      : " panel--plain";
+  const figureLines = beat.figure === "retailer-flow" && beat.iconLines;
   return (
     <section
-      className={`panel panel--ink${layout}${hasVisual ? ` panel--visual panel--visual-${beat.visual}` : ''}${beat.levelUp ? ' panel--levelup' : ''}${
-        figureLines ? ' panel--figure-lines' : ''
-      }${beat.cards ? ' panel--has-cards' : ''}`}
+      className={`panel panel--ink${layout}${hasVisual ? ` panel--visual panel--visual-${beat.visual}` : ""}${beat.levelUp ? " panel--levelup" : ""}${
+        figureLines ? " panel--figure-lines" : ""
+      }${beat.cards ? " panel--has-cards" : ""}`}
     >
       <BeatLogo name={beat.logo} />
       <div className="panel__text">
@@ -296,7 +366,9 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
         {beat.footnote && <span className="footnote">{beat.footnote}</span>}
         {beat.lines && <Lines lines={beat.lines} />}
         {beat.iconLines && !figureLines && <IconLines lines={beat.iconLines} />}
-        {beat.chips && !beat.figure && <Chips chips={beat.chips} label={beat.chipsLabel} />}
+        {beat.chips && !beat.figure && (
+          <Chips chips={beat.chips} label={beat.chipsLabel} />
+        )}
       </div>
       {figureLines && (
         <div className="figure-row">
@@ -311,13 +383,17 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
           <VisualBox name={beat.visual} className="panel__visual" />
         </div>
       )}
-      {beat.figure === 'retailer-flow' && !figureLines && <RetailerFlow names={beat.chips ?? []} />}
+      {beat.figure === "retailer-flow" && !figureLines && (
+        <RetailerFlow names={beat.chips ?? []} />
+      )}
       {beat.motif && (
         <div className="panel__motif">
           <div className="panel__motif-art sys sys--gold">
             <CatalogMotif tier={4} size={420} />
           </div>
-          {beat.caption && <span className="caption panel__caption">{beat.caption}</span>}
+          {beat.caption && (
+            <span className="caption panel__caption">{beat.caption}</span>
+          )}
         </div>
       )}
       {beat.cards && <CornerCards cards={beat.cards} onOpen={onOpen} />}
@@ -327,47 +403,77 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
 
 type JumpTo = (screen: ScreenId, beat: number) => void;
 
-function StatRow({ stat, lit, onJump }: { stat: Stat; lit: boolean; onJump: JumpTo }) {
+function StatRow({
+  stat,
+  lit,
+  onJump,
+}: {
+  stat: Stat;
+  lit: boolean;
+  onJump: JumpTo;
+}) {
   const levelling = lit ? stat.levelling : undefined;
   // bar length only: the scale is relative, so no value is ever printed
   const value = levelling ? levelling.value : stat.value;
   const label = levelling ? levelling.label : stat.label;
-  const tag = stat.signature ? ui.statTags.signature : levelling ? ui.statTags.levelling : undefined;
+  const tag = stat.signature
+    ? ui.statTags.signature
+    : levelling
+      ? ui.statTags.levelling
+      : undefined;
   return (
-    <li className={`stat${stat.signature ? ' stat--sig' : ''}${levelling ? ' is-lit' : ''}`}>
+    <li
+      className={`stat${stat.signature ? " stat--sig" : ""}${levelling ? " is-lit" : ""}`}
+    >
       <span className="stat__label">
         {label}
         {tag && <span className="stat__tag mono">{tag}</span>}
       </span>
-      <span className="stat__sources" data-no-advance aria-label={ui.statSourcesLabel}>
-        {stat.sources.map((src) => (
-          <button
-            key={`${src.screen}/${src.beat}`}
-            type="button"
-            className="stat__source mono"
-            data-no-advance
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={(e) => {
-              e.stopPropagation();
-              onJump(src.screen, src.beat);
-            }}
-          >
-            {src.label}
-            <span className="stat__source-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </button>
-        ))}
-      </span>
+      {stat.sources && stat.sources.length > 0 && (
+        <span
+          className="stat__sources"
+          data-no-advance
+          aria-label={ui.statSourcesLabel}
+        >
+          {stat.sources.map((src) => (
+            <button
+              key={`${src.screen}/${src.beat}`}
+              type="button"
+              className="stat__source mono"
+              data-no-advance
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={(e) => {
+                e.stopPropagation();
+                onJump(src.screen, src.beat);
+              }}
+            >
+              {src.label}
+              <span className="stat__source-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </button>
+          ))}
+        </span>
+      )}
       <b className="stat__bar">
-        <i style={{ width: `${value}%`, ['--from' as string]: `${stat.value}%` }} />
+        <i
+          style={{ width: `${value}%`, ["--from" as string]: `${stat.value}%` }}
+        />
       </b>
     </li>
   );
 }
 
-/** "PM skills": six stats on a relative scale; footnotes jump to where each was earned; beat two drains evals. */
-export function StatsPanel({ beat, evalsLit, onJump }: { beat: Beat; evalsLit: boolean; onJump: JumpTo }) {
+/** "PM skills": six stats on a relative scale, bars only. */
+export function StatsPanel({
+  beat,
+  evalsLit,
+  onJump,
+}: {
+  beat: Beat;
+  evalsLit: boolean;
+  onJump: JumpTo;
+}) {
   return (
     <section className="panel panel--sys sys stats">
       <h2 className="stats__title">{beat.headline}</h2>
@@ -390,8 +496,15 @@ export function AboutPanel({ beat }: { beat: Beat }) {
       </header>
       <ul className="about__grid">
         {aboutTiles.map((t, i) => (
-          <li key={t.id} className={`about__tile about__tile--${t.id}`} style={{ animationDelay: `${80 + i * 90}ms` }}>
-            <span className={`about__art about__art--${t.id}`} aria-hidden="true">
+          <li
+            key={t.id}
+            className={`about__tile about__tile--${t.id}`}
+            style={{ animationDelay: `${80 + i * 90}ms` }}
+          >
+            <span
+              className={`about__art about__art--${t.id}`}
+              aria-hidden="true"
+            >
               <AboutArt name={t.art} />
             </span>
             <span className="about__label">{t.label}</span>
@@ -412,11 +525,19 @@ export function AchievementsPanel({ beat }: { beat: Beat }) {
       </header>
       <ul className="trophies__grid">
         {achievements.map((a, i) => (
-          <li key={a.id} className={`trophy trophy--${i + 1}`} style={{ animationDelay: `${i * 100}ms` }}>
+          <li
+            key={a.id}
+            className={`trophy trophy--${i + 1}`}
+            style={{ animationDelay: `${i * 100}ms` }}
+          >
             <span className="trophy__art">
               <TrophyArt achievement={a} />
             </span>
-            <span className={`trophy__label${a.label.length > 28 ? ' trophy__label--long' : ''}`}>{a.label}</span>
+            <span
+              className={`trophy__label${a.label.length > 28 ? " trophy__label--long" : ""}`}
+            >
+              {a.label}
+            </span>
           </li>
         ))}
       </ul>
@@ -442,12 +563,20 @@ export function RewindPanel({ beat }: { beat: Beat }) {
 }
 
 /** Side quests: four big playful tiles, then a quieter row of two openable chips. */
-export function SideQuestsPanel({ onOpen }: { onOpen: (index: number) => void }) {
+export function SideQuestsPanel({
+  onOpen,
+}: {
+  onOpen: (index: number) => void;
+}) {
   return (
     <section className="panel panel--bare side">
       <ul className="side__grid">
         {sideQuests.map((q, i) => (
-          <li key={q.id} className={`side__tile side__tile--${i + 1}`} style={{ animationDelay: `${i * 90}ms` }}>
+          <li
+            key={q.id}
+            className={`side__tile side__tile--${i + 1}`}
+            style={{ animationDelay: `${i * 90}ms` }}
+          >
             <span className="side__tile-block" aria-hidden="true">
               <Icon name={q.icon} size={110} />
             </span>
@@ -458,7 +587,13 @@ export function SideQuestsPanel({ onOpen }: { onOpen: (index: number) => void })
       <div className="side__open">
         <span className="side__open-label mono">{ui.openCard}</span>
         {featuredSideQuests.map((q, i) => (
-          <button key={q.id} type="button" className="side__chip sys" data-no-advance onClick={() => onOpen(i)}>
+          <button
+            key={q.id}
+            type="button"
+            className="side__chip sys"
+            data-no-advance
+            onClick={() => onOpen(i)}
+          >
             <span className="side__chip-key mono">{i + 1}</span>
             <span className="side__chip-icon">
               <Icon name={q.icon} size={34} />
