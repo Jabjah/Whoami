@@ -359,25 +359,25 @@
   padding-bottom: 18px;
   border-bottom: 1px solid var(--sys-line);
 }
-.stats__rows {
+.stats__body {
   flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+.stats__rows {
+  flex: none;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
 }
 .stat {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'label sources'
-    'bar bar';
-  align-items: end;
-  column-gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 10px;
-  transition: opacity 400ms var(--ease-out);
 }
 .stat__label {
-  grid-area: label;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -395,39 +395,7 @@
   text-transform: uppercase;
   letter-spacing: 1px;
 }
-.stat__sources {
-  grid-area: sources;
-  display: flex;
-  gap: 10px;
-}
-/* footnote chip: jumps to the beat where the skill was earned */
-.stat__source {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 12px 3px 14px;
-  border: 1.5px solid rgba(127, 233, 255, 0.45);
-  border-radius: 999px;
-  background: rgba(127, 233, 255, 0.06);
-  color: var(--sys-cyan-2);
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
-.stat__source:hover {
-  background: rgba(127, 233, 255, 0.2);
-  border-color: var(--sys-cyan);
-}
-.stat__source-arrow {
-  font-size: 18px;
-  color: var(--sys-cyan);
-}
 .stat__bar {
-  grid-area: bar;
   position: relative;
   height: 28px;
   border-radius: 14px;
@@ -473,94 +441,91 @@
   background: var(--sys-bar-gold);
   box-shadow: 0 0 14px var(--sys-gold);
 }
-.stat.is-lit .stat__tag {
-  color: var(--sys-green);
-  background: rgba(80, 255, 140, 0.12);
-  animation: sys-pulse 2.6s ease-in-out infinite;
+
+/* Beat 2: the bars narrow to the left and the achievements pop in on the right. The transition is
+   declared on the split state only, so going back to beat 1 restores full width at once. */
+.stats--split .stats__rows {
+  width: 53%;
+  transition: width 480ms var(--ease-out);
 }
-.stat.is-lit .stat__label {
-  color: var(--sys-green);
+.stats--split .stat__label {
+  font-size: 26px;
+  gap: 12px;
+  white-space: normal;
+  line-height: 1.1;
+  transition: font-size 480ms var(--ease-out);
 }
-.stat.is-lit .stat__bar > i {
-  background: repeating-linear-gradient(115deg, #3cc7ef 0 12px, #a9f3ff 12px 24px);
-  background-size: 52px 28px;
-  animation:
-    stat-drain 1400ms var(--ease-out) both,
-    sys-stripe-lg 2.4s linear infinite;
+.stats--split .stat__tag {
+  font-size: 17px;
+  padding: 1px 8px;
 }
-/* the bar drains from its full value (--from) to the levelling value */
-@keyframes stat-drain {
-  from {
-    width: var(--from);
-  }
-}
-@keyframes sys-stripe-lg {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 52px 0;
-  }
+.stats--split .stat__bar {
+  height: 24px;
 }
 
-/* ------------------------------------------------------------------ "What I've unlocked": four picture tiles */
-.trophies {
+/* ------------------------------------------------------------------ "PM skills" beat 2: Unlocked */
+.unlocked {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 43%;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 0 14px 4px 4px;
+  gap: 12px;
+  padding-left: 26px;
+  border-left: 1px solid var(--sys-line);
+  /* waits for the bars to clear the column before it shows */
+  animation: unlocked-in 240ms var(--ease-out) 280ms both;
 }
-.trophies__head {
+@keyframes unlocked-in {
+  from {
+    opacity: 0;
+  }
+}
+.unlocked__title {
   flex: none;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.trophies__title {
-  font-family: var(--font-comic);
-  font-weight: 400;
-  font-size: 60px;
-  letter-spacing: 2px;
-  line-height: 1;
-  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.2;
   text-transform: uppercase;
-  text-shadow: 4px 4px 0 #ff7a59;
-  transform: rotate(-1.5deg);
+  color: var(--sys-gold);
+  animation: rise-in 300ms var(--ease-out) 300ms both;
 }
-.trophies__grid {
+.unlocked__grid {
   flex: 1 1 0;
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 26px 32px;
+  gap: 16px 16px;
 }
 .trophy {
-  --tilt: -1.2deg;
+  --tilt: -1deg;
   --field: var(--field-sunset);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-height: 0;
-  padding: 12px 12px 8px;
+  padding: 6px 6px 8px;
   background: var(--page);
-  border: var(--panel-border);
-  box-shadow: 8px 8px 0 var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+  color: var(--ink);
   transform: rotate(var(--tilt));
-  animation: tile-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation: tile-pop 380ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
-.trophy--2 { --tilt: 1.1deg; --field: var(--field-teal); }
-.trophy--3 { --tilt: 1deg; --field: var(--field-lilac); }
-.trophy--4 { --tilt: -1.2deg; --field: var(--field-sky); }
+.trophy--2 { --tilt: 1deg; --field: var(--field-teal); }
+.trophy--3 { --tilt: 0.8deg; --field: var(--field-lilac); }
+.trophy--4 { --tilt: -1deg; --field: var(--field-sky); }
 .trophy__art {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
   background: var(--field);
-  border: 4px solid var(--ink);
+  border: 3px solid var(--ink);
   overflow: hidden;
 }
 .trophy__art::after {
@@ -569,181 +534,117 @@
   inset: 0;
   background: var(--halftone);
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.5;
 }
 .trophy__label {
   flex: none;
-  font-family: var(--font-comic);
-  font-size: 34px;
-  letter-spacing: 1.5px;
-  line-height: 1;
-  padding-top: 2px;
+  min-height: 2.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
   text-align: center;
   color: var(--ink);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.trophy__label--long {
-  font-size: 27px;
-  letter-spacing: 1px;
-}
-.trophies__notes {
-  flex: none;
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-}
-.trophies__note {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 20px 4px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 26px;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.7);
-  border: 3px solid var(--ink);
-  border-radius: 999px;
 }
 
-/* the big graphics inside the trophy tiles */
+/* the small picture inside each trophy tile (one SVG, 200×130 board) */
 .tart {
   position: relative;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
+  width: 100%;
+  height: 100%;
   color: var(--ink);
+  overflow: visible;
 }
 .tart__big {
   font-family: var(--font-comic);
-  font-size: 110px;
-  line-height: 0.9;
-  letter-spacing: 2px;
-  color: #ffffff;
-  -webkit-text-stroke: 4px var(--ink);
+  letter-spacing: 1px;
+  fill: #ffffff;
+  stroke: var(--ink);
+  stroke-width: 4px;
+  stroke-linejoin: round;
   paint-order: stroke fill;
-  text-shadow: 6px 6px 0 var(--ink);
 }
 .tart__zero {
-  font-size: 170px;
+  font-size: 120px;
+}
+.tart__count {
+  font-size: 50px;
 }
 .tart__arrow {
-  flex: none;
   fill: none;
   stroke: var(--ink);
-  stroke-width: 9;
+  stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .tart__burst {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 220px;
-  height: 208px;
-  animation: chip-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) 200ms both;
-}
-.tart__burst > svg {
-  position: absolute;
-  inset: 0;
   fill: var(--caption-bg);
   stroke: var(--ink);
-  stroke-width: 5;
+  stroke-width: 3.5;
   stroke-linejoin: round;
 }
-.tart__burst-text {
-  position: relative;
-  font-family: var(--font-comic);
-  font-size: 50px;
-  letter-spacing: 1px;
-  line-height: 1;
-  color: var(--ink);
-  transform: rotate(-6deg);
-}
-.tart__col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
+.tart__burst-text,
 .tart__money {
   font-family: var(--font-comic);
-  font-size: 46px;
-  letter-spacing: 1.5px;
-  line-height: 1;
-  padding: 6px 18px 2px;
-  background: var(--caption-bg);
-  border: 4px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  transform: rotate(-2deg);
+  font-size: 28px;
+  letter-spacing: 0.5px;
+  fill: var(--ink);
+}
+.tart__pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chip-pop 380ms cubic-bezier(0.3, 1.5, 0.5, 1) 700ms both;
+}
+.tart__money-box {
+  fill: var(--caption-bg);
+  stroke: var(--ink);
+  stroke-width: 3;
 }
 .tart__tile {
   fill: #ffffff;
   stroke: var(--ink);
-  stroke-width: 4;
+  stroke-width: 3;
 }
 .tart__tile-img {
   fill: #ffcf4a;
   stroke: var(--ink);
-  stroke-width: 3;
+  stroke-width: 2.5;
 }
 .tart__tile-line {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 5;
+  stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .tart__row {
   fill: #50c878;
   stroke: var(--ink);
-  stroke-width: 5;
+  stroke-width: 3.5;
   stroke-linecap: round;
-  animation: rise-in var(--dur-med) var(--ease-out) both;
 }
 .tart__row rect {
-  stroke-width: 2.5;
+  stroke-width: 2;
 }
 .tart__bar {
   fill: var(--sys-cyan-deep);
   stroke: var(--ink);
+  stroke-width: 2;
+}
+.tart__shadow {
+  fill: var(--ink);
+}
+.tart__disc {
+  fill: var(--sys-bg-solid);
+  stroke: var(--ink);
   stroke-width: 3;
 }
-.tart__badge,
-.tart__bot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--sys-bg-solid);
-  border: 4px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
-  color: var(--sys-gold);
-}
 .tart__badge {
-  width: 160px;
-  height: 160px;
-}
-.tart__bot {
-  width: 120px;
-  height: 120px;
-}
-.tart--agents {
-  gap: 40px;
-}
-.tart__pair {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-}
-.tart__pair .tart__mini {
-  margin-left: -18px;
-  margin-bottom: -14px;
-  position: relative;
+  color: var(--sys-gold);
 }
 
 /* ------------------------------------------------------------------ large icon lines */

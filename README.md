@@ -19,7 +19,7 @@ One clear point per press. The warm cover background is the world; everything el
 - **One panel at a time.** The content area (`src/components/Content.tsx`) shows one large panel per beat. Next replaces it with a 300ms slide (none under `prefers-reduced-motion`). A thin breadcrumb names the chapter, with one dot per beat.
 - **Roadmaps and openable detail.** Each career chapter is told in one or two slides. A roadmap beat (`themes`) shows the chapter's core themes as numbered tiles on a road; a theme with `steps` opens on request (click, or its number key 1–5) into the shared overlay, the hero still visible. Inside: → · Space · Enter · click go to the next step and the last step closes back to the roadmap (never advancing the deck); ← goes back a step (closes on the first); Esc closes; another number key switches theme. A beat can also carry `cards` (a small corner chip, one step). The HUD hint shows the keys (e.g. "1–3 · open").
 - **A warm start.** Press start opens "Who I am" first: one beat, a comic grid of small drawings (family, the dog, the cats, travel, video games, reading, weightlifting).
-- **Stats appear once**, on "PM skills". Nowhere else. They are a relative scale: bar lengths only (from `value` in `stats`), never printed numbers.
+- **Stats appear once**, on "PM skills". Nowhere else. They are a relative scale: bar lengths only (from `value` in `stats`), never printed numbers. The next press narrows the bars to the left and the achievements pop in on the right as four small trophy tiles.
 - **Levelling up is the hero changing**: at a level-up beat the avatar changes stage, the level badge counts up and a small LEVEL UP burst appears.
 - White INK panels carry the story; navy SYSTEM panels carry data and the signature visuals.
 
@@ -27,8 +27,7 @@ One clear point per press. The warm cover background is the world; everything el
 | --- | --- |
 | `title` | 1 — cover, hero on the right, press start |
 | `about` | 1 — "Who I am": "Off the clock", seven illustrated tiles (family, dog, cats, then four hobbies) |
-| `character` | 1 — "PM skills": five skills on a relative scale (bars, no numbers) |
-| `quests` | 1 — "What I've unlocked": four big picture tiles (0 → $XXM+, 100K+ campaigns, catalog enrichment product, agentic products) and two small captions |
+| `character` | 2 — "PM skills": five skills on a relative scale (bars, no numbers); then the bars narrow to the left (about 53%) and "Unlocked" appears on the right, a 2×2 grid of small trophy tiles (0 → $XXM+ "New product, built from zero"; 100K+ / $XXXM "Enterprise-scale products that perform"; catalog card → AI "AI catalog enrichment"; two agents "Built an agentic platform") |
 | `rewind` | 1 — "Let's rewind a few levels." Badge rolls 36 → 13 |
 | `chapter-1` | 2 — NPD Group: Director, kicker "Where I learned retail strategy" (LV 21, beat 1) with the retailer hub, three "what I learned" lines and the Insight Finder card (key 1); marketplaces |
 | `chapter-2` | 1 — Cluster roadmap (LV 29): API-first product (1 step), identity resolution (ID mismatch, match-confidence API), AI catalog enrichment (vanishing filters, purples, pushed live through Mirakl); keys 1–3 |
@@ -38,7 +37,7 @@ One clear point per press. The warm cover background is the world; everything el
 
 14 beats in all: 13 on the main path (12 presses from the cover to the closing beat) plus side quests. Theme details are extra presses only when opened.
 
-Level ladder: LV 36 now (cover to "What I've unlocked"), rewind to LV 13, then LV 21 (NPD Director), LV 29 (Cluster roadmap), LV 36 (Vantage roadmap), LV 37 loading at the end.
+Level ladder: LV 36 now (cover to "PM skills"), rewind to LV 13, then LV 21 (NPD Director), LV 29 (Cluster roadmap), LV 36 (Vantage roadmap), LV 37 loading at the end.
 
 ## Edit a beat
 
@@ -57,7 +56,7 @@ Each screen in `screens` is a list of beats; one beat is one press. A beat has:
 - `ending: { level }` — the closing beat: headline as a comic caption, the next level loading, press start
 - `levelUp: { stage, level }` — the hero levels up at this beat and stays there
 
-Add or remove a beat by adding or removing an object; the step count, dots and deep links follow. Stats are in `stats`, trophies in `achievements` (with `achievementNotes`, the two small captions; the tile graphics are drawn in `src/screens/TrophyArt.tsx`), side quests in `featuredSideQuests` (the two openable chips) and `sideQuests` (the four tiles), the "Who I am" tiles in `aboutTiles`, text inside the visuals in `visualText` (including the "My bet" chart data in `visualText.aiShoppingEvidence`). Money is placeholders only: `$XXM+` and `$XXXM`.
+Add or remove a beat by adding or removing an object; the step count, dots and deep links follow. Stats are in `stats`, trophies in `achievements` (with `achievementsHeading`, the small heading above them; the tile pictures are drawn in `src/screens/TrophyArt.tsx`), side quests in `featuredSideQuests` (the two openable chips) and `sideQuests` (the four tiles), the "Who I am" tiles in `aboutTiles`, text inside the visuals in `visualText` (including the "My bet" chart data in `visualText.aiShoppingEvidence`). Money is placeholders only: `$XXM+` and `$XXXM`.
 
 ## Re-skin it
 
@@ -77,7 +76,7 @@ Theme values live in `src/styles/tokens.css`; shared INK and SYSTEM building blo
 
 The HUD strip has the level, progress diamonds (click one to jump to that screen's first beat), the catalog motif, a key hint and ◀ ▶ buttons.
 
-Deep links: `#/title`, `#/about`, `#/character`, `#/quests`, `#/rewind`, `#/chapter-1` … `#/chapter-3`, `#/final`, `#/side-quests`. Add a 0-based beat to jump in, e.g. `#/chapter-1/1`; an out-of-range beat clamps to the screen's last beat.
+Deep links: `#/title`, `#/about`, `#/character`, `#/rewind`, `#/chapter-1` … `#/chapter-3`, `#/final`, `#/side-quests`. Add a 0-based beat to jump in, e.g. `#/chapter-1/1`; an out-of-range beat clamps to the screen's last beat. The retired `#/quests` link opens "PM skills" beat 2.
 
 ## Content check
 

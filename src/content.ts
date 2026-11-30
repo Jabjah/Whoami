@@ -133,7 +133,6 @@ export type ScreenId =
   | 'title'
   | 'about'
   | 'character'
-  | 'quests'
   | 'rewind'
   | 'chapter-1'
   | 'chapter-2'
@@ -159,46 +158,25 @@ export interface AboutTile {
   label: string;
 }
 
-/** A footnote on a stat: where in the deck the skill was earned (a screen and its 0-based beat). */
-export interface StatSource {
-  label: string;
-  screen: ScreenId;
-  beat: number;
-}
-
 export interface Stat {
   id: string;
   label: string;
   /** Sets the bar's length only (relative to the other skills); never printed. */
   value: number;
-  /** Footnote chips at the right end of the row; a click jumps to that beat (B returns). */
-  sources?: StatSource[];
-  /** One of the two signature stats. */
+  /** The signature stat (gold, with a tag). */
   signature?: true;
-  /**
-   * Still levelling up: on the second beat the row takes this label and its bar drains
-   * from `value` to this value, with the "Levelling up" tag and an animated bar.
-   */
-  levelling?: { label: string; value: number };
 }
 
-/** The big graphic drawn in each "What I've unlocked" tile (src/screens/TrophyArt.tsx). */
+/** The small picture drawn in each trophy tile on "PM skills" beat 2 (src/screens/TrophyArt.tsx). */
 export type TrophyArtName = 'zero-to-product' | 'campaigns' | 'enrichment' | 'agents';
 
 export interface Achievement {
   id: string;
   art: TrophyArtName;
-  /** At most four words. */
+  /** One short line under the picture (may wrap to two lines); says what the picture does not. */
   label: string;
   /** Lettering inside the graphic, in order (e.g. the figure in the burst). */
   figures: string[];
-}
-
-/** A quiet small note under the trophy tiles. */
-export interface AchievementNote {
-  id: string;
-  icon: IconName;
-  label: string;
 }
 
 /** An openable card: a chip or tile that opens the shared overlay with a visual and two lines. */
@@ -259,7 +237,7 @@ export const profile = {
   classLine: 'Product Manager · Catalog, Commerce and AI',
 };
 
-/** The hero as he is now (cover, "PM skills", "What I've unlocked", "What's next"). */
+/** The hero as he is now (cover, "PM skills", "What's next"). */
 export const heroNow: LevelUp = { stage: 3, level: 36 };
 /** The hero at "Rewind" (Chapter 1 levels up to LV 21 on its first beat). */
 export const heroStart: LevelUp = { stage: 0, level: 13 };
@@ -292,23 +270,19 @@ export const stats: Stat[] = [
     id: 'evals',
     label: 'Evals',
     value: 80,
-    levelling: { label: 'Evals at Scale', value: 60 },
   },
 ];
 
-// ---------------------------------------------------------------- achievements ("What I've unlocked")
+// ---------------------------------------------------------------- achievements ("PM skills" beat 2)
+
+/** The small heading above the 2×2 trophy grid on "PM skills" beat 2. */
+export const achievementsHeading = 'Unlocked';
 
 export const achievements: Achievement[] = [
-  { id: 'launch', art: 'zero-to-product', label: 'Zero to $XXM+ product', figures: ['0', '$XXM+'] },
-  { id: 'platform', art: 'campaigns', label: 'Ad campaigns at scale', figures: ['100K+', '$XXXM'] },
-  { id: 'enrichment', art: 'enrichment', label: 'AI catalog enrichment product', figures: [] },
+  { id: 'launch', art: 'zero-to-product', label: 'New product, built from zero', figures: ['0', '$XXM+'] },
+  { id: 'platform', art: 'campaigns', label: 'Enterprise-scale products that perform', figures: ['100K+', '$XXXM'] },
+  { id: 'enrichment', art: 'enrichment', label: 'AI catalog enrichment', figures: [] },
   { id: 'agentic', art: 'agents', label: 'Built an agentic platform', figures: [] },
-];
-
-/** The quiet row of two small captions under the trophy tiles. */
-export const achievementNotes: AchievementNote[] = [
-  { id: 'teams', icon: 'team', label: 'Built and led teams' },
-  { id: 'merchandising', icon: 'chart', label: 'Retail merchandising advisor' },
 ];
 
 // ---------------------------------------------------------------- openable cards
@@ -365,16 +339,10 @@ export const screens: Record<ScreenId, Screen> = {
         kicker: 'Character sheet',
         headline: 'PM skills',
       },
-    ],
-  },
-
-  quests: {
-    name: "What I've unlocked",
-    crumb: '',
-    beats: [
+      // beat 2: the bars move left and the achievements appear on the right
       {
-        kicker: 'Achievements',
-        headline: "What I've unlocked",
+        kicker: 'Character sheet',
+        headline: 'PM skills',
       },
     ],
   },
@@ -767,13 +735,8 @@ export const ui = {
   loading: 'loading…',
   levelPrefix: 'LV',
   levelUp: 'Level up!',
-  /** HUD chip after jumping from a PM skills footnote (B or click returns). */
-  skillsReturn: '↩ PM skills · B',
-  /** Screen-reader prefix for a stat's footnote chips. */
-  statSourcesLabel: 'Where this was earned',
   statTags: {
     signature: 'Signature',
-    levelling: 'Levelling up',
   },
   catalog: 'Catalog',
   /** Roman numerals for catalog motif tiers 0–4. */
@@ -812,7 +775,6 @@ export const ui = {
     { keys: ['Esc', '↑'], action: 'Close' },
     { keys: ['1–5'], action: 'Open a theme or card (on beats that have one)' },
     { keys: ['S'], action: 'Side quests' },
-    { keys: ['B'], action: 'Back to PM skills (after a footnote jump)' },
     { keys: ['Home'], action: 'Title' },
     { keys: ['H'], action: 'Toggle this help' },
   ] satisfies KeyHint[],

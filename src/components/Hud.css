@@ -138,20 +138,3 @@
   opacity: 0.3;
   cursor: default;
 }
-
-/* After a "PM skills" footnote jump: B (or a click) returns to the beat that was left */
-.hud__return {
-  flex-shrink: 0;
-  padding: 6px 14px;
-  border: 2px solid var(--sys-gold);
-  border-radius: 999px;
-  background: rgba(255, 207, 74, 0.14);
-  color: var(--sys-gold-2);
-  font-size: 20px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-.hud__return:hover {
-  background: rgba(255, 207, 74, 0.3);
-}

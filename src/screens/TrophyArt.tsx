@@ -1,100 +1,48 @@
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { Icon } from '../art/Icon';
 import type { Achievement } from '../content';
 
 /*
- * The big graphic in each "What I've unlocked" tile, built here from comic lettering and
- * small SVG pieces. Lettering comes from the achievement's `figures` (content.ts).
+ * The small picture in each trophy tile on "PM skills" beat 2: one SVG per achievement on a
+ * 200×216 board (about the tile's art box), so it scales to the tile without clipping. Lettering comes from the
+ * achievement's `figures` (content.ts). Kept deliberately simple so it reads small.
  */
 
-function Arrow() {
-  return (
-    <svg className="tart__arrow" viewBox="0 0 90 48" width="90" height="48" aria-hidden="true">
-      <path d="M6 24h62" />
-      <path d="M52 8l22 16-22 16" />
-    </svg>
-  );
-}
+const W = 200;
+const H = 216;
 
-const BURST = (() => {
+/** A star burst: `n` points alternating between radius `r1` and `r2`. */
+function burstPoints(cx: number, cy: number, r1: number, r2: number, n: number): string {
   const pts: string[] = [];
-  for (let i = 0; i < 24; i++) {
-    const r = i % 2 === 0 ? 100 : 74;
-    const a = (Math.PI * 2 * i) / 24 - Math.PI / 2;
-    pts.push(`${(110 + r * Math.cos(a)).toFixed(1)},${(104 + r * Math.sin(a)).toFixed(1)}`);
+  for (let i = 0; i < n * 2; i++) {
+    const r = i % 2 === 0 ? r1 : r2;
+    const a = (Math.PI * i) / n - Math.PI / 2;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
   }
   return pts.join(' ');
-})();
+}
 
-function Burst({ text }: { text: string }) {
+const BURST = burstPoints(132, 146, 62, 47, 12);
+
+/** A navy disc with an icon in it (the AI sparkle, an agent). */
+function Badge({ cx, cy, r, icon }: { cx: number; cy: number; r: number; icon: 'ai' | 'agent' }) {
+  const s = r * 1.3;
   return (
-    <span className="tart__burst">
-      <svg viewBox="0 0 220 208" width="220" height="208" aria-hidden="true">
-        <polygon points={BURST} />
-      </svg>
-      <span className="tart__burst-text">{text}</span>
-    </span>
+    <g className="tart__badge">
+      <circle cx={cx + 3} cy={cy + 3} r={r} className="tart__shadow" />
+      <circle cx={cx} cy={cy} r={r} className="tart__disc" />
+      <g transform={`translate(${cx - s / 2} ${cy - s / 2})`}>
+        <Icon name={icon} size={s} />
+      </g>
+    </g>
   );
 }
 
-/** Three small campaign tiles, stacked and offset. */
-function CampaignStack() {
+function Svg({ children }: { children: ReactNode }) {
   return (
-    <svg className="tart__stack" viewBox="0 0 150 150" width="150" height="150" aria-hidden="true">
-      {[0, 1, 2].map((i) => (
-        <g key={i} transform={`translate(${i * 20} ${i * 22})`}>
-          <rect x="4" y="4" width="98" height="78" rx="6" className="tart__tile" />
-          <rect x="14" y="14" width="34" height="34" rx="3" className="tart__tile-img" />
-          <path d="M56 20h36M56 32h26M14 62h78" className="tart__tile-line" />
-        </g>
-      ))}
+    <svg className="tart" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      {children}
     </svg>
-  );
-}
-
-/** A product card that gains attribute rows. */
-function ProductCard() {
-  return (
-    <svg className="tart__card" viewBox="0 0 150 176" width="150" height="176" aria-hidden="true">
-      <rect x="4" y="4" width="142" height="168" rx="8" className="tart__tile" />
-      <rect x="16" y="16" width="118" height="54" rx="4" className="tart__tile-img" />
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i} className="tart__row" style={{ animationDelay: `${300 + i * 220}ms` }}>
-          <rect x="16" y={82 + i * 22} width="12" height="12" rx="2" />
-          <path d={`M36 ${88 + i * 22}h${80 - (i % 2) * 24}`} />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-function MiniChart() {
-  return (
-    <svg className="tart__mini" viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
-      <rect x="4" y="4" width="72" height="72" rx="6" className="tart__tile" />
-      <rect x="16" y="44" width="10" height="22" className="tart__bar" />
-      <rect x="35" y="30" width="10" height="36" className="tart__bar" />
-      <rect x="54" y="16" width="10" height="50" className="tart__bar" />
-    </svg>
-  );
-}
-
-function ImageFrames() {
-  return (
-    <svg className="tart__mini" viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
-      <rect x="22" y="4" width="54" height="44" rx="4" className="tart__tile" />
-      <rect x="4" y="30" width="54" height="44" rx="4" className="tart__tile" />
-      <path d="M10 68l14-16 10 10 8-8 12 14" className="tart__tile-line" />
-      <circle cx="44" cy="42" r="5" className="tart__tile-img" />
-    </svg>
-  );
-}
-
-function Bot() {
-  return (
-    <span className="tart__bot">
-      <Icon name="agent" size={84} />
-    </span>
   );
 }
 
@@ -102,45 +50,79 @@ export function TrophyArt({ achievement }: { achievement: Achievement }): ReactE
   const [a = '', b = ''] = achievement.figures;
   switch (achievement.art) {
     case 'zero-to-product':
+      // 0, top left → a burst with the result in it, bottom right
       return (
-        <div className="tart">
-          <span className="tart__big tart__zero">{a}</span>
-          <Arrow />
-          <Burst text={b} />
-        </div>
+        <Svg>
+          <text x="50" y="104" textAnchor="middle" className="tart__big tart__zero">
+            {a}
+          </text>
+          <path className="tart__arrow" d="M72 76l32 32M88 110h18v-18" />
+          <g className="tart__pop">
+            <polygon points={BURST} className="tart__burst" />
+            <text x="132" y="156" textAnchor="middle" className="tart__burst-text" transform="rotate(-6 132 146)">
+              {b}
+            </text>
+          </g>
+        </Svg>
       );
     case 'campaigns':
+      // two stacked campaign cards, the scale under them
       return (
-        <div className="tart">
-          <CampaignStack />
-          <span className="tart__col">
-            <span className="tart__big">{a}</span>
-            <span className="tart__money">{b}</span>
-          </span>
-        </div>
+        <Svg>
+          {[0, 1].map((i) => (
+            <g key={i} transform={`translate(${46 + i * 24} ${14 + i * 26})`}>
+              <rect width="84" height="64" rx="5" className="tart__tile" />
+              <rect x="9" y="10" width="26" height="26" rx="3" className="tart__tile-img" />
+              <path d="M43 16h30M43 28h20M9 50h66" className="tart__tile-line" />
+            </g>
+          ))}
+          <text x="100" y="154" textAnchor="middle" className="tart__big tart__count">
+            {a}
+          </text>
+          <g transform="rotate(-3 100 184)">
+            <rect x="56" y="166" width="88" height="36" className="tart__money-box" />
+            <text x="100" y="194" textAnchor="middle" className="tart__money">
+              {b}
+            </text>
+          </g>
+        </Svg>
       );
     case 'enrichment':
+      // a catalog card → the AI sparkle
       return (
-        <div className="tart">
-          <ProductCard />
-          <Arrow />
-          <span className="tart__badge">
-            <Icon name="ai" size={104} />
-          </span>
-        </div>
+        <Svg>
+          <g transform="translate(14 28)">
+            <rect width="76" height="160" rx="6" className="tart__tile" />
+            <rect x="9" y="10" width="58" height="48" rx="3" className="tart__tile-img" />
+            {[0, 1, 2, 3].map((i) => (
+              <g key={i} className="tart__row">
+                <rect x="9" y={72 + i * 21} width="11" height="11" rx="2" />
+                <path d={`M27 ${77.5 + i * 21}h${38 - (i % 2) * 12}`} />
+              </g>
+            ))}
+          </g>
+          <path className="tart__arrow" d="M98 108h22M110 96l12 12-12 12" />
+          <Badge cx={160} cy={108} r={34} icon="ai" />
+        </Svg>
       );
     case 'agents':
+      // two agents, each with what it makes: a chart, an image
       return (
-        <div className="tart tart--agents">
-          <span className="tart__pair">
-            <Bot />
-            <MiniChart />
-          </span>
-          <span className="tart__pair">
-            <Bot />
-            <ImageFrames />
-          </span>
-        </div>
+        <Svg>
+          <Badge cx={52} cy={54} r={32} icon="agent" />
+          <g transform="translate(84 66)">
+            <rect width="50" height="50" rx="5" className="tart__tile" />
+            <rect x="9" y="28" width="8" height="14" className="tart__bar" />
+            <rect x="21" y="19" width="8" height="23" className="tart__bar" />
+            <rect x="33" y="10" width="8" height="32" className="tart__bar" />
+          </g>
+          <Badge cx={152} cy={156} r={32} icon="agent" />
+          <g transform="translate(62 144)">
+            <rect width="50" height="50" rx="5" className="tart__tile" />
+            <path d="M7 42l11-13 8 8 7-7 10 12" className="tart__tile-line" />
+            <circle cx="35" cy="14" r="5" className="tart__tile-img" />
+          </g>
+        </Svg>
       );
   }
 }

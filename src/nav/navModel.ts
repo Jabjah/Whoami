@@ -13,8 +13,6 @@ export interface NavState extends NavPosition {
   hintsVisible: boolean;
   /** Where S returns to when side quests were opened with S. */
   sideReturn: NavPosition | null;
-  /** Where B returns to after a "PM skills" footnote jump (cleared when used or on the title). */
-  skillReturn: NavPosition | null;
 }
 
 export type NavAction =
@@ -25,15 +23,12 @@ export type NavAction =
   | { type: 'close' }
   | { type: 'toggleSide' }
   | { type: 'toggleHints' }
-  | { type: 'jumpFromSkills'; id: ScreenId; step: number }
-  | { type: 'returnToSkills' }
   | { type: 'fromHash'; hash: string };
 
 const SIDE = screenIndex('side-quests');
 const FINAL = screenIndex('final');
 const CHARACTER = screenIndex('character');
 const CHAPTER_3 = screenIndex('chapter-3');
-const TITLE = screenIndex('title');
 const LAST = SCREENS.length - 1;
 
 function clampStep(index: number, step: number): number {
@@ -46,10 +41,7 @@ function openSteps(state: NavState): number {
   return detailsAt(screenAt(state.index).id, state.step)[state.openCard]?.steps.length ?? 0;
 }
 
-/**
- * Move to a position; closes any panel and forgets the side-quest return unless staying on side quests.
- * The footnote return (skillReturn) survives everything except reaching the title.
- */
+/** Move to a position; closes any panel and forgets the side-quest return unless staying on side quests. */
 function move(state: NavState, index: number, step: number): NavState {
   return {
     ...state,
@@ -58,7 +50,6 @@ function move(state: NavState, index: number, step: number): NavState {
     openCard: null,
     detailStep: 0,
     sideReturn: index === SIDE ? state.sideReturn : null,
-    skillReturn: index === TITLE ? null : state.skillReturn,
   };
 }
 
@@ -68,9 +59,17 @@ function close(state: NavState): NavState {
   return state;
 }
 
+/** Retired screens: old deep links land where that content lives now. */
+const LEGACY: Readonly<Record<string, NavPosition>> = {
+  // "What I've unlocked" folded into "PM skills" beat 2
+  quests: { index: screenIndex('character'), step: 1 },
+};
+
 export function parseHash(hash: string): NavPosition | null {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const id = parts[0];
+  const legacy = id ? LEGACY[id] : undefined;
+  if (legacy) return { index: legacy.index, step: clampStep(legacy.index, legacy.step) };
   if (!id || !isScreenId(id)) return null;
   const index = screenIndex(id);
   const rawStep = parts[1] === undefined ? 0 : Number.parseInt(parts[1], 10);
@@ -84,7 +83,7 @@ export function toHash({ index, step }: NavPosition): string {
 
 export function initialState(hash: string): NavState {
   const pos = parseHash(hash) ?? { index: 0, step: 0 };
-  return { ...pos, openCard: null, detailStep: 0, hintsVisible: false, sideReturn: null, skillReturn: null };
+  return { ...pos, openCard: null, detailStep: 0, hintsVisible: false, sideReturn: null };
 }
 
 export function navReducer(state: NavState, action: NavAction): NavState {
@@ -136,16 +135,6 @@ export function navReducer(state: NavState, action: NavAction): NavState {
     }
     case 'toggleHints':
       return { ...state, hintsVisible: !state.hintsVisible };
-    case 'jumpFromSkills': {
-      if (state.index !== CHARACTER) return move(state, screenIndex(action.id), action.step);
-      const from = { index: state.index, step: state.step };
-      return { ...move(state, screenIndex(action.id), action.step), skillReturn: from };
-    }
-    case 'returnToSkills': {
-      if (!state.skillReturn) return state;
-      const back = state.skillReturn;
-      return { ...move(state, back.index, back.step), skillReturn: null };
-    }
     case 'fromHash': {
       const pos = parseHash(action.hash);
       if (!pos || (pos.index === state.index && pos.step === state.step)) return state;

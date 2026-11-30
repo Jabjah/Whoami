@@ -3,8 +3,8 @@ import npdLogo from "../assets/logos/npd.png";
 import vantageLogo from "../assets/logos/vantage.png";
 import {
   aboutTiles,
-  achievementNotes,
   achievements,
+  achievementsHeading,
   featuredSideQuests,
   sideQuests,
   stats,
@@ -14,7 +14,6 @@ import {
   type Card,
   type IconLine,
   type LineIconName,
-  type ScreenId,
   type Stat,
   type Theme,
 } from "../content";
@@ -401,87 +400,62 @@ export function StoryPanel({
   );
 }
 
-type JumpTo = (screen: ScreenId, beat: number) => void;
-
-function StatRow({
-  stat,
-  lit,
-  onJump,
-}: {
-  stat: Stat;
-  lit: boolean;
-  onJump: JumpTo;
-}) {
-  const levelling = lit ? stat.levelling : undefined;
+function StatRow({ stat }: { stat: Stat }) {
   // bar length only: the scale is relative, so no value is ever printed
-  const value = levelling ? levelling.value : stat.value;
-  const label = levelling ? levelling.label : stat.label;
-  const tag = stat.signature
-    ? ui.statTags.signature
-    : levelling
-      ? ui.statTags.levelling
-      : undefined;
   return (
-    <li
-      className={`stat${stat.signature ? " stat--sig" : ""}${levelling ? " is-lit" : ""}`}
-    >
+    <li className={`stat${stat.signature ? " stat--sig" : ""}`}>
       <span className="stat__label">
-        {label}
-        {tag && <span className="stat__tag mono">{tag}</span>}
+        {stat.label}
+        {stat.signature && (
+          <span className="stat__tag mono">{ui.statTags.signature}</span>
+        )}
       </span>
-      {stat.sources && stat.sources.length > 0 && (
-        <span
-          className="stat__sources"
-          data-no-advance
-          aria-label={ui.statSourcesLabel}
-        >
-          {stat.sources.map((src) => (
-            <button
-              key={`${src.screen}/${src.beat}`}
-              type="button"
-              className="stat__source mono"
-              data-no-advance
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={(e) => {
-                e.stopPropagation();
-                onJump(src.screen, src.beat);
-              }}
-            >
-              {src.label}
-              <span className="stat__source-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </button>
-          ))}
-        </span>
-      )}
       <b className="stat__bar">
-        <i
-          style={{ width: `${value}%`, ["--from" as string]: `${stat.value}%` }}
-        />
+        <i style={{ width: `${stat.value}%` }} />
       </b>
     </li>
   );
 }
 
-/** "PM skills": five stats on a relative scale, bars only. */
-export function StatsPanel({
-  beat,
-  evalsLit,
-  onJump,
-}: {
-  beat: Beat;
-  evalsLit: boolean;
-  onJump: JumpTo;
-}) {
+/** Four small trophy tiles in a 2×2 grid: a small picture and a one-line label under it. */
+function Unlocked() {
   return (
-    <section className="panel panel--sys sys stats">
-      <h2 className="stats__title">{beat.headline}</h2>
-      <ol className="stats__rows">
-        {stats.map((s) => (
-          <StatRow key={s.id} stat={s} lit={evalsLit} onJump={onJump} />
+    <div className="unlocked">
+      <h3 className="unlocked__title mono">{achievementsHeading}</h3>
+      <ul className="unlocked__grid">
+        {achievements.map((a, i) => (
+          <li
+            key={a.id}
+            className={`trophy trophy--${i + 1}`}
+            style={{ animationDelay: `${380 + i * 110}ms` }}
+          >
+            <span className="trophy__art">
+              <TrophyArt achievement={a} />
+            </span>
+            <span className="trophy__label">{a.label}</span>
+          </li>
         ))}
-      </ol>
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * "PM skills": five stats on a relative scale, bars only. Beat 2 (`unlocked`) narrows the
+ * bars to the left and adds the achievements on the right.
+ */
+export function StatsPanel({ beat, unlocked }: { beat: Beat; unlocked: boolean }) {
+  return (
+    <section className={`panel panel--sys sys stats${unlocked ? " stats--split" : ""}`}>
+      <h2 className="stats__title">{beat.headline}</h2>
+      <div className="stats__body">
+        <ol className="stats__rows">
+          {stats.map((s) => (
+            <StatRow key={s.id} stat={s} />
+          ))}
+        </ol>
+        {unlocked && <Unlocked />}
+      </div>
     </section>
   );
 }
@@ -508,44 +482,6 @@ export function AboutPanel({ beat }: { beat: Beat }) {
               <AboutArt name={t.art} />
             </span>
             <span className="about__label">{t.label}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/** "What I've unlocked": four big picture tiles, then a quiet row of two small captions. */
-export function AchievementsPanel({ beat }: { beat: Beat }) {
-  return (
-    <section className="panel panel--bare trophies">
-      <header className="trophies__head">
-        <Kicker text={beat.kicker} />
-        <h2 className="trophies__title">{beat.headline}</h2>
-      </header>
-      <ul className="trophies__grid">
-        {achievements.map((a, i) => (
-          <li
-            key={a.id}
-            className={`trophy trophy--${i + 1}`}
-            style={{ animationDelay: `${i * 100}ms` }}
-          >
-            <span className="trophy__art">
-              <TrophyArt achievement={a} />
-            </span>
-            <span
-              className={`trophy__label${a.label.length > 28 ? " trophy__label--long" : ""}`}
-            >
-              {a.label}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <ul className="trophies__notes">
-        {achievementNotes.map((n) => (
-          <li key={n.id} className="trophies__note">
-            <Icon name={n.icon} size={30} />
-            {n.label}
           </li>
         ))}
       </ul>

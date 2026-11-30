@@ -12,7 +12,7 @@ const noFocus = (e: MouseEvent) => e.preventDefault();
 
 /** The System strip: level, screen name, progress pips, catalog motif, hint, prev/next. */
 export function Hud() {
-  const { screenId, index, step, next, prev, goTo, canReturnToSkills, returnToSkills } = useNav();
+  const { screenId, index, step, next, prev, goTo } = useNav();
   const { level, motifTier } = useWorld();
   const shownLevel = useTween(level, 900);
   const cardHint = ui.hints.open(openKeysAt(screenId, step));
@@ -30,7 +30,7 @@ export function Hud() {
           const label = ui.jumpTo(screens[s.id].crumb || screens[s.id].name);
           return (
             <li key={s.id}>
-              {/* goTo moves to the screen's first beat and closes any open detail; it never sets the B return. */}
+              {/* goTo moves to the screen's first beat and closes any open detail. */}
               <button
                 type="button"
                 className="hud__pip-btn"
@@ -54,11 +54,6 @@ export function Hud() {
           {ui.catalog} {ui.tiers[motifTier]}
         </span>
       </div>
-      {canReturnToSkills && screenId !== 'character' && (
-        <button type="button" className="hud__return mono" onMouseDown={noFocus} onClick={returnToSkills}>
-          {ui.skillsReturn}
-        </button>
-      )}
       <span className="hud__hint mono">{hint}</span>
       <nav className="hud__nav">
         <button

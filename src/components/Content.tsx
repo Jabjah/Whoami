@@ -3,7 +3,7 @@ import { screens, ui } from '../content';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useNav } from '../nav/NavContext';
 import { beatAt, detailsAt, type ScreenId } from '../nav/screens';
-import { AboutPanel, AchievementsPanel, RewindPanel, SideQuestsPanel, StatsPanel, StoryPanel } from '../screens/Panels';
+import { AboutPanel, RewindPanel, SideQuestsPanel, StatsPanel, StoryPanel } from '../screens/Panels';
 import { VisualBox } from '../screens/Visual';
 import { Overlay } from './DetailPanel';
 import './Content.css';
@@ -21,7 +21,6 @@ function panelFor(
   screenId: ScreenId,
   step: number,
   onOpen: (i: number) => void,
-  onJump: (id: ScreenId, step: number) => void,
 ): { key: string; node: ReactElement | null } {
   const beat = beatAt(screenId, step);
   if (!beat || screenId === 'title') return { key: 'title', node: null };
@@ -29,9 +28,7 @@ function panelFor(
     case 'about':
       return { key: 'about', node: <AboutPanel beat={beat} /> };
     case 'character':
-      return { key: 'character', node: <StatsPanel beat={beat} evalsLit={step >= 1} onJump={onJump} /> };
-    case 'quests':
-      return { key: 'quests', node: <AchievementsPanel beat={beat} /> };
+      return { key: 'character', node: <StatsPanel beat={beat} unlocked={step >= 1} /> };
     case 'rewind':
       return { key: 'rewind', node: <RewindPanel beat={beat} /> };
     case 'side-quests':
@@ -88,7 +85,7 @@ export function Content() {
   const nav = useNav();
   const { screenId, step, index, screen } = nav;
   const cover = screenId === 'title';
-  const { key, node } = panelFor(screenId, step, nav.showCard, nav.jumpFromSkills);
+  const { key, node } = panelFor(screenId, step, nav.showCard);
   const detail = nav.openCard === null ? undefined : detailsAt(screenId, step)[nav.openCard];
   const detailStep = detail?.steps[Math.min(nav.detailStep, detail.steps.length - 1)];
   const total = detail?.steps.length ?? 0;

@@ -13,7 +13,6 @@ const ORDER: readonly ScreenId[] = [
   'title',
   'about',
   'character',
-  'quests',
   'rewind',
   'chapter-1',
   'chapter-2',
