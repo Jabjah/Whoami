@@ -284,7 +284,7 @@ export function StoryPanel({ beat, onOpen }: { beat: Beat; onOpen: (i: number) =
   const figureLines = beat.figure === 'retailer-flow' && beat.iconLines;
   return (
     <section
-      className={`panel panel--ink${layout}${hasVisual ? ' panel--visual' : ''}${beat.levelUp ? ' panel--levelup' : ''}${
+      className={`panel panel--ink${layout}${hasVisual ? ` panel--visual panel--visual-${beat.visual}` : ''}${beat.levelUp ? ' panel--levelup' : ''}${
         figureLines ? ' panel--figure-lines' : ''
       }${beat.cards ? ' panel--has-cards' : ''}`}
     >
@@ -402,7 +402,7 @@ export function AboutPanel({ beat }: { beat: Beat }) {
   );
 }
 
-/** "What I've unlocked": four big picture tiles, then a quiet row of two small notes. */
+/** "What I've unlocked": four big picture tiles, then a quiet row of two small captions. */
 export function AchievementsPanel({ beat }: { beat: Beat }) {
   return (
     <section className="panel panel--bare trophies">

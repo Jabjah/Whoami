@@ -1359,3 +1359,19 @@
 .beat-logo--vantage {
   height: 54px;
 }
+
+/* "My bet": the opening of the closing argument, a warm glow and a gold kicker over the evidence */
+.panel--visual-aiShoppingEvidence {
+  background:
+    radial-gradient(circle at 92% 0%, rgba(255, 207, 74, 0.3), transparent 48%),
+    var(--page);
+}
+.panel--visual-aiShoppingEvidence .kicker {
+  color: var(--sys-gold);
+}
+.panel--visual-aiShoppingEvidence .panel__visual {
+  /* two charts side by side: use the slot's full width, not a 16:9 box */
+  width: 100cqw;
+  height: 100cqh;
+  aspect-ratio: auto;
+}

@@ -49,3 +49,4 @@ export const VISUALS: Record<VisualKey | BeatVisualKey, ComponentType<VisualProp
   schemaMap: SchemaMap,
   platformLoop: PlatformLoop,
 };
+export { AiShoppingEvidence } from './AiShoppingEvidence';

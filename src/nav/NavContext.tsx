@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
-import { initialState, navReducer, notesAt, toHash, type NavState } from './navModel';
+import { initialState, navReducer, toHash, type NavState } from './navModel';
 import { screenAt, type ScreenDef, type ScreenId } from './screens';
 
 export interface Nav {
@@ -7,19 +7,15 @@ export interface Nav {
   screen: ScreenDef;
   index: number;
   step: number;
-  notesOpen: boolean;
   openCard: number | null;
   /** The step shown inside the open detail (0-based). */
   detailStep: number;
-  /** Presenter notes for what is on screen: the open detail step's, else the beat's. */
-  notes: readonly string[];
   hintsVisible: boolean;
   /** A "PM skills" footnote jump is pending its return (B). */
   canReturnToSkills: boolean;
   next: () => void;
   prev: () => void;
   goTo: (id: ScreenId, step?: number) => void;
-  toggleNotes: () => void;
   showCard: (index: number) => void;
   close: () => void;
   toggleSide: () => void;
@@ -46,7 +42,6 @@ export function NavProvider({ children }: { children: ReactNode }) {
       next: () => dispatch({ type: 'next' }),
       prev: () => dispatch({ type: 'prev' }),
       goTo: (id: ScreenId, step?: number) => dispatch({ type: 'goTo', id, step }),
-      toggleNotes: () => dispatch({ type: 'toggleNotes' }),
       showCard: (index: number) => dispatch({ type: 'openCard', index }),
       close: () => dispatch({ type: 'close' }),
       toggleSide: () => dispatch({ type: 'toggleSide' }),
@@ -88,11 +83,6 @@ export function NavProvider({ children }: { children: ReactNode }) {
         case 'ArrowLeft':
         case 'PageUp':
           dispatch({ type: 'prev' });
-          break;
-        case 'e':
-        case 'E':
-        case 'ArrowDown':
-          dispatch({ type: 'toggleNotes' });
           break;
         case 'Escape':
         case 'ArrowUp':
@@ -136,10 +126,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
       screen,
       index: state.index,
       step: state.step,
-      notesOpen: state.notesOpen,
       openCard: state.openCard,
       detailStep: state.detailStep,
-      notes: notesAt(state),
       hintsVisible: state.hintsVisible,
       canReturnToSkills: state.skillReturn !== null,
       ...actions,

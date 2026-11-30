@@ -18,7 +18,8 @@ function splitScore(s: string): { word: string; value: number; suffix: string } 
   return { word: (m[1] ?? '').trim(), value: Number(m[2]), suffix: m[3] ?? '' };
 }
 
-function useCountUp(target: number, on: boolean, delayMs: number, durMs: number): number {
+/** Counts up to `target` once `on` (snaps under prefers-reduced-motion; lands on target even without rAF). */
+export function useCountUp(target: number, on: boolean, delayMs: number, durMs: number): number {
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
   const [v, setV] = useState(reduced ? target : 0);
   useEffect(() => {

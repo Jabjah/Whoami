@@ -17,7 +17,7 @@ interface OverlayProps {
   children: ReactNode;
 }
 
-/** A System panel over the content area (the hero stays visible): presenter notes, a card or a detail step. */
+/** A System panel over the content area (the hero stays visible): a card or a detail step. */
 export function Overlay({ kicker, heading, onClose, onBoxClick, wide, progress, hint, children }: OverlayProps) {
   return (
     <div className="overlay" data-no-advance onClick={onClose}>

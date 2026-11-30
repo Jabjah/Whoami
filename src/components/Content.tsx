@@ -89,7 +89,6 @@ export function Content() {
   const { screenId, step, index, screen } = nav;
   const cover = screenId === 'title';
   const { key, node } = panelFor(screenId, step, nav.showCard, nav.jumpFromSkills);
-  const beat = beatAt(screenId, step);
   const detail = nav.openCard === null ? undefined : detailsAt(screenId, step)[nav.openCard];
   const detailStep = detail?.steps[Math.min(nav.detailStep, detail.steps.length - 1)];
   const total = detail?.steps.length ?? 0;
@@ -135,15 +134,6 @@ export function Content() {
               ))}
             </ul>
           )}
-        </Overlay>
-      )}
-      {nav.notesOpen && beat && (
-        <Overlay heading={detailStep?.headline ?? beat.headline} kicker={ui.notesHeading} onClose={nav.close}>
-          <ul className="overlay__lines">
-            {nav.notes.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
         </Overlay>
       )}
     </main>

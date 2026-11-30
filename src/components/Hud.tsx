@@ -16,7 +16,7 @@ export function Hud() {
   const { level, motifTier } = useWorld();
   const shownLevel = useTween(level, 900);
   const cardHint = ui.hints.open(openKeysAt(screenId, step));
-  // The E (notes) and S (side quests) keys still work; they are listed in the H overlay only.
+  // The S (side quests) key still works; it is listed in the H overlay only.
   const hint = cardHint;
 
   return (
@@ -30,7 +30,7 @@ export function Hud() {
           const label = ui.jumpTo(screens[s.id].crumb || screens[s.id].name);
           return (
             <li key={s.id}>
-              {/* goTo moves to the screen's first beat and closes any open detail or notes; it never sets the B return. */}
+              {/* goTo moves to the screen's first beat and closes any open detail; it never sets the B return. */}
               <button
                 type="button"
                 className="hud__pip-btn"

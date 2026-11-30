@@ -1,0 +1,211 @@
+/* AiShoppingEvidence ("My bet": AI visits, then conversion vs. non-AI visits): base = finished frame. */
+.vis-ai__bar,
+.vis-ai__dot,
+.vis-ai__val {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vis-ai__bar--pos,
+.vis-ai__bar--top {
+  transform-origin: bottom;
+}
+.vis-ai__bar--neg {
+  transform-origin: top;
+}
+
+/* --- text */
+.vis-ai__title {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 27px;
+}
+.vis-ai__note,
+.vis-ai__tick,
+.vis-ai__callout-label,
+.vis-ai__source {
+  fill: var(--vis-cyan-2);
+  font-family: var(--vis-font-mono);
+  font-size: 18px;
+}
+.vis-ai__note,
+.vis-ai__source {
+  fill-opacity: 0.78;
+}
+.vis-ai__callout-label {
+  font-weight: 700;
+}
+.vis-ai__callout-label--gold {
+  fill: var(--vis-gold-2);
+}
+.vis-ai__num {
+  font-family: var(--vis-font-mono);
+  font-weight: 800;
+  font-size: 64px;
+  letter-spacing: -1px;
+}
+.vis-ai__num--cyan {
+  fill: var(--vis-cyan);
+}
+.vis-ai__num--gold {
+  fill: var(--vis-gold);
+  filter: drop-shadow(0 0 8px rgba(255, 207, 74, 0.55));
+}
+
+/* --- LEFT: traffic */
+.vis-ai__grid {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.16;
+  stroke-width: 1.5;
+}
+.vis-ai__axis {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+}
+.vis-ai__area {
+  fill: var(--vis-cyan);
+  fill-opacity: 0.12;
+}
+.vis-ai__line {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(127, 233, 255, 0.6));
+}
+.vis-ai__dot {
+  fill: var(--vis-cyan);
+  stroke: var(--vis-navy-2);
+  stroke-width: 2.5;
+}
+.vis-ai__dot--est {
+  fill: var(--vis-navy-2);
+  stroke: var(--vis-cyan);
+  stroke-width: 3;
+}
+.vis-ai__dot--last {
+  fill: var(--vis-cyan-2);
+}
+.vis-ai__baseline {
+  fill: var(--vis-cyan-2);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* --- RIGHT: conversion (the hero) */
+.vis-ai__hero {
+  fill: var(--vis-gold);
+  fill-opacity: 0.05;
+  stroke: var(--vis-gold);
+  stroke-opacity: 0.4;
+  stroke-width: 2;
+}
+.vis-ai__hero-corner {
+  fill: none;
+  stroke: var(--vis-gold-2);
+  stroke-width: 3.5;
+}
+.vis-ai__zero {
+  fill: none;
+  stroke: var(--vis-text);
+  stroke-width: 3;
+}
+.vis-ai__zero-label {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 18px;
+}
+.vis-ai__bar--neg {
+  fill: var(--vis-cyan-2);
+  fill-opacity: 0.3;
+  stroke: var(--vis-cyan-2);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+}
+.vis-ai__bar--pos {
+  fill: var(--vis-gold);
+  fill-opacity: 0.72;
+}
+.vis-ai__bar--top {
+  fill: var(--vis-gold-2);
+  filter: drop-shadow(0 0 10px rgba(255, 207, 74, 0.85));
+}
+.vis-ai__val {
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 19px;
+}
+.vis-ai__val--neg {
+  fill: var(--vis-cyan-2);
+  fill-opacity: 0.85;
+}
+.vis-ai__val--pos {
+  fill: var(--vis-gold-2);
+}
+.vis-ai__val--top {
+  fill: var(--vis-gold);
+  font-size: 21px;
+  font-weight: 800;
+}
+.vis-ai__month {
+  fill: var(--vis-text);
+  font-family: var(--vis-font-cond);
+  font-weight: 700;
+  font-size: 20px;
+}
+.vis-ai__month--year {
+  fill: var(--vis-cyan-2);
+  fill-opacity: 0.75;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-ai__line {
+    stroke-dasharray: 1;
+    animation: vis-ai-draw 1300ms var(--vis-out) 200ms both;
+  }
+  .vis-ai__area {
+    animation: vis-ai-fade 700ms ease-out 1100ms both;
+  }
+  .vis-ai__dot:not(.vis-ai__dot--static) {
+    animation: vis-ai-pop 360ms var(--vis-pop) var(--d, 200ms) both;
+  }
+  .vis-ai__bar {
+    animation: vis-ai-grow 440ms var(--vis-out) var(--d, 700ms) both;
+  }
+  .vis-ai__val {
+    animation: vis-ai-fade 300ms ease-out var(--d, 980ms) both;
+  }
+}
+
+@keyframes vis-ai-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-ai-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vis-ai-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes vis-ai-grow {
+  from {
+    transform: scaleY(0);
+  }
+}

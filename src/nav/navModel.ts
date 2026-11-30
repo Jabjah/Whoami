@@ -1,4 +1,4 @@
-import { SCREENS, beatAt, detailsAt, isScreenId, lastStep, screenAt, screenIndex, type ScreenId } from './screens';
+import { SCREENS, detailsAt, isScreenId, lastStep, screenAt, screenIndex, type ScreenId } from './screens';
 
 export interface NavPosition {
   index: number;
@@ -6,8 +6,6 @@ export interface NavPosition {
 }
 
 export interface NavState extends NavPosition {
-  /** The E panel (presenter notes for the current beat) is open. */
-  notesOpen: boolean;
   /** The openable detail (see detailsAt) whose overlay is open (0-based), or null. */
   openCard: number | null;
   /** The step shown inside the open detail (0-based). */
@@ -23,7 +21,6 @@ export type NavAction =
   | { type: 'next' }
   | { type: 'prev' }
   | { type: 'goTo'; id: ScreenId; step?: number }
-  | { type: 'toggleNotes' }
   | { type: 'openCard'; index: number }
   | { type: 'close' }
   | { type: 'toggleSide' }
@@ -58,7 +55,6 @@ function move(state: NavState, index: number, step: number): NavState {
     ...state,
     index,
     step: clampStep(index, step),
-    notesOpen: false,
     openCard: null,
     detailStep: 0,
     sideReturn: index === SIDE ? state.sideReturn : null,
@@ -66,21 +62,10 @@ function move(state: NavState, index: number, step: number): NavState {
   };
 }
 
-/** Closes the top layer: the notes first (over an open detail), then the detail. */
+/** Closes the open detail, if any. */
 function close(state: NavState): NavState {
-  if (state.notesOpen) return { ...state, notesOpen: false };
   if (state.openCard !== null) return { ...state, openCard: null, detailStep: 0 };
   return state;
-}
-
-/** Presenter notes for a position: the open detail step's notes, else the beat's. */
-export function notesAt(state: NavState): readonly string[] {
-  const id = screenAt(state.index).id;
-  if (state.openCard !== null) {
-    const step = detailsAt(id, state.step)[state.openCard]?.steps[state.detailStep];
-    if (step?.notes && step.notes.length > 0) return step.notes;
-  }
-  return beatAt(id, state.step)?.notes ?? [];
 }
 
 export function parseHash(hash: string): NavPosition | null {
@@ -99,15 +84,13 @@ export function toHash({ index, step }: NavPosition): string {
 
 export function initialState(hash: string): NavState {
   const pos = parseHash(hash) ?? { index: 0, step: 0 };
-  return { ...pos, notesOpen: false, openCard: null, detailStep: 0, hintsVisible: false, sideReturn: null, skillReturn: null };
+  return { ...pos, openCard: null, detailStep: 0, hintsVisible: false, sideReturn: null, skillReturn: null };
 }
 
 export function navReducer(state: NavState, action: NavAction): NavState {
   switch (action.type) {
     case 'next': {
-      // Notes: first press closes them. An open detail steps forward, and its last step closes it
-      // (back to the beat, never advancing the deck).
-      if (state.notesOpen) return close(state);
+      // An open detail steps forward, and its last step closes it (back to the beat, never advancing the deck).
       if (state.openCard !== null) {
         if (state.detailStep < openSteps(state) - 1) return { ...state, detailStep: state.detailStep + 1 };
         return close(state);
@@ -120,7 +103,6 @@ export function navReducer(state: NavState, action: NavAction): NavState {
       return state;
     }
     case 'prev': {
-      if (state.notesOpen) return close(state);
       if (state.openCard !== null) {
         if (state.detailStep > 0) return { ...state, detailStep: state.detailStep - 1 };
         return close(state);
@@ -134,17 +116,11 @@ export function navReducer(state: NavState, action: NavAction): NavState {
     }
     case 'goTo':
       return move(state, screenIndex(action.id), action.step ?? 0);
-    case 'toggleNotes': {
-      // Notes sit over an open detail: E toggles them and leaves the detail where it was.
-      if (state.notesOpen) return close(state);
-      if (notesAt(state).length === 0) return state;
-      return { ...state, notesOpen: true };
-    }
     case 'openCard': {
       const detail = detailsAt(screenAt(state.index).id, state.step)[action.index];
       if (!detail || detail.steps.length === 0) return state;
-      if (state.openCard === action.index && !state.notesOpen) return close(state);
-      return { ...state, notesOpen: false, openCard: action.index, detailStep: 0 };
+      if (state.openCard === action.index) return close(state);
+      return { ...state, openCard: action.index, detailStep: 0 };
     }
     case 'close':
       return close(state);

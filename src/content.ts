@@ -7,8 +7,7 @@
  *
  * How the page works: every screen is a list of beats. One press = one beat = one panel.
  * A beat is `kicker` (tiny label), `headline` (the one point, set large), optional `sub`,
- * optional picture (`visual`, `picture`, `figure`, `motif`), optional `chips`, and `notes`
- * (presenter cues, shown only in the E detail panel).
+ * optional picture (`visual`, `picture`, `figure`, `motif`) and optional `chips`.
  */
 
 // ---------------------------------------------------------------- types
@@ -65,7 +64,8 @@ export type VisualName =
   | 'launchPlan'
   | 'vantageResult'
   | 'clusterIntro'
-  | 'pushLive';
+  | 'pushLive'
+  | 'aiShoppingEvidence';
 
 /** Icons for large icon lines: any Icon name, plus glyphs drawn in the screen itself. */
 export type LineIconName = IconName | 'graph';
@@ -126,8 +126,6 @@ export interface Beat {
   footnote?: string;
   /** The hero levels up at this beat (avatar stage + level badge, LEVEL UP burst). */
   levelUp?: LevelUp;
-  /** Presenter cues, shown only in the E detail panel. 2–4 short lines. */
-  notes: string[];
 }
 
 export type ScreenId =
@@ -224,8 +222,6 @@ export interface DetailStep {
   visual?: VisualName;
   /** Short lines under the visual (at most two). */
   lines?: string[];
-  /** Presenter cues for this step (E while the detail is open); falls back to the beat's notes. */
-  notes?: string[];
 }
 
 /** One theme on a roadmap beat: a numbered tile with an icon, a title and one short line. */
@@ -239,9 +235,9 @@ export interface Theme {
   steps?: DetailStep[];
 }
 
-/** A card as a one-step detail, with its own presenter notes. */
-function cardStep(card: Card, notes?: string[]): DetailStep {
-  return { headline: card.heading ?? card.label, visual: card.visual, lines: card.details, notes };
+/** A card as a one-step detail. */
+function cardStep(card: Card): DetailStep {
+  return { headline: card.heading ?? card.label, visual: card.visual, lines: card.details };
 }
 
 export interface SideQuest {
@@ -335,7 +331,7 @@ export const achievements: Achievement[] = [
   { id: 'agentic', art: 'agents', label: 'Launched agentic products', figures: [] },
 ];
 
-/** The quiet row of two small notes under the trophy tiles. */
+/** The quiet row of two small captions under the trophy tiles. */
 export const achievementNotes: AchievementNote[] = [
   { id: 'teams', icon: 'team', label: 'Built and led teams' },
   { id: 'merchandising', icon: 'chart', label: 'Retail merchandising advisor' },
@@ -372,10 +368,6 @@ export const screens: Record<ScreenId, Screen> = {
         kicker: '',
         headline: profile.name,
         sub: profile.classLine,
-        notes: [
-          'Product manager across catalog, commerce and AI.',
-          'This page is a guide for the conversation: ask to jump anywhere.',
-        ],
       },
     ],
   },
@@ -387,7 +379,6 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: '',
         headline: 'Off the clock',
-        notes: ['A little about me first: family, the pets, and what I do for fun.'],
       },
     ],
   },
@@ -399,13 +390,6 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'Character sheet',
         headline: 'PM skills',
-        notes: [
-          'I lead with delight: I love learning and problem solving.',
-          'I dig deep to build things that are technically sound and delightful.',
-          'A long history with catalog and commerce data, used to advise retailers and make better decisions.',
-          'AI product building is the new unlock; enterprise launches with large partners are where I proved it.',
-          "I've done eval work and I know it: the match confidence work at Cluster and the Strategist insight checks.",
-        ],
       },
     ],
   },
@@ -417,12 +401,6 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'Achievements',
         headline: "What I've unlocked",
-        notes: [
-          'Took a product from zero to $XXM+.',
-          'Built the platform that now manages 100K+ ad campaigns, worth $XXXM.',
-          'Took AI catalog enrichment from 0 to 1, into acquisition talks.',
-          'Launched agentic products: insights and image generation. Also built and led teams, and advised retailers on merchandising.',
-        ],
       },
     ],
   },
@@ -434,7 +412,6 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'Rewind',
         headline: "Let's rewind a few levels.",
-        notes: ['Skipping ahead to the parts of the story that matter here.', 'Three chapters: NPD Group, Cluster, Vantage.'],
       },
     ],
   },
@@ -465,23 +442,12 @@ export const screens: Record<ScreenId, Screen> = {
           },
         ],
         levelUp: { stage: 1, level: 21 },
-        notes: [
-          'Market research: point-of-sale and catalog data, turned into strategy. The foundation for everything after it, so I will keep it quick.',
-          'Embedded on site with Best Buy Canada, learning how merchants decide: assortments, price segments, key dates, weekly and daily rhythms.',
-          'Then worked my way up to lead the analyst team supporting the biggest names in retail.',
-          'Built the Insight Finder for myself and the team (press 1). That is where I fell in love with building products.',
-        ],
       },
       {
         kicker: 'New opportunity',
         headline: "Marketplaces were growing. Our data couldn't see them.",
         sub: 'Cluster could.',
         picture: 'walled-marketplace',
-        notes: [
-          'NPD only received first-party sales.',
-          'Marketplace and direct-to-consumer were the fastest-growing part of retail.',
-          'Cluster tracked exactly that.',
-        ],
       },
     ],
   },
@@ -507,10 +473,6 @@ export const screens: Record<ScreenId, Screen> = {
                 headline: 'Marketplace sales and catalog data, sold by API',
                 sub: 'My job: turn it into something people want',
                 visual: 'clusterIntro',
-                notes: [
-                  'Cluster sold marketplace sales data and catalog data as external APIs.',
-                  'With no interface, the data had to be brought to life for each customer.',
-                ],
               },
             ],
           },
@@ -525,21 +487,11 @@ export const screens: Record<ScreenId, Screen> = {
                 sub: "UPC, GTIN and EAN don't guarantee a match",
                 visual: 'idMismatch',
                 lines: ['Hardest case: Facebook Marketplace'],
-                notes: [
-                  'Marketplaces liked the sales data but could not match it to their own catalog.',
-                  'The same product shows up under different identifiers.',
-                  'The Meta work on identity resolution for Facebook Marketplace was the hardest version, and is probably still unsolved.',
-                ],
               },
               {
                 headline: 'A match-confidence API',
                 sub: 'Scores every match on how unique its signals are',
                 visual: 'confidenceApi',
-                notes: [
-                  'Maps GTIN, model number and name against what the retailer provides.',
-                  'A matching UPC plus model number is a certain match; a matching title alone is not (variants).',
-                  'Many GTINs are not genuine, so we built a check for real ones.',
-                ],
               },
             ],
           },
@@ -553,40 +505,19 @@ export const screens: Record<ScreenId, Screen> = {
                 headline: 'Retail sites run on structured catalog data',
                 sub: 'Without it, marketplace products vanish from filters',
                 visual: 'filterVanish',
-                notes: [
-                  'Marketplace listings had weak or wrong structured attributes.',
-                  'So site filters dropped them.',
-                ],
               },
               {
                 headline: 'Standardise the mess',
                 sub: 'Eighteen purples become one',
                 visual: 'purpleCollapse',
-                notes: [
-                  'Real varieties, other languages, shades, product names and misspellings.',
-                  'Every one mapped from colour to colour family.',
-                  'Image recognition plus AI turned free text into structured attributes. Found OpenAI before ChatGPT.',
-                  'Synonyms like purple and indigo are the easy case. The harder problem is different boundaries: our blue is their teal, so the mapping is rebuilt per retailer.',
-                ],
               },
               {
                 headline: "Structured data, pushed straight into the retailer's site",
                 sub: "Through Mirakl's APIs. Switch it on, perform better.",
                 visual: 'pushLive',
-                notes: [
-                  'For retailers such as Decathlon and Kingfisher. The retailer did not have to change how their site worked.',
-                  'Once on, marketplace products showed up in filters again: better coverage and precision across a multi-million product catalog.',
-                  'The product shipped before ChatGPT. As models improved, build versus buy changed.',
-                  'The durable value is the trusted catalog and identity resolution underneath.',
-                ],
               },
             ],
           },
-        ],
-        notes: [
-          'Cluster sold marketplace sales and catalog data as external APIs. Three themes: press 1 to 3 to open any of them.',
-          'Worked with Meta, Google, Mercado Libre and TikTok on catalog and identity problems.',
-          'Identity resolution, product graphs, selling external APIs, catalog data at scale: all of it is the foundation for agentic shopping.',
         ],
       },
     ],
@@ -618,10 +549,6 @@ export const screens: Record<ScreenId, Screen> = {
               {
                 headline: 'Zero to a $XXM+ product',
                 visual: 'vantageResult',
-                notes: [
-                  'The result: zero to a $XXM+ product.',
-                  'The company grew from 2X to 1XX people; the product team from 1 to 8.',
-                ],
               },
             ],
           },
@@ -634,12 +561,6 @@ export const screens: Record<ScreenId, Screen> = {
               {
                 headline: 'The whole loop, end to end',
                 visual: 'platformLoop',
-                notes: [
-                  'Product catalog and attribution pipelines in.',
-                  'A UI that must show fresh data, or customers lose trust.',
-                  'Publishing to multiple ad servers, with tight integration testing and launch checkpoints.',
-                  'Closed-loop measurement coming back as insights.',
-                ],
               },
               {
                 headline: 'Under the hood',
@@ -648,10 +569,6 @@ export const screens: Record<ScreenId, Screen> = {
                 lines: [
                   'SSO, account mapping and automatic account creation.',
                   'A creative tool built in by SDK, its accounts mapped behind the scenes.',
-                ],
-                notes: [
-                  'One login for the advertiser; several systems behind it.',
-                  'SSO, account mapping and automatic account creation, plus a creative tool built in by SDK.',
                 ],
               },
             ],
@@ -666,12 +583,6 @@ export const screens: Record<ScreenId, Screen> = {
                 headline: 'A high-stakes launch, run jointly with the partner',
                 sub: '50,000+ campaigns and $XXXM migrated, on a tight timeline',
                 visual: 'launchPlan',
-                notes: [
-                  "Owned the whole launch jointly with the partner, not only my own team's part, and guided what the partner's product teams prioritised, as the industry expert.",
-                  'Managed risk carefully while holding the timeline: multiple rounds of migration and testing.',
-                  'Daily partner calls and two other external integrations.',
-                  'Three engineering teams plus account and support.',
-                ],
               },
             ],
           },
@@ -681,21 +592,10 @@ export const screens: Record<ScreenId, Screen> = {
             title: 'Agentic Insights and Activation',
             line: 'Strategist: agentic insights. Activate: one catalog image, every format.',
             steps: [
-              cardStep(featuredSideQuests[0]!, [
-                'Strategist: agentic insights on platform data, checked before they ship.',
-                'In the platform and to other agents through MCP.',
-              ]),
-              cardStep(featuredSideQuests[1]!, [
-                'Activate: one catalog image becomes creative in every format.',
-                'I built the working concept to show engineering how.',
-              ]),
+              cardStep(featuredSideQuests[0]!),
+              cardStep(featuredSideQuests[1]!),
             ],
           },
-        ],
-        notes: [
-          'Vantage builds retail media programs so retailers can monetise through advertising.',
-          'Joined as the first product manager, leading product, design and project management.',
-          'Five themes: press 2 to 5 to open the ones the room wants.',
         ],
       },
     ],
@@ -708,13 +608,7 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'My bet',
         headline: 'Within five years, agents do most of the shopping.',
-        picture: 'agent-at-the-gate',
-        caption: 'The Agent at the Gate',
-        notes: [
-          "Not a question of if, but how fast: shopping moves from browsing a retailer's site to agents acting for the shopper.",
-          'A fundamental shift in how people shop and how retailers sell, not a feature.',
-          'Great product data stops being table stakes: fresh, accurate, structured and trusted matter even more.',
-        ],
+        visual: 'aiShoppingEvidence',
       },
       {
         kicker: 'Which means',
@@ -725,23 +619,16 @@ export const screens: Record<ScreenId, Screen> = {
           'Your catalog is your sales engine.',
           'Your structured data is your product.',
         ],
-        notes: [
-          'The agent reads the catalog, then recommends: every shopper, every query, at once.',
-          'So the catalog has to carry the brand, the pitch and the product, and be fresh, accurate, structured and trusted.',
-          'This changes how retail works: how people shop and how retailers sell.',
-        ],
       },
       {
         kicker: '',
         headline: "That's the problem I want to solve.",
         motif: true,
-        notes: ['The catalog has been on screen the whole story.', 'This is the problem I want to work on next.'],
       },
       {
         kicker: '',
         headline: 'On to the next level.',
         ending: { level: 37 },
-        notes: ['The next level is loading.', 'Happy to go anywhere from here: press S for side quests.'],
       },
     ],
   },
@@ -753,10 +640,6 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'Side quests',
         headline: 'Side quests',
-        notes: [
-          'Things I build for fun: a personal site, video games, AI video, a hackathon win.',
-          'Press 1 or 2 to open Strategist or Activate.',
-        ],
       },
     ],
   },
@@ -869,6 +752,56 @@ export const visualText = {
   },
   vantageResult: { from: 'Zero', to: '$XXM+', lines: ['Company 2X → 1XX people', 'Product team 1 → 8'] },
   creativeFanOut: { ratios: ['1:1', '4:5', '9:16', '16:9'] },
+  /** "My bet": AI-referred visits to U.S. retail sites. Traffic is the setup; conversion is the story. */
+  aiShoppingEvidence: {
+    traffic: {
+      title: 'AI visits to U.S. retail sites',
+      note: 'Index, Oct 2024 = 1.0x',
+      callout: { value: 18.7, decimals: 1, prefix: '', suffix: 'x', label: 'AI visits since Oct 2024' },
+      baseline: '1.0x · Oct 2024',
+      estimated: 'estimated',
+      unit: 'x',
+      yTicks: [0, 5, 10, 15, 20],
+      /** The time axis runs from `start` to `end` (year, month 1–12). */
+      start: { year: 2024, month: 10 },
+      end: { year: 2026, month: 9 },
+      xTicks: [
+        { year: 2024, month: 10, label: "Oct '24" },
+        { year: 2025, month: 9, label: "Sep '25" },
+        { year: 2026, month: 9, label: "Sep '26" },
+      ],
+      /** `estimated`: derived and approximate (hollow marker); the rest are reported. */
+      points: [
+        { year: 2024, month: 10, value: 1.0, estimated: false },
+        { year: 2025, month: 5, value: 6.0, estimated: true },
+        { year: 2025, month: 7, value: 8.1, estimated: true },
+        { year: 2025, month: 9, value: 11.0, estimated: true },
+        { year: 2026, month: 5, value: 14.2, estimated: false },
+        { year: 2026, month: 7, value: 13.2, estimated: false },
+        { year: 2026, month: 9, value: 18.7, estimated: false },
+      ],
+    },
+    conversion: {
+      title: 'Likelihood to convert, AI vs. non-AI visits',
+      callout: { value: 90, decimals: 0, prefix: '+', suffix: '%', label: 'more likely to convert · Sep 2026' },
+      zeroLabel: 'non-AI visits',
+      unit: '%',
+      /** Percent vs. non-AI visits, in time order. A label's last word is set on its own line. */
+      bars: [
+        { label: "Jan '25", value: -49 },
+        { label: "Apr '25", value: -38 },
+        { label: "May '25", value: -22 },
+        { label: "Jul '25", value: -23 },
+        { label: "Aug '25", value: -9 },
+        { label: "Nov–Dec '25", value: 31 },
+        { label: "Mar '26", value: 42 },
+        { label: "May '26", value: 54 },
+        { label: "Jul '26", value: 60 },
+        { label: "Sep '26", value: 90 },
+      ],
+    },
+    source: 'AI-referred visits to U.S. retail sites · Source: Adobe Digital Insights, data to Sep 2026',
+  },
 };
 
 // ---------------------------------------------------------------- UI strings
@@ -913,7 +846,6 @@ export const ui = {
     total > 1 ? `${title} · ${step + 1}/${total}` : title,
   /** Tooltip and label on each progress diamond in the HUD. */
   jumpTo: (name: string): string => `Jump to ${name}`,
-  notesHeading: 'Notes',
   buttons: {
     prev: 'Previous',
     next: 'Next',
@@ -923,7 +855,6 @@ export const ui = {
   keyHints: [
     { keys: ['→', 'Space', 'Enter'], action: 'Next (next step in an open theme)' },
     { keys: ['←'], action: 'Back (previous step in an open theme)' },
-    { keys: ['E', '↓'], action: 'Presenter notes' },
     { keys: ['Esc', '↑'], action: 'Close' },
     { keys: ['1–5'], action: 'Open a theme or card (on beats that have one)' },
     { keys: ['S'], action: 'Side quests' },
