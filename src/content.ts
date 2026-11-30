@@ -528,6 +528,30 @@ export const screens: Record<ScreenId, Screen> = {
         visual: 'beforeAfter',
       },
       {
+        kicker: 'Where I would start',
+        headline: 'Three questions for the first 90 days',
+        themes: [
+          {
+            id: 'missing',
+            icon: 'doc',
+            title: "What's missing?",
+            line: 'Day 30. What an agent needs from the catalog that a shopper never did.',
+          },
+          {
+            id: 'first',
+            icon: 'launch',
+            title: 'What do we fix first?',
+            line: 'Day 60. The gaps that hurt the answer most.',
+          },
+          {
+            id: 'proof',
+            icon: 'chart',
+            title: 'How do we know it worked?',
+            line: 'Day 90. Proof that the answer got better.',
+          },
+        ],
+      },
+      {
         kicker: 'Next quest',
         headline: "Let's build it together.",
         visual: 'coOp',
