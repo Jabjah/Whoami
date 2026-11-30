@@ -556,12 +556,12 @@ export const screens: Record<ScreenId, Screen> = {
         visual: "aiShoppingEvidence",
       },
       {
-        kicker: "Which means",
+        kicker: "",
         headline: "The catalog becomes the retailer's voice.",
         visual: "beforeAfter",
       },
       {
-        kicker: "Where I would start",
+        kicker: "",
         headline: "Three questions for the first 90 days",
         visual: "plan90",
       },
