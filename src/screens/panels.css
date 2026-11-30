@@ -678,39 +678,17 @@
   color: var(--ink);
 }
 
-/* Chapter 1 Director: the retailer hub beside three "what I learned" lines */
-.panel--figure-lines .figure-row {
+/* Chapter 1 Director: the retailer hub, centred in the space under the headline */
+.figure-slot {
   flex: 1 1 0;
   min-height: 0;
   display: flex;
   align-items: center;
-  gap: 26px;
-  padding-bottom: 50px;
+  justify-content: center;
 }
-/* the hub is the main picture: the 1000×440 flow at 0.68, its empty side margins trimmed */
-.figure-row__flow {
+.figure-slot .flow {
   flex: none;
-  width: 610px;
-  height: 300px;
-}
-.figure-row__flow .flow {
-  zoom: 0.68;
   margin-top: 0;
-  margin-left: -48px;
-}
-.panel--figure-lines .ilines {
-  flex: 1 1 0;
-  min-width: 0;
-  margin-top: 0;
-  gap: 24px;
-}
-.panel--figure-lines .ilines__line {
-  font-size: 30px;
-  gap: 16px;
-}
-.panel--figure-lines .ilines__icon {
-  width: 52px;
-  height: 52px;
 }
 
 /* a small openable chip in the panel's bottom-right corner; the visual keeps clear of it */
@@ -1261,7 +1239,7 @@
   height: 54px;
 }
 
-/* "My bet": the opening of the closing argument, a warm glow and a gold kicker over the evidence */
+/* "Why now": the opening of the closing argument, a warm glow and a gold kicker over the evidence */
 .panel--visual-aiShoppingEvidence {
   background:
     radial-gradient(circle at 92% 0%, rgba(255, 207, 74, 0.3), transparent 48%),
@@ -1270,8 +1248,19 @@
 .panel--visual-aiShoppingEvidence .kicker {
   color: var(--sys-gold);
 }
+/* a headline and a sub above two charts: the headline a step smaller, on one line, so the charts keep their size */
+.panel--visual-aiShoppingEvidence .headline {
+  font-size: 48px;
+}
 .panel--visual-aiShoppingEvidence .panel__visual {
   /* two charts side by side: use the slot's full width, not a 16:9 box */
+  width: 100cqw;
+  height: 100cqh;
+  aspect-ratio: auto;
+}
+
+/* "The catalog becomes the retailer's voice": headline on top, the before/after fills the rest */
+.panel--visual-beforeAfter .panel__visual {
   width: 100cqw;
   height: 100cqh;
   aspect-ratio: auto;

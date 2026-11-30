@@ -50,4 +50,5 @@ export const VISUALS: Record<VisualKey | BeatVisualKey, ComponentType<VisualProp
   platformLoop: PlatformLoop,
 };
 export { AiShoppingEvidence } from './AiShoppingEvidence';
+export { BeforeAfter } from './BeforeAfter';
 export { CoOp } from './CoOp';

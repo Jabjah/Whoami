@@ -1,0 +1,235 @@
+/* BeforeAfter ("The catalog becomes the retailer's voice"): base = finished frame.
+   LEFT is the old world (muted grey); RIGHT is where things are going (gold and cyan). */
+.vis-ba__old,
+.vis-ba__new,
+.vis-ba__row-before,
+.vis-ba__row-after,
+.vis-ba__caption,
+.vis-ba__sweep-g {
+  transform-box: view-box;
+}
+
+/* --- column headers */
+.vis-ba__title {
+  font-family: var(--vis-font-comic);
+  font-size: 34px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.vis-ba__title--old {
+  fill: #9aa6bb;
+}
+.vis-ba__title--new {
+  fill: var(--vis-gold);
+  filter: drop-shadow(0 0 8px rgba(255, 207, 74, 0.55));
+}
+
+/* --- the "who reads what" flows */
+.vis-ba__node {
+  stroke-width: 2.5;
+}
+.vis-ba__node--old {
+  fill: rgba(154, 166, 187, 0.1);
+  stroke: #7d889c;
+}
+.vis-ba__node--new {
+  fill: rgba(127, 233, 255, 0.12);
+  stroke: var(--vis-cyan);
+}
+.vis-ba__node--key {
+  fill: rgba(255, 207, 74, 0.16);
+  stroke: var(--vis-gold);
+  stroke-width: 3;
+}
+.vis-ba__glyph--old {
+  color: #9aa6bb;
+}
+.vis-ba__glyph--new {
+  color: var(--vis-cyan);
+}
+.vis-ba__glyph--key {
+  color: var(--vis-gold);
+}
+.vis-ba__step {
+  font-family: var(--vis-font-cond);
+  font-weight: 700;
+  font-size: 19px;
+}
+.vis-ba__step--old {
+  fill: #a7b1c3;
+}
+.vis-ba__step--new {
+  fill: var(--vis-text);
+}
+.vis-ba__flow-arrow {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vis-ba__flow-arrow--old {
+  stroke: #7d889c;
+}
+.vis-ba__flow-arrow--new {
+  stroke: var(--vis-cyan);
+}
+.vis-ba__halo {
+  fill: rgba(127, 233, 255, 0.06);
+  stroke: var(--vis-gold);
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+}
+
+/* --- the divide and the sweep across it */
+.vis-ba__divide {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+.vis-ba__sweep {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.vis-ba__sweep-head {
+  fill: var(--vis-gold);
+}
+
+/* --- the three pairs */
+.vis-ba__rule {
+  fill: none;
+  stroke: var(--vis-cyan);
+  stroke-opacity: 0.22;
+  stroke-width: 1.5;
+}
+.vis-ba__cat {
+  fill: var(--vis-cyan-2);
+  font-family: var(--vis-font-mono);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.vis-ba__card--old {
+  fill: rgba(154, 166, 187, 0.08);
+  stroke: #66718a;
+  stroke-width: 1.5;
+}
+.vis-ba__card--new {
+  fill: rgba(255, 207, 74, 0.12);
+  stroke: var(--vis-gold);
+  stroke-width: 2.5;
+}
+.vis-ba__before {
+  fill: #aab4c6;
+  font-family: var(--vis-font-cond);
+  font-weight: 500;
+  font-size: 23px;
+}
+.vis-ba__after {
+  fill: var(--vis-gold-2);
+  font-family: var(--vis-font-cond);
+  font-weight: 800;
+  font-size: 25px;
+}
+.vis-ba__row-arrow {
+  fill: none;
+  stroke: var(--vis-gold);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- caption */
+.vis-ba__caption-txt {
+  font-size: 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vis-ba__old {
+    animation: vis-ba-in-left 520ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-ba__sweep {
+    stroke-dasharray: 1;
+    animation: vis-ba-draw 380ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-ba__sweep-head {
+    animation: vis-ba-fade 160ms linear calc(var(--d, 0ms) + 300ms) both;
+  }
+  .vis-ba__new {
+    animation: vis-ba-light 640ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-ba__row-before {
+    animation: vis-ba-in-left 420ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-ba__row-after {
+    animation: vis-ba-in-right 420ms var(--vis-out) var(--d, 0ms) both;
+  }
+  .vis-ba__caption {
+    animation: vis-ba-rise 420ms var(--vis-pop) var(--d, 0ms) both;
+  }
+}
+
+@keyframes vis-ba-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vis-ba-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vis-ba-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vis-ba-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* the new world starts dim and lights up */
+@keyframes vis-ba-light {
+  0% {
+    opacity: 0.12;
+  }
+  60% {
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes vis-ba-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

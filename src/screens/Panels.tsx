@@ -390,12 +390,9 @@ export function StoryPanel({
     : hasPicture
       ? " panel--with-picture"
       : " panel--plain";
-  const figureLines = beat.figure === "retailer-flow" && beat.iconLines;
   return (
     <section
-      className={`panel panel--ink${layout}${hasVisual ? ` panel--visual panel--visual-${beat.visual}` : ""}${beat.levelUp ? " panel--levelup" : ""}${
-        figureLines ? " panel--figure-lines" : ""
-      }${beat.cards ? " panel--has-cards" : ""}${introClass(intro)}`}
+      className={`panel panel--ink${layout}${hasVisual ? ` panel--visual panel--visual-${beat.visual}` : ""}${beat.levelUp ? " panel--levelup" : ""}${beat.cards ? " panel--has-cards" : ""}${introClass(intro)}`}
     >
       <BeatLogo name={beat.logo} intro={intro} />
       <IntroTitle intro={intro} />
@@ -405,19 +402,11 @@ export function StoryPanel({
         {beat.sub && <p className="sub">{beat.sub}</p>}
         {beat.footnote && <span className="footnote">{beat.footnote}</span>}
         {beat.lines && <Lines lines={beat.lines} />}
-        {beat.iconLines && !figureLines && <IconLines lines={beat.iconLines} />}
+        {beat.iconLines && <IconLines lines={beat.iconLines} />}
         {beat.chips && !beat.figure && (
           <Chips chips={beat.chips} label={beat.chipsLabel} />
         )}
       </div>
-      {figureLines && (
-        <div className="figure-row">
-          <div className="figure-row__flow">
-            <RetailerFlow names={beat.chips ?? []} />
-          </div>
-          <IconLines lines={figureLines} />
-        </div>
-      )}
       {beat.visual && hasVisual && (
         <div className="panel__visual-slot">
           <VisualBox
@@ -427,8 +416,10 @@ export function StoryPanel({
           />
         </div>
       )}
-      {beat.figure === "retailer-flow" && !figureLines && (
-        <RetailerFlow names={beat.chips ?? []} />
+      {beat.figure === "retailer-flow" && (
+        <div className="figure-slot">
+          <RetailerFlow names={beat.chips ?? []} />
+        </div>
       )}
       {beat.motif && (
         <div className="panel__motif">

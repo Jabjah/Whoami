@@ -66,6 +66,7 @@ export type VisualName =
   | 'clusterIntro'
   | 'pushLive'
   | 'aiShoppingEvidence'
+  | 'beforeAfter'
   | 'coOp';
 
 /** Icons for large icon lines: any Icon name, plus glyphs drawn in the screen itself. */
@@ -368,11 +369,6 @@ export const screens: Record<ScreenId, Screen> = {
         headline: "Director, leading the teams behind retail's biggest names",
         figure: 'retailer-flow',
         chips: ['Amazon', 'Best Buy', 'Sephora', 'Nordstrom', 'Canadian Tire'],
-        iconLines: [
-          { icon: 'retailer', text: 'How retailers leverage catalog data' },
-          { icon: 'chart', text: 'Turning point-of-sale data into strategy' },
-          { icon: 'team', text: 'Leading a team' },
-        ],
         cards: [
           {
             id: 'insight-finder',
@@ -521,19 +517,15 @@ export const screens: Record<ScreenId, Screen> = {
     crumb: "What's next",
     beats: [
       {
-        kicker: 'My bet',
-        headline: 'Within five years, agents do most of the shopping.',
+        kicker: 'Why now',
+        headline: 'AI-referred shoppers already convert 90% better.',
+        sub: 'My bet: within five years, agents do most of the shopping.',
         visual: 'aiShoppingEvidence',
       },
       {
         kicker: 'Which means',
         headline: "The catalog becomes the retailer's voice.",
-        sub: 'Agents will use catalog data to steer buying decisions, at massive scale.',
-        lines: [
-          'Your catalog is your marketing.',
-          'Your catalog is your sales engine.',
-          'Your structured data is your product.',
-        ],
+        visual: 'beforeAfter',
       },
       {
         kicker: 'Next quest',
@@ -716,6 +708,36 @@ export const visualText = {
       ],
     },
     source: 'AI-referred visits to U.S. retail sites · Source: Adobe Digital Insights, data to Sep 2026',
+  },
+  /**
+   * "The catalog becomes the retailer's voice": the market before and after agents.
+   * Each flow step is an icon (drawn in BeforeAfter.tsx) and a label of one or two lines.
+   */
+  beforeAfter: {
+    before: {
+      title: 'E-commerce today',
+      flow: [
+        { icon: 'shopper', label: ['Shopper'] },
+        { icon: 'search', label: ['Search and', 'filters'] },
+        { icon: 'page', label: ['Product', 'page'] },
+        { icon: 'buy', label: ['Buy'] },
+      ],
+    },
+    after: {
+      title: 'Agentic commerce',
+      flow: [
+        { icon: 'shopper', label: ['Shopper'] },
+        { icon: 'agent', label: ['Agent'] },
+        { icon: 'catalog', label: ['Catalog'] },
+        { icon: 'buy', label: ['Buy'] },
+      ],
+    },
+    rows: [
+      { label: 'Marketing', before: 'Ads and SEO are your marketing.', after: 'Your catalog is your marketing.' },
+      { label: 'Sales', before: 'Your website is your sales engine.', after: 'Your catalog is your sales engine.' },
+      { label: 'Product', before: 'Your pages are your product.', after: 'Your data is your product.' },
+    ],
+    caption: 'Bad data used to drop you from the filter. Now it drops you from the answer.',
   },
   /** "Let's build it together": a two-player co-op invite. Player 2 is the open slot. */
   coOp: {
