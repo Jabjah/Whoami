@@ -27,7 +27,7 @@ One clear point per press. The warm cover background is the world; everything el
 | --- | --- |
 | `title` | 1 — cover, hero on the right, press start |
 | `about` | 1 — "Who I am": "Off the clock", seven illustrated tiles (family, dog, cats, then four hobbies) |
-| `character` | 1 — "PM skills": six skills on a relative scale (bars, no numbers) |
+| `character` | 1 — "PM skills": five skills on a relative scale (bars, no numbers) |
 | `quests` | 1 — "What I've unlocked": four big picture tiles (0 → $XXM+, 100K+ campaigns, catalog enrichment → acquisition talks, agentic products) and two small captions |
 | `rewind` | 1 — "Let's rewind a few levels." Badge rolls 36 → 13 |
 | `chapter-1` | 2 — NPD Group: Director, kicker "Where I learned retail strategy" (LV 21, beat 1) with the retailer hub, three "what I learned" lines and the Insight Finder card (key 1); marketplaces |

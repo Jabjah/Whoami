@@ -273,12 +273,6 @@ export const stats: Stat[] = [
     signature: true,
   },
   {
-    id: 'problem-solving',
-    label: 'Problem Solving',
-    value: 95,
-    signature: true,
-  },
-  {
     id: 'catalog-data',
     label: 'Catalog and Commerce Data',
     value: 90,

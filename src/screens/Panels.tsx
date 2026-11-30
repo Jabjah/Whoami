@@ -464,7 +464,7 @@ function StatRow({
   );
 }
 
-/** "PM skills": six stats on a relative scale, bars only. */
+/** "PM skills": five stats on a relative scale, bars only. */
 export function StatsPanel({
   beat,
   evalsLit,
