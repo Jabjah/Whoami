@@ -569,7 +569,6 @@ export const screens: Record<ScreenId, Screen> = {
       {
         kicker: 'Next quest',
         headline: "Let's build it together.",
-        sub: 'Starting in the first 90 days.',
         motif: true,
       },
       {
