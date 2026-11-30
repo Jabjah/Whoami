@@ -504,15 +504,9 @@ export const screens: Record<ScreenId, Screen> = {
         kicker: 'Chapter 3 · Vantage',
         headline: 'Launching retail media for Home Depot',
         logo: 'vantage',
-        sub: 'First PM. Led product, design and project management.',
+        sub: 'Hired as PM1. Led product, design and project management.',
         levelUp: { stage: 3, level: 36 },
         themes: [
-          {
-            id: 'influence',
-            icon: 'team',
-            title: 'Leading through influence',
-            line: "Guided what the partner's product teams prioritised, as the industry expert.",
-          },
           {
             id: 'zero-to-product',
             icon: 'launch',
@@ -522,27 +516,6 @@ export const screens: Record<ScreenId, Screen> = {
               {
                 headline: 'Zero to a $XXM+ product',
                 visual: 'vantageResult',
-              },
-            ],
-          },
-          {
-            id: 'platform',
-            icon: 'engineers',
-            title: 'Many teams, one platform',
-            line: 'Three engineering teams. Catalog in, ads out, measurement back.',
-            steps: [
-              {
-                headline: 'The whole loop, end to end',
-                visual: 'platformLoop',
-              },
-              {
-                headline: 'Under the hood',
-                sub: 'One login. Many systems.',
-                visual: 'oneLogin',
-                lines: [
-                  'SSO, account mapping and automatic account creation.',
-                  'A creative tool built in by SDK, its accounts mapped behind the scenes.',
-                ],
               },
             ],
           },
