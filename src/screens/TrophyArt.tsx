@@ -106,20 +106,19 @@ export function TrophyArt({ achievement }: { achievement: Achievement }): ReactE
         </Svg>
       );
     case 'teams':
-      // three teams feeding one shared platform
+      // three engineering teams, one PM
       return (
         <Svg>
           <path className="tart__arrow" d="M36 70v36q0 14 14 14h100q14 0 14-14V70M100 70v72" />
           <Badge cx={36} cy={46} r={26} icon="engineers" />
           <Badge cx={100} cy={46} r={26} icon="engineers" />
           <Badge cx={164} cy={46} r={26} icon="engineers" />
-          <g transform="translate(30 142)">
-            <rect width="140" height="52" rx="6" className="tart__tile" />
-            <rect x="10" y="10" width="32" height="32" rx="3" className="tart__tile-img" />
-            <g className="tart__row">
-              <path d="M52 19h74" />
-              <path d="M52 33h52" />
-            </g>
+          <g transform="translate(64 142)">
+            <rect x="3" y="3" width="72" height="52" className="tart__shadow" />
+            <rect width="72" height="52" className="tart__money-box" />
+            <text x="36" y="37" textAnchor="middle" className="tart__money">
+              {a}
+            </text>
           </g>
         </Svg>
       );

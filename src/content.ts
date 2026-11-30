@@ -306,7 +306,7 @@ export const achievements: Achievement[] = [
     label: "AI catalog enrichment",
     figures: [],
   },
-  { id: "teams", art: "teams", label: "Many teams, one platform", figures: [] },
+  { id: "teams", art: "teams", label: "Many eng teams, one\u00a0PM", figures: ["PM"] },
 ];
 
 // ---------------------------------------------------------------- openable cards
@@ -550,7 +550,7 @@ export const screens: Record<ScreenId, Screen> = {
     crumb: "What's next",
     beats: [
       {
-        kicker: "Why now",
+        kicker: "",
         headline: "AI-referred shoppers already convert 90% better.",
         sub: "My bet: within five years, agents do most of the shopping.",
         visual: "aiShoppingEvidence",
