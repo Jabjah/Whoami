@@ -843,12 +843,12 @@ export const visualText = {
       {
         day: "60",
         question: ["What do we fix first?"],
-        detail: ["The gaps that hurt", "the answer most."],
+        detail: ["A prioritized list of", "improvements, ranked", "by impact."],
       },
       {
         day: "90",
         question: ["How do we know", "it worked?"],
-        detail: ["Proof that the answer", "got better."],
+        detail: ["A success dashboard", "and a feedback loop", "from live answers."],
       },
     ],
   },
