@@ -11,6 +11,8 @@ export interface Nav {
   /** The step shown inside the open detail (0-based). */
   detailStep: number;
   hintsVisible: boolean;
+  /** The chapter intro is playing (see NavState.intro). */
+  intro: boolean;
   next: () => void;
   prev: () => void;
   goTo: (id: ScreenId, step?: number) => void;
@@ -18,6 +20,8 @@ export interface Nav {
   close: () => void;
   toggleSide: () => void;
   toggleHints: () => void;
+  /** The chapter intro finished (or cannot play): show the finished frame. */
+  finishIntro: () => void;
 }
 
 const NavContext = createContext<Nav | null>(null);
@@ -41,6 +45,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
       close: () => dispatch({ type: 'close' }),
       toggleSide: () => dispatch({ type: 'toggleSide' }),
       toggleHints: () => dispatch({ type: 'toggleHints' }),
+      finishIntro: () => dispatch({ type: 'introDone' }),
     }),
     [],
   );
@@ -118,6 +123,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
       openCard: state.openCard,
       detailStep: state.detailStep,
       hintsVisible: state.hintsVisible,
+      intro: state.intro,
       ...actions,
     };
   }, [state, actions]);

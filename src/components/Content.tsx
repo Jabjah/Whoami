@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState, type ReactElement } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { screens, ui } from '../content';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useNav } from '../nav/NavContext';
-import { beatAt, detailsAt, type ScreenId } from '../nav/screens';
+import { beatAt, detailsAt, introKind, type IntroKind, type ScreenId } from '../nav/screens';
+import { IntroProvider } from '../screens/ChapterIntro';
 import { AboutPanel, RewindPanel, SideQuestsPanel, StatsPanel, StoryPanel } from '../screens/Panels';
 import { VisualBox } from '../screens/Visual';
 import { Overlay } from './DetailPanel';
@@ -38,8 +39,18 @@ function panelFor(
   }
 }
 
-/** Swaps one panel for the next: the old one slides out while the new one slides in (none under reduced motion). */
-function PanelSwitch({ shown }: { shown: Shown }) {
+interface Intro {
+  active: boolean;
+  kind: IntroKind | null;
+  label: string;
+  onDone: () => void;
+}
+
+/**
+ * Swaps one panel for the next: the old one slides out while the new one slides in (none under reduced motion).
+ * Only the entering panel can play the chapter intro; the leaving copy always shows its finished frame.
+ */
+function PanelSwitch({ shown, intro }: { shown: Shown; intro: Intro }) {
   const reduced = useReducedMotion();
   const prev = useRef<Shown>(shown);
   const [leaving, setLeaving] = useState<{ item: Shown; back: boolean } | null>(null);
@@ -73,7 +84,7 @@ function PanelSwitch({ shown }: { shown: Shown }) {
       )}
       {shown.node && (
         <div key={shown.key} className={`switch__item is-entering${back ? ' is-back' : ''}`}>
-          {shown.node}
+          <IntroProvider value={intro}>{shown.node}</IntroProvider>
         </div>
       )}
     </div>
@@ -89,12 +100,17 @@ export function Content() {
   const detail = nav.openCard === null ? undefined : detailsAt(screenId, step)[nav.openCard];
   const detailStep = detail?.steps[Math.min(nav.detailStep, detail.steps.length - 1)];
   const total = detail?.steps.length ?? 0;
+  const crumb = screens[screenId].crumb;
+  const intro = useMemo(
+    () => ({ active: nav.intro, kind: introKind(screenId, step), label: crumb, onDone: nav.finishIntro }),
+    [nav.intro, screenId, step, crumb, nav.finishIntro],
+  );
 
   return (
     <main className={`content${cover ? ' is-off' : ''}`}>
       {!cover && (
         <div className="crumb" data-no-advance>
-          <span className="crumb__text mono">{screens[screenId].crumb}</span>
+          <span className="crumb__text mono">{crumb}</span>
           {screen.steps > 1 && (
             <span className="crumb__dots" aria-label={`${step + 1} / ${screen.steps}`}>
               {Array.from({ length: screen.steps }, (_, i) => (
@@ -105,7 +121,7 @@ export function Content() {
         </div>
       )}
       <div className="content__panel">
-        <PanelSwitch shown={{ key, order: index * 100 + step, node }} />
+        <PanelSwitch shown={{ key, order: index * 100 + step, node }} intro={intro} />
       </div>
 
       {detail && detailStep && (

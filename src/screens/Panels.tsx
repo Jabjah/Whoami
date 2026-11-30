@@ -17,10 +17,20 @@ import {
   type Stat,
   type Theme,
 } from "../content";
+import { useRef } from "react";
 import { AboutArt } from "../art/AboutArt";
 import { BossSilhouette } from "../art/BossSilhouette";
 import { CatalogMotif } from "../art/CatalogMotif";
 import { Icon } from "../art/Icon";
+import {
+  IntroTitle,
+  introClass,
+  introContentOn,
+  introLogoStyle,
+  useChapterIntro,
+  useIntroCentre,
+  type ChapterIntro,
+} from "./ChapterIntro";
 import { RetailerFlow } from "./RetailerFlow";
 import { TrophyArt } from "./TrophyArt";
 import { VisualBox, visualComponent } from "./Visual";
@@ -37,15 +47,35 @@ const LOGOS: Record<LogoName, string> = {
   vantage: vantageLogo,
 };
 
-/** The company's logo in the panel's top-right corner. */
-function BeatLogo({ name }: { name?: LogoName }) {
+/**
+ * The company's logo in the panel's top-right corner. During the chapter intro it starts
+ * large and centred over the chapter label, then moves into the corner.
+ */
+function BeatLogo({ name, intro }: { name?: LogoName; intro: ChapterIntro }) {
+  const img = useRef<HTMLImageElement>(null);
+  const centre = useIntroCentre(img, intro.kind === "logo" && intro.phase === "hold");
   if (!name) return null;
+  const playing = intro.kind === "logo" ? intro.phase : "done";
+  const labelled = playing === "hold" || playing === "move";
   return (
-    <img
-      className={`beat-logo beat-logo--${name}`}
-      src={LOGOS[name]}
-      alt={ui.logoAlt[name]}
-    />
+    <>
+      <img
+        ref={img}
+        className={`beat-logo beat-logo--${name}`}
+        src={LOGOS[name]}
+        alt={ui.logoAlt[name]}
+        style={introLogoStyle(playing, centre)}
+      />
+      {labelled && centre && (
+        <span
+          className="intro-label mono"
+          style={{ top: centre.labelTop }}
+          aria-hidden="true"
+        >
+          {intro.label}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -213,18 +243,20 @@ function RoadmapPanel({
   beat,
   themes,
   onOpen,
+  intro,
 }: {
   beat: Beat;
   themes: Theme[];
   onOpen: (i: number) => void;
+  intro: ChapterIntro;
 }) {
   const boxes = roadLayout(themes.length);
   const compact = themes.length > 3;
   return (
     <section
-      className={`panel panel--ink panel--tiles${beat.levelUp ? " panel--levelup" : ""}`}
+      className={`panel panel--ink panel--tiles${beat.levelUp ? " panel--levelup" : ""}${introClass(intro)}`}
     >
-      <BeatLogo name={beat.logo} />
+      <BeatLogo name={beat.logo} intro={intro} />
       <div className="panel__text">
         <Kicker text={beat.kicker} />
         <h2 className="headline">{beat.headline}</h2>
@@ -318,6 +350,7 @@ export function StoryPanel({
   beat: Beat;
   onOpen: (i: number) => void;
 }) {
+  const intro = useChapterIntro();
   if (beat.ending) return <EndingPanel beat={beat} level={beat.ending.level} />;
   if (beat.picture) {
     return (
@@ -341,7 +374,14 @@ export function StoryPanel({
   }
 
   if (beat.themes)
-    return <RoadmapPanel beat={beat} themes={beat.themes} onOpen={onOpen} />;
+    return (
+      <RoadmapPanel
+        beat={beat}
+        themes={beat.themes}
+        onOpen={onOpen}
+        intro={intro}
+      />
+    );
 
   const hasVisual = Boolean(beat.visual && visualComponent(beat.visual));
   const hasPicture = hasVisual || Boolean(beat.figure);
@@ -355,9 +395,10 @@ export function StoryPanel({
     <section
       className={`panel panel--ink${layout}${hasVisual ? ` panel--visual panel--visual-${beat.visual}` : ""}${beat.levelUp ? " panel--levelup" : ""}${
         figureLines ? " panel--figure-lines" : ""
-      }${beat.cards ? " panel--has-cards" : ""}`}
+      }${beat.cards ? " panel--has-cards" : ""}${introClass(intro)}`}
     >
-      <BeatLogo name={beat.logo} />
+      <BeatLogo name={beat.logo} intro={intro} />
+      <IntroTitle intro={intro} />
       <div className="panel__text">
         <Kicker text={beat.kicker} />
         <h2 className="headline">{beat.headline}</h2>
@@ -379,7 +420,11 @@ export function StoryPanel({
       )}
       {beat.visual && hasVisual && (
         <div className="panel__visual-slot">
-          <VisualBox name={beat.visual} className="panel__visual" />
+          <VisualBox
+            name={beat.visual}
+            className="panel__visual"
+            active={introContentOn(intro)}
+          />
         </div>
       )}
       {beat.figure === "retailer-flow" && !figureLines && (

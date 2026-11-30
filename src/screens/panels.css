@@ -1309,3 +1309,64 @@
 .panel--visual-coOp .panel__visual > svg {
   height: auto;
 }
+
+/* ------------------------------------------------------------------ arrival intros (ChapterIntro.tsx) */
+/* While an intro plays, the panel's own content waits: hidden, unclickable, and its entrance
+   animations paused at their start so they play as the content appears. Timings live in INTRO. */
+.panel.is-intro > :not(.beat-logo):not(.intro-label):not(.intro-title) {
+  opacity: 0;
+  translate: 0 18px;
+  pointer-events: none;
+}
+.panel.is-intro--hold *,
+.panel.is-intro--move * {
+  animation-play-state: paused !important;
+}
+.panel.is-intro--content > :not(.beat-logo):not(.intro-label):not(.intro-title) {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 400ms var(--ease-out),
+    translate 400ms var(--ease-out);
+}
+/* the logo is placed over its resting corner by an inline transform (scaled about its centre) */
+.panel.is-intro .beat-logo {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+/* the chapter label under the centred logo, in the kicker's mono style */
+.intro-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-out);
+}
+.panel.is-intro--move .intro-label {
+  opacity: 0;
+}
+/* the title card ("What's next"): large and centred, then away upward */
+.intro-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  text-align: center;
+  font-size: 150px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition:
+    transform var(--intro-out, 500ms) cubic-bezier(0.65, 0, 0.35, 1),
+    opacity var(--intro-out, 500ms) cubic-bezier(0.65, 0, 0.35, 1);
+}
+.panel.is-intro--move .intro-title {
+  transform: translateY(calc(-50% - 160px)) scale(0.6);
+  opacity: 0;
+}

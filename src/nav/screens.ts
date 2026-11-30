@@ -46,6 +46,21 @@ export function beatAt(id: ScreenId, step: number): Beat | undefined {
   return beats[Math.min(Math.max(0, step), beats.length - 1)];
 }
 
+/** Screens whose first beat opens with a title-card intro (the screen's crumb, large). */
+const TITLE_INTRO: readonly ScreenId[] = ['final'];
+
+/**
+ * The arrival intro a position plays when the deck reaches it from another screen: a chapter's
+ * logo beat plays the logo intro; a title-intro screen's first beat plays the title card.
+ */
+export type IntroKind = 'logo' | 'title';
+
+export function introKind(id: ScreenId, step: number): IntroKind | null {
+  if (beatAt(id, step)?.logo) return 'logo';
+  if (step === 0 && TITLE_INTRO.includes(id)) return 'title';
+  return null;
+}
+
 /** Something that opens in the shared overlay: one or more steps (a card is a single step). */
 export interface Detail {
   id: string;

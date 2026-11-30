@@ -1,4 +1,4 @@
-import { SCREENS, detailsAt, isScreenId, lastStep, screenAt, screenIndex, type ScreenId } from './screens';
+import { SCREENS, detailsAt, introKind, isScreenId, lastStep, screenAt, screenIndex, type ScreenId } from './screens';
 
 export interface NavPosition {
   index: number;
@@ -11,6 +11,11 @@ export interface NavState extends NavPosition {
   /** The step shown inside the open detail (0-based). */
   detailStep: number;
   hintsVisible: boolean;
+  /**
+   * An arrival intro (chapter logo, or the "What's next" title card) is playing: true on
+   * arriving at such a beat from another screen. Next skips it; number keys wait for it.
+   */
+  intro: boolean;
   /** Where S returns to when side quests were opened with S. */
   sideReturn: NavPosition | null;
 }
@@ -23,6 +28,7 @@ export type NavAction =
   | { type: 'close' }
   | { type: 'toggleSide' }
   | { type: 'toggleHints' }
+  | { type: 'introDone' }
   | { type: 'fromHash'; hash: string };
 
 const SIDE = screenIndex('side-quests');
@@ -35,6 +41,11 @@ function clampStep(index: number, step: number): number {
   return Math.min(Math.max(0, Math.trunc(step)), lastStep(index));
 }
 
+/** Whether a position plays an arrival intro (see introKind). */
+function hasIntro(index: number, step: number): boolean {
+  return introKind(screenAt(index).id, step) !== null;
+}
+
 /** Steps in the open detail (0 when none is open). */
 function openSteps(state: NavState): number {
   if (state.openCard === null) return 0;
@@ -43,10 +54,12 @@ function openSteps(state: NavState): number {
 
 /** Move to a position; closes any panel and forgets the side-quest return unless staying on side quests. */
 function move(state: NavState, index: number, step: number): NavState {
+  const to = clampStep(index, step);
   return {
     ...state,
     index,
-    step: clampStep(index, step),
+    step: to,
+    intro: index !== state.index && hasIntro(index, to),
     openCard: null,
     detailStep: 0,
     sideReturn: index === SIDE ? state.sideReturn : null,
@@ -83,18 +96,27 @@ export function toHash({ index, step }: NavPosition): string {
 
 export function initialState(hash: string): NavState {
   const pos = parseHash(hash) ?? { index: 0, step: 0 };
-  return { ...pos, openCard: null, detailStep: 0, hintsVisible: false, sideReturn: null };
+  return {
+    ...pos,
+    openCard: null,
+    detailStep: 0,
+    hintsVisible: false,
+    intro: hasIntro(pos.index, pos.step),
+    sideReturn: null,
+  };
 }
 
 export function navReducer(state: NavState, action: NavAction): NavState {
   switch (action.type) {
     case 'next': {
+      // During the chapter intro, next only skips to its finished frame.
+      if (state.intro) return { ...state, intro: false };
       // An open detail steps forward, and its last step closes it (back to the beat, never advancing the deck).
       if (state.openCard !== null) {
         if (state.detailStep < openSteps(state) - 1) return { ...state, detailStep: state.detailStep + 1 };
         return close(state);
       }
-      if (state.step < lastStep(state.index)) return { ...state, step: state.step + 1 };
+      if (state.step < lastStep(state.index)) return { ...state, step: state.step + 1, intro: false };
       if (state.index === SIDE && state.sideReturn) {
         return move(state, state.sideReturn.index, state.sideReturn.step);
       }
@@ -106,7 +128,7 @@ export function navReducer(state: NavState, action: NavAction): NavState {
         if (state.detailStep > 0) return { ...state, detailStep: state.detailStep - 1 };
         return close(state);
       }
-      if (state.step > 0) return { ...state, step: state.step - 1 };
+      if (state.step > 0) return { ...state, step: state.step - 1, intro: false };
       if (state.index === SIDE && state.sideReturn) {
         return move(state, state.sideReturn.index, state.sideReturn.step);
       }
@@ -116,6 +138,7 @@ export function navReducer(state: NavState, action: NavAction): NavState {
     case 'goTo':
       return move(state, screenIndex(action.id), action.step ?? 0);
     case 'openCard': {
+      if (state.intro) return state;
       const detail = detailsAt(screenAt(state.index).id, state.step)[action.index];
       if (!detail || detail.steps.length === 0) return state;
       if (state.openCard === action.index) return close(state);
@@ -135,6 +158,8 @@ export function navReducer(state: NavState, action: NavAction): NavState {
     }
     case 'toggleHints':
       return { ...state, hintsVisible: !state.hintsVisible };
+    case 'introDone':
+      return state.intro ? { ...state, intro: false } : state;
     case 'fromHash': {
       const pos = parseHash(action.hash);
       if (!pos || (pos.index === state.index && pos.step === state.step)) return state;
